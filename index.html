@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>進財知識庫｜個人知識管理</title>
+  <meta name="description" content="收藏 Threads 貼文、網路文章與個人筆記，可搜尋、標籤分類與知識圖譜瀏覽。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">PERSONAL KNOWLEDGE BASE</p>
+        <h1>進財知識庫</h1>
+        <p class="subtitle">把 Threads 貼文、網路文章和想法，整理成找得到、用得上的知識。</p>
+      </div>
+      <div class="stats" aria-label="知識庫統計">
+        <div><strong id="stat-total">0</strong><span>則收藏</span></div>
+        <div><strong id="stat-tags">0</strong><span>個標籤</span></div>
+        <div><strong id="stat-sources">0</strong><span>種來源</span></div>
+      </div>
+    </div>
+    <div class="searchbar">
+      <input id="search" type="search" placeholder="搜尋標題、內容、標籤、作者…（例如：AI、程式教育、後端）" autocomplete="off">
+      <select id="sort" aria-label="排序">
+        <option value="newest">最新優先</option>
+        <option value="oldest">最舊優先</option>
+        <option value="title">標題排序</option>
+      </select>
+      <button id="add-btn" type="button">＋ 新增筆記</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section>
+        <h2>來源</h2>
+        <div id="source-filters" class="chips"></div>
+      </section>
+      <section>
+        <h2>分類</h2>
+        <div id="category-filters" class="chips"></div>
+      </section>
+      <section>
+        <h2>標籤雲</h2>
+        <div id="tag-cloud" class="tag-cloud"></div>
+      </section>
+      <section class="tools">
+        <h2>資料工具</h2>
+        <button id="export-btn" type="button">匯出 JSON</button>
+        <label class="import-label">匯入 JSON<input id="import-file" type="file" accept="application/json" hidden></label>
+        <p>把 Threads 貼文或文章連結貼給進財，進財會摘要、打標籤並更新這個網站。</p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="content-head">
+        <h2 id="result-title">全部收藏</h2>
+        <span id="result-count"></span>
+      </div>
+      <div id="cards" class="cards"></div>
+      <p id="empty" class="empty" hidden>找不到符合的收藏，換個關鍵字或清除篩選試試。</p>
+
+      <section class="graph-section">
+        <div class="content-head">
+          <h2>知識圖譜</h2>
+          <span>節點越大，收藏越多；點標籤可篩選</span>
+        </div>
+        <canvas id="graph" width="900" height="420" aria-label="標籤知識圖譜"></canvas>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog">
+    <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
+    <div id="detail"></div>
+  </dialog>
+
+  <dialog id="add-dialog">
+    <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
+    <h2>新增筆記</h2>
+    <p class="hint">先存在這個瀏覽器裡；匯出 JSON 後貼給進財，就能正式收進知識庫。</p>
+    <form id="add-form">
+      <label>標題<input name="title" required></label>
+      <label>來源
+        <select name="source"><option>筆記</option><option>Threads</option><option>網路文章</option><option>論文</option><option>其他</option></select>
+      </label>
+      <label>分類<input name="category" placeholder="例如：AI、程式教育、軟體開發"></label>
+      <label>標籤（逗號分隔）<input name="tags" placeholder="AI, LLM, 教學"></label>
+      <label>連結<input name="url" type="url" placeholder="https://…"></label>
+      <label>摘要<textarea name="summary" rows="3"></textarea></label>
+      <label>內容<textarea name="content" rows="7"></textarea></label>
+      <button class="primary" type="submit">儲存筆記</button>
+    </form>
+  </dialog>
+
+  <footer>由進財整理 · 資料存放在 GitHub repo 的 <code>data/notes.json</code></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
