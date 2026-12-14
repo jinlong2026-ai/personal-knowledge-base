@@ -27,7 +27,7 @@
 - 網站網址：https://jinlong2026-ai.github.io/personal-knowledge-base/
 - Repository：`jinlong2026-ai/personal-knowledge-base`（**公開**，見第 7 節隱私規範）
 - 前端：原生 HTML / CSS / JavaScript，無框架、無套件相依。
-- 資料：正式收藏存於 `data/notes.json`；長篇文件以 Markdown 存於 `docs/`，並同步一份內容進 `data/notes.json` 的 `content` 欄位供網站呈現。
+- 資料（Single Source of Truth）：Markdown 是唯一正式的知識資料來源，存於 `docs/` 並以 YAML Front Matter 儲存中繼資料；`data/notes.json` 是由 `scripts/build_index.py` 自動生成的索引檔，供網站讀取，**不得手動編輯**。
 - 圖譜：Canvas 繪製的心智圖階層——知識庫 → 主題（category）→ 標籤（tag）→ 文章（note）。文章節點連到其 `parentTag`（例如 Dot 文章連到 OpenAI，OpenAI 再連到 AI Agent）。
 - 本機筆記：網站內新增的筆記只存在瀏覽器 `localStorage`（`kb-local-notes`），不屬於正式收藏；正式入庫必須由 Agent 寫入 Repository。
 
@@ -38,7 +38,8 @@
 | `index.html` | 網站結構：圖譜、主題、搜尋、收藏四個檢視，文章與新增筆記彈窗 | 修改 CSS/JS 時同步更新資源版本號（`?v=`）避免手機快取舊版 |
 | `assets/app.js` | 全部前端邏輯：資料載入、搜尋篩選、Markdown 渲染、文章目錄、閱讀進度、相關文章、知識圖譜 | 修改後必須通過語法檢查並實際驗證部署結果 |
 | `assets/style.css` | 全部樣式：明亮日系大地色系、手機優先版面 | 主題顏色不用粉紅色；用偏橙色或更深的大地色 |
-| `data/notes.json` | 正式收藏資料（網站實際讀取的來源） | 欄位格式見第 5 節；修改後驗證 JSON 合法 |
+| `data/notes.json` | 自動生成的索引檔（網站實際讀取） | **不得手動編輯**；改 Markdown 後執行 `python3 scripts/build_index.py` 重新生成 |
+| `scripts/build_index.py` | 索引生成程式：讀取 `docs/` Markdown 與 Front Matter，生成 `data/notes.json` | 純標準函式庫；重複執行結果一致（冪等） |
 | `docs/research-protocol.md` | 研究助理工作協議：檢索、寫作、入庫、晨報、週報流程 | 屬治理文件，修改須經使用者同意（見第 9 節） |
 | `docs/ai-agents/` | AI Agent 主題文件（Muse、Claude Duet、Dot、Grok Bot） | 每個主題一份獨立文件 |
 | `docs/ai-agents/images/` | 自繪示意圖（SVG）與檢索圖片 | 外部圖片須註明來源；圖片必須直接嵌入文章顯示 |
@@ -60,9 +61,29 @@
 6. **分類與標籤**：依主題、來源類型、所屬公司／產品分類打標籤；優先重用既有分類與標籤，不隨意新造近義標籤。`parentTag` 填文章在圖譜中連接的父標籤（通常是所屬公司或上層概念）。
 7. **顏色一致性**：不同主題、來源分類與標籤用不同顏色區分；同一標籤在所有地方顏色一致；主題顏色不用粉紅色，用偏橙色或更深的大地色。
 
-## 5. 資料格式（data/notes.json）
+## 5. 資料格式（Markdown Front Matter 與生成索引）
 
-每則收藏是一個物件，欄位如下：
+每篇知識文件是 `docs/` 下的獨立 Markdown，開頭以 YAML Front Matter 儲存中繼資料：
+
+```yaml
+---
+id: "unique-id"
+title: "標題"
+source: "筆記"
+category: "主題分類"
+tags: ["標籤"]
+author: "作者"
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+summary: "一句話摘要"
+source_url: "原始連結"
+parentTag: "圖譜父標籤"
+---
+```
+
+必填欄位：`id`、`title`、`source`、`category`、`tags`、`author`、`created_at`、`updated_at`、`summary`、`source_url`；`parentTag` 選填。
+
+`scripts/build_index.py` 讀取所有 Markdown 生成 `data/notes.json`，格式與網站相容，每則收藏是一個物件，欄位如下：
 
 ```json
 {
@@ -82,7 +103,8 @@
 
 - `id` 全域唯一，使用小寫英文與連字號。
 - `date` 是新增日期（Asia/Taipei），格式 `YYYY-MM-DD`，標籤文章清單依此排序。
-- `content` 必須與 `docs/` 下對應 Markdown 文件內容一致；修改文件時兩邊同步。
+- `content` 由生成程式取自 Markdown 正文，`date` 取自 `created_at`，`url` 取自 `source_url`；另保留 `created_at`、`updated_at`、`source_url` 欄位。
+- 修改知識只改 Markdown，然後執行 `python3 scripts/build_index.py` 更新索引；不得手動編輯 `data/notes.json`。
 - 不得擅自刪除或改名既有欄位；新增欄位前先確認前端相容。
 
 ## 6. 新增、修改、更新知識的標準流程
@@ -94,7 +116,7 @@
 3. **擴充檢索**：搜尋官方文件、獨立實測、使用者案例與反方觀點，涵蓋「是什麼、怎麼用、誰用過、效果如何、限制為何」。
 4. **隱私檢查**：內容若涉及私人資訊，先向使用者確認再入庫（見第 7 節）。
 5. **撰寫文件**：依第 4 節標準寫成獨立 Markdown 文件，存入 `docs/` 對應目錄。
-6. **同步資料**：在 `data/notes.json` 新增對應條目，`content` 與文件一致，分類、標籤、`parentTag` 設定正確。
+6. **生成索引**：文件 Front Matter 分類、標籤、`parentTag` 設定正確後，執行 `python3 scripts/build_index.py` 重新生成 `data/notes.json`；不得手動編輯索引檔。
 7. **驗證**：依第 10 節驗證後才推送。
 8. **推送與回報**：推送 GitHub，確認 GitHub Pages 已更新，回報修改檔案與 Commit SHA。
 
@@ -102,13 +124,13 @@
 
 1. 先完整閱讀既有文件與對應 `notes.json` 條目，理解原意再修改。
 2. 修正錯誤、補充新證據、更新過時資訊（價格、版本、功能）時，註明更新日期與來源。
-3. 同步修改 `docs/` 文件與 `data/notes.json` 的 `content`，兩邊保持一致。
+3. 只修改 `docs/` 下的 Markdown（並更新 Front Matter 的 `updated_at`），然後執行 `python3 scripts/build_index.py` 重新生成索引；不得手動編輯 `data/notes.json`。
 4. 不得在未經使用者同意下，刪除既有知識的實質內容；濃縮或改寫不得遺失原有證據與引用。
 
 ### 6.3 更新流程（晨報與週報）
 
 - 每日晨報彙報前一天新增或更新的文件；不要為了彙報而新增或修改文件。
-- 每週五整週統整寫成週報文件存入 `docs/weekly/`，同步加入 `data/notes.json`（`source` 為「週報」），推送並驗證。
+- 每週五整週統整寫成週報文件存入 `docs/weekly/`（Front Matter 的 `source` 為「週報」），執行生成程式更新索引，推送並驗證。
 - 週報與晨報不得包含私人資訊（見第 7 節）。
 
 ## 7. 隱私與公開規範
@@ -141,7 +163,7 @@
 每次修改後必須驗證功能，並確認部署結果，不能只看本機檔案：
 
 1. **確認修改真的生效**：讀回修改後的檔案或搜尋預期標記，抓出靜默替換失敗；不得讓使用者先發現錯誤。
-2. **資料驗證**：`data/notes.json` 必須是合法 JSON；`id` 不重複；`content` 與 `docs/` 文件一致；連結與圖片路徑有效。
+2. **資料驗證**：執行 `python3 scripts/build_index.py` 成功且重複執行結果一致；`data/notes.json` 是合法 JSON、`id` 不重複、文章數量與 `docs/` 文件相符；連結與圖片路徑有效。
 3. **程式驗證**：修改 `assets/app.js` 後做語法檢查；修改 CSS/JS 後更新 `index.html` 的資源版本號，避免手機快取舊版。
 4. **部署驗證**：推送後開啟線上網站確認新內容已上線（GitHub Pages 部署可能延遲），檢查新文件、圖片嵌入、圖譜連接是否正確。
 5. **手機驗證**：以手機版面檢查 Markdown 渲染、表格、圖片、目錄跳轉、標籤彈窗（背景留在原頁）、文章捲動鎖定等受影響的互動。

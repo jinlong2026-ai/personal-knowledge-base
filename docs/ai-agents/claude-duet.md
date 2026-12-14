@@ -1,3 +1,16 @@
+---
+id: "ai-agent-duet"
+title: "Claude Duet（Anthropic）整理與教學"
+source: "網路文章"
+category: "AI Agent"
+tags: ["Claude Duet", "Anthropic", "AI Agent", "教學"]
+author: "進財整理"
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+summary: "Anthropic 的主動式工作 agent：定期巡檢郵件與日曆、送晨間簡報、先準備工作再請你批准。"
+source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/claude-duet.md"
+parentTag: "Anthropic"
+---
 # Claude Duet（Anthropic）主動式工作 Agent：背景、相關工作與使用方法
 
 > 更新日期：2026-12-14。Duet 於 2026 年 12 月 10 日離開 research preview，方案與地區請以官方頁面為準。

@@ -1,3 +1,16 @@
+---
+id: "research-protocol"
+title: "研究助理工作協議"
+source: "筆記"
+category: "使用指南"
+tags: ["知識管理", "研究助理", "晨報", "週報"]
+author: "進財"
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+summary: "進財作為研究助理的標準流程：每份文件檢索查證、學術論文層次統整、每日晨報彙報昨日整理、週五整週統整。"
+source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/research-protocol.md"
+parentTag: "研究助理"
+---
 # 研究助理工作協議
 
 > 建立日期：2026-12-14。本文件定義進財作為研究助理，處理使用者提供資訊時的標準流程。
@@ -26,7 +39,7 @@
 4. **結構化寫作**：採學術論文層次——摘要、背景、相關工作、作法、實證案例、討論、結論、參考文獻。
 5. **案例呈現**：每個案例統一呈現「誰用了什麼、怎麼用、效果如何、問題為何、解讀」。
 6. **圖表與示意圖**：每份文件須加入圖表或示意圖輔助理解，包括網路檢索到的產品圖、架構圖（註明圖片來源）與自繪流程圖、比較圖；圖片加圖說編號，純文字不算完成。
-7. **入庫**：每個主題一份獨立 Markdown 文件（docs/ 下），同步寫入 data/notes.json，分類、打標籤，推送 GitHub 並驗證網站更新。
+7. **入庫**：每個主題一份獨立 Markdown 文件（docs/ 下），以 YAML Front Matter 記錄中繼資料（id、title、source、category、tags、author、created_at、updated_at、summary、source_url、parentTag）。Markdown 是唯一正式資料來源；寫入後執行 `python3 scripts/build_index.py` 生成 data/notes.json（不得手動編輯索引檔），推送 GitHub 並驗證網站更新。
 8. **公開提醒**：repo 為公開，內容若涉及私人資訊，先向使用者確認再入庫。
 
 ### 3.2 每日晨報

@@ -26,7 +26,9 @@ assets/
   app.js                    前端邏輯：搜尋篩選、Markdown 渲染、知識圖譜
   style.css                 樣式（日系大地色系、手機優先）
 data/
-  notes.json                正式收藏資料（網站實際讀取來源）
+  notes.json                自動生成的索引檔（勿手動編輯）
+scripts/
+  build_index.py            由 Markdown 生成 data/notes.json
 docs/
   research-protocol.md      研究助理工作協議
   ai-agents/                AI Agent 主題文件與示意圖
@@ -35,11 +37,11 @@ AGENTS.md                   AI Agent 治理規範
 README.md                   本文件
 ```
 
-正式收藏存於 `data/notes.json`；長篇文件以 Markdown 存於 `docs/`，並同步一份內容進 `notes.json` 的 `content` 欄位供網站呈現，兩邊必須一致。
+Markdown 是唯一正式的知識資料來源（Single Source of Truth）：每篇知識是 `docs/` 下的獨立 Markdown，以 YAML Front Matter 儲存中繼資料。`data/notes.json` 是由 `scripts/build_index.py` 自動生成的索引檔供網站讀取，不得手動編輯；修改 Markdown 後執行 `python3 scripts/build_index.py` 即可更新。
 
 ## 資料格式
 
-`data/notes.json` 每則收藏包含：
+每篇 Markdown 的 YAML Front Matter 包含 `id`、`title`、`source`、`category`、`tags`、`author`、`created_at`、`updated_at`、`summary`、`source_url` 與選填的 `parentTag`。生成後的 `data/notes.json` 每則收藏包含：
 
 ```json
 {

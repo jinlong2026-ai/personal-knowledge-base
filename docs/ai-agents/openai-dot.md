@@ -1,3 +1,16 @@
+---
+id: "ai-agent-dot"
+title: "Dot（OpenAI Dots）整理與教學"
+source: "網路文章"
+category: "AI Agent"
+tags: ["Dot", "OpenAI", "AI Agent", "教學"]
+author: "進財整理"
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+summary: "OpenAI 的 always-on agent：以長期目標、standing brief 與 Custom Rules 持續推進專案。"
+source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/openai-dot.md"
+parentTag: "OpenAI"
+---
 # Dot（OpenAI Dots）Always-On Agent：背景、相關工作與使用方法
 
 > 更新日期：2026-12-14。Dots 於 2026 年 9 月推出，12 月擴大到更多方案；可用性與額度請以官方說明為準。

@@ -1,3 +1,16 @@
+---
+id: "ai-agent-muse"
+title: "Muse（Meta）整理與教學"
+source: "網路文章"
+category: "AI Agent"
+tags: ["Muse", "Meta", "AI Agent", "教學"]
+author: "進財整理"
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+summary: "Meta 的個人 AI agent：用雲端電腦、瀏覽器與連結服務實際把事情做完，重要動作先批准。"
+source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/muse.md"
+parentTag: "Meta"
+---
 # Muse（Meta）個人 AI Agent：背景、相關工作與使用方法
 
 > 更新日期：2026-12-14。本文整理公開資料，方案與功能請以官方頁面為準。

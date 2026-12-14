@@ -1,3 +1,16 @@
+---
+id: "ai-agent-grok-bot"
+title: "Grok Bot（xAI）整理與教學"
+source: "網路文章"
+category: "AI Agent"
+tags: ["Grok Bot", "xAI", "AI Agent", "教學"]
+author: "進財整理"
+created_at: "2026-12-14"
+updated_at: "2026-12-14"
+summary: "xAI 的多 Bot 隊友系統：每個 Bot 一個職責，共用雲端電腦，以 Skill 與 Routine 自動化重複工作。"
+source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/grok-bot.md"
+parentTag: "xAI"
+---
 # Grok Bot（xAI）多 Agent 隊友系統：背景、相關工作與使用方法
 
 > 更新日期：2026-12-14。Grok Bot 與 Grok 聊天 App 是不同產品；方案與功能請以官方文件為準。
