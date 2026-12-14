@@ -223,7 +223,7 @@ function buildGraph(){
   });
   const perTagIdx={};
   state.notes.slice(0,70).forEach((note,i)=>{
-    const primary=(note.tags||[]).find(t=>tagSet.has(t));
+    const primary=(note.parentTag&&tagSet.has(note.parentTag))?note.parentTag:((note.tags||[])[1]&&(tagSet.has(note.tags[1]))?note.tags[1]:(note.tags||[]).find(t=>tagSet.has(t)));
     const parent=nodes.find(n=>n.id===(primary?'tag:'+primary:'cat:'+note.category));
     const key=parent?parent.id:'none';
     const idx=perTagIdx[key]=(perTagIdx[key]||0)+1;
