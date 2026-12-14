@@ -10,7 +10,7 @@
 
 ## 功能
 
-- **知識圖譜**：打開先看完整圖譜，心智圖式階層連接（知識庫 → 主題 → 標籤 → 文章，例如 Dot 文章連到 OpenAI，OpenAI 再連到 AI Agent）；有機分布、可拖曳平移、雙指縮放，顯示 3–4 個層級
+- **知識圖譜**：打開先看完整圖譜，兩種模式——分類圖譜（心智圖階層：知識庫 → 主題 → 標籤 → 文章）與文章關聯圖譜（依 relations 關係連接，可依主題與關係類型篩選）；有機分布、可拖曳平移、雙指縮放，靜止時自動停止運算
 - **主題**：主題色塊與標籤雲；不同主題、來源分類與標籤以不同顏色區分（明亮日系大地色系，主題不用粉紅色）
 - **搜尋**：全文搜尋標題、摘要、內容、作者、分類與標籤，附來源快捷篩選
 - **收藏**：依新增日期排序，附搜尋框與來源分類快捷篩選按鈕（筆記、網路文章、Threads 等）
@@ -48,7 +48,7 @@ Markdown 是唯一正式的知識資料來源（Single Source of Truth）：每�
 
 ## 資料格式
 
-每篇 Markdown 的 YAML Front Matter 包含 `id`、`title`、`source`、`category`、`tags`、`author`、`created_at`、`updated_at`、`summary`、`source_url`，以及分層與證據欄位 `note_type`（source／research／synthesis）、`verification_status`、`review_after`、`evidence`（結構化證據紀錄）與選填的 `parentTag`。生成後的 `data/notes.json` 每則收藏包含：
+每篇 Markdown 的 YAML Front Matter 包含 `id`、`title`、`source`、`category`、`tags`、`author`、`created_at`、`updated_at`、`summary`、`source_url`，以及分層與證據欄位 `note_type`（source／research／synthesis）、`verification_status`、`review_after`、`evidence`（結構化證據紀錄）、`relations`（文章關聯：目標 ID、關係類型、理由）與選填的 `parentTag`。生成後的 `data/notes.json` 每則收藏包含：
 
 ```json
 {

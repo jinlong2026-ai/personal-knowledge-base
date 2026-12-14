@@ -28,6 +28,10 @@ evidence:
     checked_at: "2026-12-15"
     verification_status: "已查證"
     evidence_note: "教學型實測，限制描述需與官方文件交叉確認。來源發布日期未確認，補齊前維持待查證。"
+relations:
+  - target: "ai-agent-grok-bot"
+    type: "compares_with"
+    reason: "Dot 用 standing brief 與 Custom Rules 治理單一 agent，Grok Bot 用職責邊界治理多個 Bots"
 ---
 # Dot（OpenAI Dots）Always-On Agent：背景、相關工作與使用方法
 

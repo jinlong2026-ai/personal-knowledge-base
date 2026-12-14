@@ -42,7 +42,14 @@
     "source_url": "",
     "parentTag": "AI 工程",
     "note_type": "source",
-    "verification_status": "待查證"
+    "verification_status": "待查證",
+    "relations": [
+      {
+        "target": "ai-agent-grok-bot",
+        "type": "related_to",
+        "reason": "多 Bot 分工、Skill 與 Routine 涉及軟體工程的流程自動化與 CI 思維"
+      }
+    ]
   },
   {
     "id": "research-protocol",
@@ -65,7 +72,19 @@
     "source_url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/research-protocol.md",
     "parentTag": "研究助理",
     "note_type": "synthesis",
-    "verification_status": "已查證"
+    "verification_status": "已查證",
+    "relations": [
+      {
+        "target": "ai-agent-muse",
+        "type": "applies_to",
+        "reason": "研究助理協議的晨報、知識整理與批准界線，可直接對照 Muse 的實際運作方式"
+      },
+      {
+        "target": "welcome",
+        "type": "extends",
+        "reason": "本協議延伸知識庫使用說明，定義檢索、證據與入庫的完整流程"
+      }
+    ]
   },
   {
     "id": "programming-education-ai",
@@ -88,7 +107,14 @@
     "source_url": "",
     "parentTag": "AI",
     "note_type": "source",
-    "verification_status": "待查證"
+    "verification_status": "待查證",
+    "relations": [
+      {
+        "target": "ai-agent-muse",
+        "type": "applies_to",
+        "reason": "個人 agent 的任務委派與批准機制可轉成課堂案例，討論學生使用 AI 的邊界與學術誠信"
+      }
+    ]
   },
   {
     "id": "ai-agent-muse",
@@ -131,6 +157,18 @@
         "checked_at": "2026-12-15",
         "verification_status": "待查證",
         "evidence_note": "單一作者報導，未取得 Meta 官方原始說明，標待查證"
+      }
+    ],
+    "relations": [
+      {
+        "target": "ai-agent-duet",
+        "type": "compares_with",
+        "reason": "同為個人 agent，Muse 強調消費端日常任務，Duet 強調主動巡檢與晨報，適合對照自主程度與批准設計"
+      },
+      {
+        "target": "ai-agent-dot",
+        "type": "compares_with",
+        "reason": "兩者皆以長期目標與批准機制治理自主權，入口生態系不同（Meta App 對 ChatGPT）"
       }
     ]
   },
@@ -220,6 +258,13 @@
         "verification_status": "待查證",
         "evidence_note": "個人自述，樣本小，效果不可外推。來源發布日期未確認，補齊前維持待查證。"
       }
+    ],
+    "relations": [
+      {
+        "target": "ai-agent-grok-bot",
+        "type": "compares_with",
+        "reason": "Duet 以單一 agent 主動巡檢降低設定成本，Grok Bot 以多 Bot 分工換取組裝自由度"
+      }
     ]
   },
   {
@@ -263,6 +308,13 @@
         "checked_at": "2026-12-15",
         "verification_status": "已查證",
         "evidence_note": "教學型實測，限制描述需與官方文件交叉確認。來源發布日期未確認，補齊前維持待查證。"
+      }
+    ],
+    "relations": [
+      {
+        "target": "ai-agent-grok-bot",
+        "type": "compares_with",
+        "reason": "Dot 用 standing brief 與 Custom Rules 治理單一 agent，Grok Bot 用職責邊界治理多個 Bots"
       }
     ]
   }

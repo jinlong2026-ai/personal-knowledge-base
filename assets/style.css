@@ -76,3 +76,10 @@ form label{display:block;margin:14px 0;font-weight:650}form input,form textarea,
 .related b{line-height:1.45}
 .related small{color:var(--muted)}
 .related .badge{justify-self:start}
+
+.graph-controls{position:absolute;left:12px;right:12px;bottom:64px;display:flex;gap:6px;flex-wrap:wrap;z-index:5}
+.graph-controls select{border:1px solid var(--border,#e5d5c3);border-radius:999px;padding:6px 10px;background:rgba(255,251,243,.92);font-size:13px}
+.relations{display:grid;gap:8px;margin:10px 0 18px}
+.relations button{text-align:left;border:1px solid #ead9c2;background:#fffaf0;border-radius:14px;padding:10px 12px;display:grid;gap:3px}
+.relations small{color:#7a6a58;line-height:1.5}
+.rel-type{font-size:12px;font-weight:700;color:#c96f4a}

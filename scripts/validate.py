@@ -137,6 +137,19 @@ def validate(root, check_external=False):
             local = (path.parent / target.split("#")[0]).resolve()
             if not local.exists():
                 errors.append(f"{rel}: local link/image not found: {target}")
+    REL_TYPES = {"related_to", "supports", "contradicts", "extends",
+                 "compares_with", "depends_on", "applies_to", "updates"}
+    for meta, body, rel in notes:
+        for i, r in enumerate(meta.get("relations") or []):
+            for f in ("target", "type", "reason"):
+                if not r.get(f):
+                    errors.append(f"{rel}: relations[{i}] missing '{f}'")
+            if r.get("type") not in REL_TYPES:
+                errors.append(f"{rel}: relations[{i}] invalid type '{r.get('type')}'")
+            if r.get("target") == meta.get("id"):
+                errors.append(f"{rel}: relations[{i}] points to itself")
+            elif r.get("target") not in ids:
+                errors.append(f"{rel}: relations[{i}] target '{r.get('target')}' does not exist")
     # JSON index consistency
     index_path = root / "data" / "notes.json"
     if not index_path.exists():

@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="assets/style.css?v=20261214-1746">
+  <link rel="stylesheet" href="assets/style.css?v=20261215-0235">
 </head>
 <body>
   <main id="app">
@@ -23,6 +23,18 @@
         </div>
         <button id="add-btn" class="round-btn" type="button" aria-label="新增筆記">＋</button>
       </header>
+      <div class="graph-controls">
+        <button id="graph-mode-cat" class="chip active" type="button">分類圖譜</button>
+        <button id="graph-mode-rel" class="chip" type="button">關聯圖譜</button>
+        <select id="graph-cat-filter" aria-label="依主題篩選"><option value="">全部主題</option></select>
+        <select id="graph-rel-filter" aria-label="依關係類型篩選">
+          <option value="">全部關係</option><option value="related_to">相關</option>
+          <option value="supports">支持</option><option value="contradicts">反駁</option>
+          <option value="extends">延伸</option><option value="compares_with">比較</option>
+          <option value="depends_on">前置知識</option><option value="applies_to">實際應用</option>
+          <option value="updates">更新</option>
+        </select>
+      </div>
       <div class="graph-hint">點主題看收藏 · 拖曳移動 · 雙指縮放</div>
     </section>
 
@@ -93,6 +105,6 @@
     </form>
   </dialog>
 
-  <script src="assets/app.js?v=20261214-1746"></script>
+  <script src="assets/app.js?v=20261215-0235"></script>
 </body>
 </html>

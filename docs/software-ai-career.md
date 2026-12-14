@@ -12,6 +12,10 @@ source_url: ""
 parentTag: "AI 工程"
 note_type: "source"
 verification_status: "待查證"
+relations:
+  - target: "ai-agent-grok-bot"
+    type: "related_to"
+    reason: "多 Bot 分工、Skill 與 Routine 涉及軟體工程的流程自動化與 CI 思維"
 ---
 收藏建議分類：
 - 後端架構與系統設計

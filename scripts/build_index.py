@@ -118,7 +118,7 @@ def main():
         }
         if meta.get("parentTag"):
             note["parentTag"] = meta["parentTag"]
-        for extra in ("note_type", "verification_status", "review_after", "evidence"):
+        for extra in ("note_type", "verification_status", "review_after", "evidence", "relations"):
             if meta.get(extra):
                 note[extra] = meta[extra]
         notes.append(note)

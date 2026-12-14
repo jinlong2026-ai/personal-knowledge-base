@@ -160,6 +160,41 @@
           }
         }
       }
+    },
+    "relations": {
+      "type": "array",
+      "description": "文章關聯；建立前必須閱讀相關文章，不得只因標籤相同宣稱支持/反駁",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "type",
+          "reason"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "目標文章 ID，必須存在"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "related_to",
+              "supports",
+              "contradicts",
+              "extends",
+              "compares_with",
+              "depends_on",
+              "applies_to",
+              "updates"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "additionalProperties": true

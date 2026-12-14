@@ -28,7 +28,7 @@
 - Repository：`jinlong2026-ai/personal-knowledge-base`（**公開**，見第 7 節隱私規範）
 - 前端：原生 HTML / CSS / JavaScript，無框架、無套件相依。
 - 資料（Single Source of Truth）：Markdown 是唯一正式的知識資料來源，存於 `docs/` 並以 YAML Front Matter 儲存中繼資料；`data/notes.json` 是由 `scripts/build_index.py` 自動生成的索引檔，供網站讀取，**不得手動編輯**。
-- 圖譜：Canvas 繪製的心智圖階層——知識庫 → 主題（category）→ 標籤（tag）→ 文章（note）。文章節點連到其 `parentTag`（例如 Dot 文章連到 OpenAI，OpenAI 再連到 AI Agent）。
+- 圖譜：Canvas 繪製，兩種模式——分類圖譜（心智圖階層：知識庫 → 主題 → 標籤 → 文章，文章連到 `parentTag`）與文章關聯圖譜（依 `relations` 連接，可依主題與關係類型篩選）。圖譜靜止時停止動畫運算以節省效能，互動時喚醒。
 - 本機筆記：網站內新增的筆記只存在瀏覽器 `localStorage`（`kb-local-notes`），不屬於正式收藏；正式入庫必須由 Agent 寫入 Repository。
 
 ## 3. 目錄與檔案用途
@@ -65,8 +65,9 @@
 3. **案例呈現**：Research Note 每個案例統一寫明「誰用了什麼、怎麼用、效果如何、問題為何」。無法以來源證據回答這三點的案例，不要寫入。
 4. **圖表**：以實際理解需求為準，不強制每篇加圖片；需要時用檢索圖（註明來源）或自繪流程／比較圖，加圖說編號，圖片直接嵌入文章顯示，不得只放連結。
 5. **結構化證據與查證狀態**：重要主張在 Front Matter `evidence` 逐筆記錄 claim、source_url、source_type、published_at、checked_at、verification_status（已查證／待查證／無法查證／存在爭議）、evidence_note。無法確認的資訊不得標示為已查證；無原始證據標待查證，不得補造來源。客觀事實、作者觀點、AI 推論分開標示；新證據與既有內容矛盾時記錄差異及修改原因；快速變動的產品資訊設定 `review_after` 重新查證日期。
-6. **分類與標籤**：依主題、來源類型、所屬公司／產品分類打標籤；優先重用既有分類與標籤，不隨意新造近義標籤。`parentTag` 填文章在圖譜中連接的父標籤（通常是所屬公司或上層概念）。
-7. **顏色一致性**：不同主題、來源分類與標籤用不同顏色區分；同一標籤在所有地方顏色一致；主題顏色不用粉紅色，用偏橙色或更深的大地色。
+6. **知識關聯**（`relations`）：每筆含目標文章 ID（`target`）、關係類型（`type`：related_to 相關、supports 支持、contradicts 反駁、extends 延伸、compares_with 比較、depends_on 前置知識、applies_to 實際應用、updates 更新）與理由（`reason`）。建立關係前必須閱讀相關文章，不得只因標籤相同就宣稱支持或反駁關係。關係目標必須存在，驗證程式會檢查。
+7. **分類與標籤**：依主題、來源類型、所屬公司／產品分類打標籤；優先重用既有分類與標籤，不隨意新造近義標籤。`parentTag` 填文章在圖譜中連接的父標籤（通常是所屬公司或上層概念）。
+8. **顏色一致性**：不同主題、來源分類與標籤用不同顏色區分；同一標籤在所有地方顏色一致；主題顏色不用粉紅色，用偏橙色或更深的大地色。
 
 ## 5. 資料格式（Markdown Front Matter 與生成索引）
 
@@ -96,6 +97,10 @@ evidence:
     checked_at: "2026-12-15"
     verification_status: "待查證"
     evidence_note: "證據內容、限制與支持程度"
+relations:
+  - target: "other-note-id"
+    type: "compares_with"
+    reason: "建立關係的理由"
 ---
 ```
 

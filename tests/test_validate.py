@@ -146,3 +146,27 @@ evidence:
         self.good_index()
         errors, _ = validator.validate(self.tmp)
         self.assertTrue(any("note_type" in e for e in errors))
+
+
+class RelationsTest(ValidateTest):
+    def test_relation_to_missing_target_is_error(self):
+        bad = GOOD.replace('note_type: "source"', '''note_type: "source"
+relations:
+  - target: "nope"
+    type: "related_to"
+    reason: "x"''')
+        self.write("a.md", bad)
+        self.good_index()
+        errors, _ = validator.validate(self.tmp)
+        self.assertTrue(any("does not exist" in e for e in errors))
+
+    def test_invalid_relation_type_is_error(self):
+        bad = GOOD.replace('note_type: "source"', '''note_type: "source"
+relations:
+  - target: "good-note"
+    type: "likes"
+    reason: "x"''')
+        self.write("a.md", bad)
+        self.good_index()
+        errors, _ = validator.validate(self.tmp)
+        self.assertTrue(any("invalid type" in e or "itself" in e for e in errors))

@@ -28,6 +28,10 @@ evidence:
     checked_at: "2026-12-15"
     verification_status: "待查證"
     evidence_note: "個人自述，樣本小，效果不可外推。來源發布日期未確認，補齊前維持待查證。"
+relations:
+  - target: "ai-agent-grok-bot"
+    type: "compares_with"
+    reason: "Duet 以單一 agent 主動巡檢降低設定成本，Grok Bot 以多 Bot 分工換取組裝自由度"
 ---
 # Claude Duet（Anthropic）主動式工作 Agent：背景、相關工作與使用方法
 

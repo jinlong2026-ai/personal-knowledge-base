@@ -12,6 +12,10 @@ source_url: ""
 parentTag: "AI"
 note_type: "source"
 verification_status: "待查證"
+relations:
+  - target: "ai-agent-muse"
+    type: "applies_to"
+    reason: "個人 agent 的任務委派與批准機制可轉成課堂案例，討論學生使用 AI 的邊界與學術誠信"
 ---
 追蹤方向：
 - LLM 如何改變程式教學與評量

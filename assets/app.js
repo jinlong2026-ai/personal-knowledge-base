@@ -1,4 +1,6 @@
-const state={notes:[],query:'',source:'全部',feedQuery:'',feedSource:'全部'};
+const state={notes:[],query:'',source:'全部',feedQuery:'',feedSource:'全部',graphMode:'category',graphCat:'',graphRel:''};
+const REL_LABELS={related_to:'相關',supports:'支持',contradicts:'反駁／矛盾',extends:'延伸',compares_with:'比較',depends_on:'前置知識',applies_to:'實際應用',updates:'更新既有知識'};
+const REL_COLORS={related_to:'#38618c',supports:'#6a994e',contradicts:'#b55242',extends:'#2a7f76',compares_with:'#c96f4a',depends_on:'#8c5e58',applies_to:'#d9a441',updates:'#7d8c3f'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localNotes=()=>{try{return JSON.parse(localStorage.getItem('kb-local-notes')||'[]')}catch{return[]}};
@@ -34,6 +36,8 @@ function bindCards(root){
 }
 function renderAll(){
   const cats=counts('category'),tags=counts('tags');
+  const catSel=$('graph-cat-filter');
+  if(catSel&&catSel.options.length!==cats.length+1){catSel.innerHTML='<option value="">全部主題</option>'+cats.map(([name])=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');catSel.value=state.graphCat}
   $('graph-stats').textContent=`${state.notes.length} 則收藏 · ${cats.length} 個主題 · ${tags.length} 個標籤`;
   $('topic-tiles').innerHTML=cats.map(([name,count],i)=>
     `<button class="tile" data-topic="${esc(name)}" type="button" style="background:linear-gradient(140deg,${PALETTE[i%PALETTE.length]},${PALETTE[(i+3)%PALETTE.length]})"><b>${esc(name)}</b><span>${count} 則收藏</span></button>`).join('');
@@ -133,6 +137,10 @@ function showDetail(id){
     ${toc.length>1?`<nav class="toc"><b>目錄</b>${toc.map(t=>`<button type="button" data-toc="${esc(t)}">${esc(t)}</button>`).join('')}</nav>`:''}
     <div class="markdown-body">${renderMarkdown(n.content)}</div>
     <div style="margin:18px 0;display:flex;gap:7px;flex-wrap:wrap">${(n.tags||[]).map(t=>`<button class="tag" data-detail-tag="${esc(t)}" type="button" style="${tagStyle(t)}">#${esc(t)}</button>`).join('')}</div>
+    ${(()=>{const out=(n.relations||[]).map(r=>({...r,note:state.notes.find(x=>x.id===r.target),dir:'→'})).filter(r=>r.note);
+      const inc=state.notes.filter(x=>x.id!==n.id).flatMap(x=>(x.relations||[]).filter(r=>r.target===n.id).map(r=>({...r,note:x,dir:'←'})));
+      const all=[...out,...inc];
+      return all.length?`<h3 class="related-title">知識關聯</h3><div class="relations">${all.map(r=>`<button type="button" data-related="${esc(r.note.id)}"><span class="rel-type">${r.dir} ${esc(REL_LABELS[r.type]||r.type)}</span><b>${esc(r.note.title)}</b><small>${esc(r.reason)}</small></button>`).join('')}</div>`:''})()}
     ${related.length?`<h3 class="related-title">相關文章</h3><div class="related">${related.map(r=>`<button type="button" data-related="${esc(r.note.id)}"><span class="badge" style="background:${sourceColor(r.note.source)}22;color:${sourceColor(r.note.source)}">${esc(r.note.source)}</span><b>${esc(r.note.title)}</b><small>${esc(r.note.date)} · ${(r.note.tags||[]).filter(t=>(n.tags||[]).includes(t)).map(t=>'#'+esc(t)).join(' ')}</small></button>`).join('')}</div>`:''}
     ${n.url?`<p><a href="${esc(n.url)}" target="_blank" rel="noopener">開啟原始連結 ↗</a></p>`:''}`;
   $('detail').querySelectorAll('[data-detail-tag]').forEach(b=>b.onclick=()=>{closeDialog($('detail-dialog'));openSheet('tag',b.dataset.detailTag)});
@@ -150,7 +158,7 @@ function showDetail(id){
 function switchView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
-  if(name==='graph')requestAnimationFrame(()=>{resizeGraph();if(!graph.raf)animateGraph()});
+  if(name==='graph')requestAnimationFrame(()=>{resizeGraph();wakeGraph()});
   window.scrollTo(0,0);
 }
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
@@ -208,6 +216,7 @@ function resizeGraph(){
 function jitter(seed,amt){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))%997;return((h/997)-.5)*2*amt}
 function buildGraph(){
   resizeGraph();
+  if(state.graphMode==='relations')return buildRelationGraph();
   graph.scale=.78;graph.ox=graph.w/2*(1-graph.scale);graph.oy=graph.h/2*(1-graph.scale);
   const cx=graph.w/2,cy=graph.h/2+10;
   const nodes=[{id:'__center',label:'知識庫',type:'center',r:42,x:cx,y:cy,ax:cx,ay:cy,vx:0,vy:0,fixed:true,phase:0,color:'#f2b705'}];
@@ -265,12 +274,41 @@ function buildGraph(){
   graph.nodes=nodes;graph.links=links.filter(l=>nodes.some(n=>n.id===l.a)&&nodes.some(n=>n.id===l.b));
   if(!graph.raf)animateGraph();
 }
+function buildRelationGraph(){
+  const cx=graph.w/2,cy=graph.h/2+10;
+  graph.scale=.9;graph.ox=graph.w/2*(1-graph.scale);graph.oy=graph.h/2*(1-graph.scale);
+  let notes=state.notes.filter(n=>!state.graphCat||n.category===state.graphCat);
+  const edges=[];
+  notes.forEach(n=>(n.relations||[]).forEach(r=>{
+    if(state.graphRel&&r.type!==state.graphRel)return;
+    if(notes.some(x=>x.id===r.target))edges.push({a:'note:'+n.id,b:'note:'+r.target,strength:.8,main:true,rel:r.type});
+  }));
+  const linked=new Set(edges.flatMap(e=>[e.a,e.b]));
+  notes=notes.filter(n=>linked.has('note:'+n.id)).slice(0,60);
+  const catColor={};counts('category').forEach(([name],i)=>catColor[name]=PALETTE[i%PALETTE.length]);
+  graph.nodes=notes.map((note,i)=>{
+    const a=i/Math.max(notes.length,1)*Math.PI*2+jitter(note.id,.3);
+    const dist=Math.min(graph.w,graph.h)*.34+jitter(note.id+'d',40);
+    const x=cx+Math.cos(a)*dist,y=cy+Math.sin(a)*dist;
+    return{id:'note:'+note.id,label:note.title,type:'note',noteId:note.id,r:16,
+      color:catColor[note.category]||'#2a9d8f',x,y,ax:x,ay:y,vx:0,vy:0,phase:i*.4};
+  });
+  graph.links=edges.filter(e=>graph.nodes.some(n=>n.id===e.a)&&graph.nodes.some(n=>n.id===e.b));
+  graph.idle=0;if(!graph.raf)animateGraph();
+}
+function wakeGraph(){graph.idle=0;if($('view-graph').classList.contains('active')&&!graph.raf)animateGraph()}
+function setGraphMode(mode){
+  state.graphMode=mode;
+  $('graph-mode-cat').classList.toggle('active',mode==='category');
+  $('graph-mode-rel').classList.toggle('active',mode==='relations');
+  buildGraph();
+}
 function toGraph(e){
   const r=cv.getBoundingClientRect();
   return{x:(e.clientX-r.left-graph.ox)/graph.scale,y:(e.clientY-r.top-graph.oy)/graph.scale};
 }
 function nodeAt(p){return [...graph.nodes].reverse().find(n=>Math.hypot(n.x-p.x,n.y-p.y)<n.r+10)}
-cv.addEventListener('pointerdown',e=>{
+cv.addEventListener('pointerdown',e=>{wakeGraph();
   cv.setPointerCapture(e.pointerId);
   graph.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(graph.pointers.size===2){
@@ -306,7 +344,7 @@ function endPointer(e){
 }
 cv.addEventListener('pointerup',endPointer);
 cv.addEventListener('pointercancel',endPointer);
-cv.addEventListener('wheel',e=>{e.preventDefault();graph.scale=Math.min(2.6,Math.max(.5,graph.scale*(e.deltaY<0?1.09:.92)))},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();wakeGraph();graph.scale=Math.min(2.6,Math.max(.5,graph.scale*(e.deltaY<0?1.09:.92)))},{passive:false});
 addEventListener('resize',()=>{if($('view-graph').classList.contains('active'))resizeGraph()});
 
 function animateGraph(){
@@ -330,11 +368,12 @@ function animateGraph(){
     if(!a.fixed){a.vx-=dx/d*f;a.vy-=dy/d*f}
     if(!b.fixed){b.vx+=dx/d*f;b.vy+=dy/d*f}
   }
+  let energy=0;
   graph.nodes.forEach(n=>{
     if(n.fixed||graph.drag?.node===n)return;
     n.vx+=Math.sin(t*.7+n.phase)*.008+((n.ax??graph.w/2)-n.x)*.006;
     n.vy+=Math.cos(t*.6+n.phase)*.008+((n.ay??graph.h/2)-n.y)*.006;
-    n.vx*=.90;n.vy*=.90;n.x+=n.vx;n.y+=n.vy;
+    n.vx*=.90;n.vy*=.90;n.x+=n.vx;n.y+=n.vy;energy+=Math.abs(n.vx)+Math.abs(n.vy);
     n.x=Math.max(-900,Math.min(graph.w+900,n.x));
     n.y=Math.max(-900,Math.min(graph.h+900,n.y));
   });
@@ -348,7 +387,7 @@ function animateGraph(){
     const a=byId.get(l.a),b=byId.get(l.b);if(!a||!b)return;
     const active=graph.hover&&(l.a===graph.hover.id||l.b===graph.hover.id);
     const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-    grad.addColorStop(0,a.color);grad.addColorStop(1,b.color);
+    grad.addColorStop(0,l.rel?(REL_COLORS[l.rel]||a.color):a.color);grad.addColorStop(1,l.rel?(REL_COLORS[l.rel]||b.color):b.color);
     ctx.strokeStyle=grad;ctx.globalAlpha=active?.95:(l.main?.62:.2);ctx.lineWidth=active?2.8:(l.main?2.1:1.1);
     ctx.setLineDash([7,11]);ctx.lineDashOffset=-t*44-i*3;
     const mx=(a.x+b.x)/2+Math.sin(t+i)*9,my=(a.y+b.y)/2+Math.cos(t*.8+i)*9;
@@ -390,5 +429,11 @@ function animateGraph(){
     }
   });
   ctx.restore();
+  graph.idle=(energy<graph.nodes.length*.02&&!graph.drag&&!graph.hover)?(graph.idle||0)+1:0;
+  if(graph.idle>90){cancelAnimationFrame(graph.raf);graph.raf=0;graph.idle=0}
 }
+$('graph-mode-cat').onclick=()=>setGraphMode('category');
+$('graph-mode-rel').onclick=()=>setGraphMode('relations');
+$('graph-cat-filter').onchange=e=>{state.graphCat=e.target.value;if(state.graphMode==='relations')buildGraph()};
+$('graph-rel-filter').onchange=e=>{state.graphRel=e.target.value;if(state.graphMode==='relations')buildGraph()};
 load();

@@ -12,6 +12,13 @@ source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main
 parentTag: "研究助理"
 note_type: "synthesis"
 verification_status: "已查證"
+relations:
+  - target: "ai-agent-muse"
+    type: "applies_to"
+    reason: "研究助理協議的晨報、知識整理與批准界線，可直接對照 Muse 的實際運作方式"
+  - target: "welcome"
+    type: "extends"
+    reason: "本協議延伸知識庫使用說明，定義檢索、證據與入庫的完整流程"
 ---
 # 研究助理工作協議
 

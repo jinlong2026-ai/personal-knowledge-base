@@ -28,6 +28,13 @@ evidence:
     checked_at: "2026-12-15"
     verification_status: "待查證"
     evidence_note: "單一作者報導，未取得 Meta 官方原始說明，標待查證"
+relations:
+  - target: "ai-agent-duet"
+    type: "compares_with"
+    reason: "同為個人 agent，Muse 強調消費端日常任務，Duet 強調主動巡檢與晨報，適合對照自主程度與批准設計"
+  - target: "ai-agent-dot"
+    type: "compares_with"
+    reason: "兩者皆以長期目標與批准機制治理自主權，入口生態系不同（Meta App 對 ChatGPT）"
 ---
 # Muse（Meta）個人 AI Agent：背景、相關工作與使用方法
 
