@@ -1,0 +1,66 @@
+name: Validate and deploy knowledge base
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deployments at once; a newer push supersedes the old run.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate knowledge data (format only, not fact-checking)
+        run: python3 scripts/validate.py
+
+      - name: Regenerate JSON index and fail if it drifted from Markdown
+        run: |
+          python3 scripts/build_index.py
+          if ! git diff --exit-code -- data/notes.json; then
+            echo "::error::data/notes.json is out of date. Run python3 scripts/build_index.py locally and commit the result."
+            exit 1
+          fi
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Basic site smoke test
+        run: |
+          python3 - << 'EOF'
+          import json, pathlib
+          for f in ["index.html", "assets/app.js", "assets/style.css", "data/notes.json"]:
+              assert pathlib.Path(f).exists(), f"missing {f}"
+          notes = json.loads(pathlib.Path("data/notes.json").read_text(encoding="utf-8"))
+          assert notes, "notes.json is empty"
+          ids = [n["id"] for n in notes]
+          assert len(ids) == len(set(ids)), "duplicate ids in notes.json"
+          print(f"smoke test ok: {len(notes)} notes")
+          EOF
+          node --check assets/app.js
+
+      # Deployment only happens after every check above passed.
+      # The workflow never commits back to the repo, so it cannot loop.
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
