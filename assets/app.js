@@ -2,7 +2,7 @@ const state={notes:[],query:'',source:'全部',feedQuery:'',feedSource:'全部'}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localNotes=()=>{try{return JSON.parse(localStorage.getItem('kb-local-notes')||'[]')}catch{return[]}};
-const PALETTE=['#8b6cff','#2dd4bf','#ffb020','#ff6b9d','#4cc9f0','#a3e635','#fb923c','#e879f9'];
+const PALETTE=['#ef7aa5','#7fb069','#4ea8de','#f2b705','#9b7ede','#eb6a4a','#2a9d8f','#f28bb4'];
 
 async function load(){
   try{const r=await fetch('data/notes.json',{cache:'no-store'});state.notes=await r.json()}catch{state.notes=[]}
@@ -185,30 +185,57 @@ function resizeGraph(){
 }
 function buildGraph(){
   resizeGraph();
-  const old=new Map(graph.nodes.map(n=>[n.id,n]));
-  const cx=graph.w/2,cy=graph.h/2+10,base=Math.min(graph.w,graph.h);
-  const nodes=[{id:'__center',label:'知識庫',type:'center',r:42,x:cx,y:cy,vx:0,vy:0,fixed:true,phase:0,color:'#ffb020'}];
+  const cx=graph.w/2,cy=graph.h/2+10;
+  const nodes=[{id:'__center',label:'知識庫',type:'center',r:42,x:cx,y:cy,ax:cx,ay:cy,vx:0,vy:0,fixed:true,phase:0,color:'#f2b705'}];
   const links=[];
+  const catColor={};
   counts('category').forEach(([name,count],i,arr)=>{
-    const a=i/Math.max(arr.length,1)*Math.PI*2-Math.PI/2,prev=old.get('cat:'+name);
+    const a=i/Math.max(arr.length,1)*Math.PI*2-Math.PI/2;
+    const x=cx+Math.cos(a)*graph.w*.30,y=cy+Math.sin(a)*graph.h*.24;
+    catColor[name]=PALETTE[i%PALETTE.length];
     nodes.push({id:'cat:'+name,label:name,type:'category',value:name,count,r:34+Math.min(count,10)*2.4,
-      color:PALETTE[i%PALETTE.length],x:cx+Math.cos(a)*graph.w*.33,y:cy+Math.sin(a)*graph.h*.27,ax:cx+Math.cos(a)*graph.w*.33,ay:cy+Math.sin(a)*graph.h*.27,vx:0,vy:0,phase:i*.8});
-    links.push({a:'__center',b:'cat:'+name,strength:.8});
+      color:catColor[name],x,y,ax:x,ay:y,vx:0,vy:0,phase:i*.8});
+    links.push({a:'__center',b:'cat:'+name,strength:.8,main:true});
   });
-  counts('tags').slice(0,14).forEach(([tag,count],i,arr)=>{
-    const a=i/Math.max(arr.length,1)*Math.PI*2+.35,prev=old.get('tag:'+tag);
+  const tagList=counts('tags').slice(0,16);
+  const tagSet=new Set(tagList.map(([t])=>t));
+  const tagCat={};
+  tagList.forEach(([tag])=>{
+    const per={};
+    state.notes.forEach(n=>{if((n.tags||[]).includes(tag))per[n.category]=(per[n.category]||0)+1});
+    tagCat[tag]=Object.entries(per).sort((a,b)=>b[1]-a[1])[0]?.[0];
+  });
+  const perCatTotal={},perCatIdx={};
+  tagList.forEach(([tag])=>{perCatTotal[tagCat[tag]]=(perCatTotal[tagCat[tag]]||0)+1});
+  tagList.forEach(([tag,count],i)=>{
+    const cat=nodes.find(n=>n.id==='cat:'+tagCat[tag]);
+    const idx=perCatIdx[tagCat[tag]]=(perCatIdx[tagCat[tag]]||0)+1;
+    const total=perCatTotal[tagCat[tag]];
+    const baseA=Math.atan2((cat?.ay??cy)-cy,(cat?.ax??cx)-cx);
+    const spread=total>1?(idx-1)/(total-1)-.5:0;
+    const a=baseA+spread*2.2;
+    const dist=112+((idx-1)%2)*36;
+    const x=Math.max(36,Math.min(graph.w-36,(cat?.ax??cx)+Math.cos(a)*dist));
+    const y=Math.max(116,Math.min(graph.h-74,(cat?.ay??cy)+Math.sin(a)*dist));
     nodes.push({id:'tag:'+tag,label:tag,type:'tag',value:tag,count,r:17+Math.min(count,8)*2,
-      color:PALETTE[(i+2)%PALETTE.length],x:cx+Math.cos(a)*graph.w*.42,y:cy+Math.sin(a)*graph.h*.40,ax:cx+Math.cos(a)*graph.w*.42,ay:cy+Math.sin(a)*graph.h*.40,vx:0,vy:0,phase:i*.55});
-    state.notes.filter(n=>(n.tags||[]).includes(tag)).slice(0,3)
-      .forEach(n=>links.push({a:'tag:'+tag,b:'cat:'+n.category,strength:.45}));
+      color:catColor[tagCat[tag]]||PALETTE[(i+2)%PALETTE.length],x,y,ax:x,ay:y,vx:0,vy:0,phase:i*.55});
+    if(cat)links.push({a:cat.id,b:'tag:'+tag,strength:.7,main:true});
   });
+  const perTagIdx={};
   state.notes.slice(0,70).forEach((note,i)=>{
-    const a=i*2.39996;
-    const cat=nodes.find(n=>n.id==='cat:'+note.category);
-    const nx=(cat?cat.x:cx)+Math.cos(a)*78,ny=(cat?cat.y:cy)+Math.sin(a)*78;
-    nodes.push({id:'note:'+note.id,label:note.title,type:'note',noteId:note.id,r:9,color:'#2dd4bf',
-      x:nx,y:ny,ax:nx,ay:ny,vx:0,vy:0,phase:i*.4});
-    links.push({a:'cat:'+note.category,b:'note:'+note.id,strength:.9});
+    const primary=(note.tags||[]).find(t=>tagSet.has(t));
+    const parent=nodes.find(n=>n.id===(primary?'tag:'+primary:'cat:'+note.category));
+    const key=parent?parent.id:'none';
+    const idx=perTagIdx[key]=(perTagIdx[key]||0)+1;
+    const a=idx*2.39996;
+    const x=Math.max(26,Math.min(graph.w-26,(parent?.ax??cx)+Math.cos(a)*54));
+    const y=Math.max(110,Math.min(graph.h-68,(parent?.ay??cy)+Math.sin(a)*54));
+    nodes.push({id:'note:'+note.id,label:note.title,type:'note',noteId:note.id,r:10,
+      color:catColor[note.category]||'#2a9d8f',x,y,ax:x,ay:y,vx:0,vy:0,phase:i*.4});
+    if(parent)links.push({a:parent.id,b:'note:'+note.id,strength:.9,main:true});
+    (note.tags||[]).forEach(tag=>{
+      if(tagSet.has(tag)&&tag!==primary)links.push({a:'tag:'+tag,b:'note:'+note.id,strength:.3,main:false});
+    });
   });
   graph.nodes=nodes;graph.links=links.filter(l=>nodes.some(n=>n.id===l.a)&&nodes.some(n=>n.id===l.b));
   if(!graph.raf)animateGraph();
@@ -288,8 +315,8 @@ function animateGraph(){
   });
   ctx.clearRect(0,0,graph.w,graph.h);
   graph.stars.forEach(s=>{
-    ctx.globalAlpha=.22+.6*Math.abs(Math.sin(t*1.4+s.p));
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x*graph.w,s.y*graph.h,s.r,0,7);ctx.fill();
+    ctx.globalAlpha=.18+.45*Math.abs(Math.sin(t*1.4+s.p));
+    ctx.fillStyle='#f2a7c3';ctx.beginPath();ctx.arc(s.x*graph.w,s.y*graph.h,s.r+0.6,0,7);ctx.fill();
   });
   ctx.globalAlpha=1;ctx.save();ctx.translate(graph.ox,graph.oy);ctx.scale(graph.scale,graph.scale);
   graph.links.forEach((l,i)=>{
@@ -297,7 +324,7 @@ function animateGraph(){
     const active=graph.hover&&(l.a===graph.hover.id||l.b===graph.hover.id);
     const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
     grad.addColorStop(0,a.color);grad.addColorStop(1,b.color);
-    ctx.strokeStyle=grad;ctx.globalAlpha=active?.95:.32;ctx.lineWidth=active?2.6:1.2;
+    ctx.strokeStyle=grad;ctx.globalAlpha=active?.95:(l.main?.62:.2);ctx.lineWidth=active?2.8:(l.main?2.1:1.1);
     ctx.setLineDash([7,11]);ctx.lineDashOffset=-t*44-i*3;
     const mx=(a.x+b.x)/2+Math.sin(t+i)*9,my=(a.y+b.y)/2+Math.cos(t*.8+i)*9;
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo(mx,my,b.x,b.y);ctx.stroke();
@@ -310,15 +337,15 @@ function animateGraph(){
   graph.nodes.forEach(n=>{
     const pulse=1+Math.sin(t*2.2+n.phase)*.045,r=n.r*pulse*(graph.hover===n?1.13:1);
     const glow=ctx.createRadialGradient(n.x,n.y,2,n.x,n.y,r*2.6);
-    glow.addColorStop(0,n.color+'bb');glow.addColorStop(1,'rgba(0,0,0,0)');
+    glow.addColorStop(0,n.color+'66');glow.addColorStop(1,'rgba(255,255,255,0)');
     ctx.fillStyle=glow;ctx.beginPath();ctx.arc(n.x,n.y,r*2.6,0,7);ctx.fill();
     const body=ctx.createRadialGradient(n.x-r*.35,n.y-r*.4,2,n.x,n.y,r);
-    body.addColorStop(0,'#ffffff');body.addColorStop(.3,n.color);body.addColorStop(1,'#17152e');
-    ctx.fillStyle=body;ctx.shadowColor=n.color;ctx.shadowBlur=graph.hover===n?34:20;
+    body.addColorStop(0,'#ffffff');body.addColorStop(.35,n.color);body.addColorStop(1,n.color);
+    ctx.fillStyle=body;ctx.shadowColor=n.color;ctx.shadowBlur=graph.hover===n?26:12;
     ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fill();ctx.shadowBlur=0;
     ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.4;ctx.stroke();
     if(n.type==='center'){
-      ctx.strokeStyle='rgba(255,176,32,.6)';ctx.lineWidth=2;ctx.setLineDash([4,9]);ctx.lineDashOffset=t*30;
+      ctx.strokeStyle='rgba(242,183,5,.75)';ctx.lineWidth=2;ctx.setLineDash([4,9]);ctx.lineDashOffset=t*30;
       ctx.beginPath();ctx.arc(n.x,n.y,r+15+Math.sin(t*2)*3,0,7);ctx.stroke();ctx.setLineDash([]);
     }
     ctx.fillStyle='#fff';ctx.textAlign='center';
@@ -332,7 +359,7 @@ function animateGraph(){
       ctx.font='bold 11.5px sans-serif';
       ctx.fillText(n.label.length>8?n.label.slice(0,8)+'…':n.label,n.x,n.y+4);
     }else if(graph.hover===n){
-      ctx.font='12.5px sans-serif';
+      ctx.fillStyle='#4a3f35';ctx.font='bold 12.5px sans-serif';
       ctx.fillText(n.label.length>16?n.label.slice(0,16)+'…':n.label,n.x,n.y-r-10);
     }
   });
