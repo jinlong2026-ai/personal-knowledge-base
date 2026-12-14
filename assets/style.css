@@ -40,7 +40,21 @@ body.dialog-open{overflow:hidden;position:fixed;left:0;right:0;width:100%}
 dialog{border:0;border-radius:26px 26px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:680px;height:min(92dvh,920px);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:auto auto 0;position:fixed;left:0;right:0;bottom:0;top:auto}
 dialog::backdrop{background:rgba(10,12,30,.55);overscroll-behavior:contain}
 .dialog-close{float:right;width:40px;height:40px;border-radius:50%;border:0;background:#eef0ff;font-size:22px}
-.detail-content{white-space:pre-wrap;line-height:1.85;color:#344054}.hint{color:var(--muted);line-height:1.6}
+.markdown-body{line-height:1.8;color:#344054;word-break:break-word}
+.markdown-body h1{font-size:23px;line-height:1.4;margin:8px 0 14px;color:var(--text)}
+.markdown-body h2{font-size:19px;line-height:1.45;margin:26px 0 10px;color:var(--text)}
+.markdown-body h3{font-size:16.5px;margin:20px 0 8px;color:var(--text)}
+.markdown-body h4{font-size:15px;margin:16px 0 6px;color:var(--text)}
+.markdown-body p{margin:10px 0}
+.markdown-body ul,.markdown-body ol{margin:10px 0;padding-left:24px}
+.markdown-body li{margin:6px 0}
+.markdown-body blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--accent);background:#f3f1ff;border-radius:0 12px 12px 0;color:#475467}
+.markdown-body code{background:#eef0ff;color:#43309e;border-radius:6px;padding:2px 6px;font-size:.92em;word-break:break-all}
+.markdown-body pre{background:#14112e;color:#e6e2ff;border-radius:14px;padding:16px;overflow-x:auto;line-height:1.65}
+.markdown-body pre code{background:none;color:inherit;padding:0;word-break:normal}
+.markdown-body a{color:var(--accent);word-break:break-all}
+.markdown-body hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.hint{color:var(--muted);line-height:1.6}
 form label{display:block;margin:14px 0;font-weight:650}form input,form textarea,form select{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid var(--line);border-radius:13px;font:inherit;font-weight:400}
 .primary{background:var(--accent);color:#fff;border:0;border-radius:15px;padding:15px;width:100%;font-weight:800;font-size:16px}
 @media(min-width:760px){dialog{border-radius:26px;margin:auto}.tiles{grid-template-columns:repeat(3,1fr)}}

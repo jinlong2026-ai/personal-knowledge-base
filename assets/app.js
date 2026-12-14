@@ -59,11 +59,51 @@ function openSheet(kind,value){
   switchView('graph');
   $('sheet').hidden=false;
 }
+
+function inlineMd(text){
+  return esc(text)
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+}
+function renderMarkdown(md){
+  const lines=String(md||'').replace(/\r\n/g,'\n').split('\n');
+  let html='',list=null,para=[],code=null,quote=[];
+  const flushPara=()=>{if(para.length){html+='<p>'+para.map(inlineMd).join('<br>')+'</p>';para=[]}};
+  const flushList=()=>{if(list){html+='</'+list+'>';list=null}};
+  const flushQuote=()=>{if(quote.length){html+='<blockquote>'+quote.map(inlineMd).join('<br>')+'</blockquote>';quote=[]}};
+  const flushAll=()=>{flushPara();flushList();flushQuote()};
+  for(const raw of lines){
+    const line=raw.trimEnd();
+    if(code!==null){
+      if(line.trim().startsWith('```')){html+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';code=null}
+      else code.push(raw);
+      continue;
+    }
+    if(line.trim().startsWith('```')){flushAll();code=[];continue}
+    if(!line.trim()){flushAll();continue}
+    const heading=line.match(/^(#{1,4})\s+(.*)$/);
+    if(heading){flushAll();const lv=heading[1].length;html+=`<h${lv}>${inlineMd(heading[2])}</h${lv}>`;continue}
+    if(/^(-{3,}|\*{3,})$/.test(line.trim())){flushAll();html+='<hr>';continue}
+    if(line.startsWith('> ')){flushPara();flushList();quote.push(line.slice(2));continue}
+    const ul=line.match(/^\s*[-*]\s+(.*)$/);
+    if(ul){flushPara();flushQuote();if(list!=='ul'){flushList();html+='<ul>';list='ul'}html+='<li>'+inlineMd(ul[1])+'</li>';continue}
+    const ol=line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if(ol){flushPara();flushQuote();if(list!=='ol'){flushList();html+='<ol>';list='ol'}html+='<li>'+inlineMd(ol[1])+'</li>';continue}
+    flushList();flushQuote();para.push(line);
+  }
+  if(code!==null)html+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';
+  flushAll();
+  return html;
+}
+
 function showDetail(id){
   const n=state.notes.find(x=>x.id===id);if(!n)return;
   $('detail').innerHTML=`<div class="meta"><span class="badge">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span>${n.author?`<span>${esc(n.author)}</span>`:''}</div>
     <h2 style="margin:14px 0 10px;line-height:1.4">${esc(n.title)}</h2>
-    <p><strong>${esc(n.summary)}</strong></p><div class="detail-content">${esc(n.content)}</div>
+    <p><strong>${esc(n.summary)}</strong></p><div class="markdown-body">${renderMarkdown(n.content)}</div>
     <div style="margin:18px 0">${(n.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join(' ')}</div>
     ${n.url?`<p><a href="${esc(n.url)}" target="_blank" rel="noopener">開啟原始連結 ↗</a></p>`:''}`;
   openDialog($('detail-dialog'));
