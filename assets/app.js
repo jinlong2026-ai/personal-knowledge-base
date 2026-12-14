@@ -177,26 +177,28 @@ function resizeGraph(){
 function buildGraph(){
   resizeGraph();
   const old=new Map(graph.nodes.map(n=>[n.id,n]));
-  const cx=graph.w/2,cy=graph.h/2,base=Math.min(graph.w,graph.h);
+  const cx=graph.w/2,cy=graph.h/2+10,base=Math.min(graph.w,graph.h);
   const nodes=[{id:'__center',label:'知識庫',type:'center',r:42,x:cx,y:cy,vx:0,vy:0,fixed:true,phase:0,color:'#ffb020'}];
   const links=[];
   counts('category').forEach(([name,count],i,arr)=>{
     const a=i/Math.max(arr.length,1)*Math.PI*2-Math.PI/2,prev=old.get('cat:'+name);
     nodes.push({id:'cat:'+name,label:name,type:'category',value:name,count,r:34+Math.min(count,10)*2.4,
-      color:PALETTE[i%PALETTE.length],x:prev?.x??cx+Math.cos(a)*base*.34,y:prev?.y??cy+Math.sin(a)*base*.34,vx:0,vy:0,phase:i*.8});
+      color:PALETTE[i%PALETTE.length],x:cx+Math.cos(a)*graph.w*.33,y:cy+Math.sin(a)*graph.h*.27,ax:cx+Math.cos(a)*graph.w*.33,ay:cy+Math.sin(a)*graph.h*.27,vx:0,vy:0,phase:i*.8});
     links.push({a:'__center',b:'cat:'+name,strength:.8});
   });
-  counts('tags').slice(0,22).forEach(([tag,count],i,arr)=>{
+  counts('tags').slice(0,14).forEach(([tag,count],i,arr)=>{
     const a=i/Math.max(arr.length,1)*Math.PI*2+.35,prev=old.get('tag:'+tag);
     nodes.push({id:'tag:'+tag,label:tag,type:'tag',value:tag,count,r:17+Math.min(count,8)*2,
-      color:PALETTE[(i+2)%PALETTE.length],x:prev?.x??cx+Math.cos(a)*base*.47,y:prev?.y??cy+Math.sin(a)*base*.47,vx:0,vy:0,phase:i*.55});
+      color:PALETTE[(i+2)%PALETTE.length],x:cx+Math.cos(a)*graph.w*.42,y:cy+Math.sin(a)*graph.h*.40,ax:cx+Math.cos(a)*graph.w*.42,ay:cy+Math.sin(a)*graph.h*.40,vx:0,vy:0,phase:i*.55});
     state.notes.filter(n=>(n.tags||[]).includes(tag)).slice(0,3)
       .forEach(n=>links.push({a:'tag:'+tag,b:'cat:'+n.category,strength:.45}));
   });
   state.notes.slice(0,70).forEach((note,i)=>{
-    const a=i*2.39996,prev=old.get('note:'+note.id);
+    const a=i*2.39996;
+    const cat=nodes.find(n=>n.id==='cat:'+note.category);
+    const nx=(cat?cat.x:cx)+Math.cos(a)*78,ny=(cat?cat.y:cy)+Math.sin(a)*78;
     nodes.push({id:'note:'+note.id,label:note.title,type:'note',noteId:note.id,r:9,color:'#2dd4bf',
-      x:prev?.x??cx+Math.cos(a)*base*.44,y:prev?.y??cy+Math.sin(a)*base*.44,vx:0,vy:0,phase:i*.4});
+      x:nx,y:ny,ax:nx,ay:ny,vx:0,vy:0,phase:i*.4});
     links.push({a:'cat:'+note.category,b:'note:'+note.id,strength:.9});
   });
   graph.nodes=nodes;graph.links=links.filter(l=>nodes.some(n=>n.id===l.a)&&nodes.some(n=>n.id===l.b));
@@ -269,11 +271,11 @@ function animateGraph(){
   }
   graph.nodes.forEach(n=>{
     if(n.fixed||graph.drag?.node===n)return;
-    n.vx+=Math.sin(t*.7+n.phase)*.011+(graph.w/2-n.x)*.00012;
-    n.vy+=Math.cos(t*.6+n.phase)*.011+(graph.h/2-n.y)*.00012;
+    n.vx+=Math.sin(t*.7+n.phase)*.008+((n.ax??graph.w/2)-n.x)*.012;
+    n.vy+=Math.cos(t*.6+n.phase)*.008+((n.ay??graph.h/2)-n.y)*.012;
     n.vx*=.90;n.vy*=.90;n.x+=n.vx;n.y+=n.vy;
-    n.x=Math.max(38,Math.min(graph.w-38,n.x));
-    n.y=Math.max(96,Math.min(graph.h-52,n.y));
+    n.x=Math.max(30,Math.min(graph.w-30,n.x));
+    n.y=Math.max(104,Math.min(graph.h-64,n.y));
   });
   ctx.clearRect(0,0,graph.w,graph.h);
   graph.stars.forEach(s=>{
@@ -314,12 +316,12 @@ function animateGraph(){
     if(n.type==='center'){ctx.font='bold 17px sans-serif';ctx.fillText(n.label,n.x,n.y+6)}
     else if(n.type==='category'){
       ctx.font='bold 14px sans-serif';
-      const label=n.label.length>6?n.label.slice(0,6)+'…':n.label;
+      const label=n.label.length>9?n.label.slice(0,9)+'…':n.label;
       ctx.fillText(label,n.x,n.y+1);
       ctx.font='11px sans-serif';ctx.globalAlpha=.9;ctx.fillText(n.count+' 則',n.x,n.y+18);ctx.globalAlpha=1;
     }else if(n.type==='tag'){
       ctx.font='bold 11.5px sans-serif';
-      ctx.fillText(n.label.length>7?n.label.slice(0,7)+'…':n.label,n.x,n.y+4);
+      ctx.fillText(n.label.length>8?n.label.slice(0,8)+'…':n.label,n.x,n.y+4);
     }else if(graph.hover===n){
       ctx.font='12.5px sans-serif';
       ctx.fillText(n.label.length>16?n.label.slice(0,16)+'…':n.label,n.x,n.y-r-10);
