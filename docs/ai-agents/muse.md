@@ -8,6 +8,10 @@ Muse 是 Meta 推出的個人 AI agent。與以問答為主的聊天機器人不
 
 **關鍵詞**：Muse、Meta、個人 AI agent、任務自動化、批准機制
 
+![Muse from Meta App 介面](https://vashgolos.net/photo/ai/88839_0.jpg)
+
+*圖 1：Muse from Meta App。圖片來源：[vashgolos.net](https://vashgolos.net/news/88839)。*
+
 ## 1. 背景
 
 ### 1.1 從聊天機器人到個人 agent
@@ -24,6 +28,10 @@ Muse 於 2026 年 9 月推出，定位為面向一般使用者的個人 agent，
 - **連結服務（connectors）**：連結 Gmail、日曆、GitHub 等服務後，agent 才能讀取與操作對應資料。
 - **記憶與個人化**：記住偏好、關係與長期目標，減少重複說明。
 - **批准機制**：寄送、購買、刪除等重要動作先請使用者確認。
+
+![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)
+
+*圖 2：四大個人 AI Agent 定位比較（進財繪製）。*
 
 ## 2. 相關工作（Related Work）
 
@@ -68,6 +76,10 @@ Grok Bot 採用多 Bot 架構，每個 Bot 負責單一職責，共用一台雲�
 - **排程工作**：把重複任務變成每日晨間簡報或每週回顧。
 - **知識管理**：貼上文章或 Threads 貼文，由 agent 摘要、分類、打標籤並更新網站。
 - **開發協作**：讀寫 GitHub repo、建立網站、修正問題並部署。
+
+![Muse 工作流程](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/muse-workflow.svg)
+
+*圖 3：Muse 從目標委派到批准交付的工作流程（進財繪製）。*
 
 ## 4. 實證案例：誰用了、怎麼用、效果如何
 

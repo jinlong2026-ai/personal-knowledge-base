@@ -8,6 +8,10 @@ Claude Duet 是 Anthropic 推出的主動式工作 agent。不同於等待指令
 
 **關鍵詞**：Claude Duet、Anthropic、主動式 agent、晨間簡報、工作自動化
 
+![Claude Duet 晨間簡報示意](https://www.eesel.ai/_next/image?url=https%3A%2F%2Fwmeojibgfvjvinftolho.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fblog-research%2Fclaude-duet%2Fimages%2Fclaude-duet-morning-brief-20261022.png&w=1680&q=75)
+
+*圖 1：Claude Duet 晨間簡報示意。圖片來源：[eesel AI](https://www.eesel.ai/blog/claude-duet)。*
+
 ## 1. 背景
 
 ### 1.1 問題：注意力被行政工作佔據
@@ -24,6 +28,10 @@ Duet 於 2026 年 10 月以 research preview 形式推出，12 月 10 日正式�
 - **晨間簡報**：彙整優先事項、隔夜更新與會議準備。
 - **Tasks 分頁**：主動發現的可協助事項集中呈現，由使用者決定是否執行。
 - **分級批准**：讀取、草擬、準備可自行進行；寄送、付款、簽署、刪除需批准。
+
+![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)
+
+*圖 2：四大個人 AI Agent 定位比較（進財繪製）。*
 
 ## 2. 相關工作（Related Work）
 
@@ -70,6 +78,10 @@ Duet 的差異化不在執行能力本身，而在主動性設計：把「發現
 
 - 「每天早上 7:30 給我簡報：今天會議、未回郵件、需要我決定的事，各列前三項。」
 - 「發現可以自動化的重複工作時，先放進 Tasks 建議我，不要直接執行。」
+
+![Claude Duet 主動巡檢迴路](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/duet-loop.svg)
+
+*圖 3：Duet 定期巡檢、晨報與批准迴路（進財繪製）。*
 
 ## 4. 實證案例：誰用了、怎麼用、效果如何
 

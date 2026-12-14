@@ -8,6 +8,10 @@ Grok Bot 是 xAI 推出的 AI 隊友系統。使用者可建立多個有名、�
 
 **關鍵詞**：Grok Bot、xAI、多 agent、Skill、Routine、工作流程自動化
 
+![Grok Bot 介紹圖](https://cdn.maily.so/du/trendium.ai/202608/1787221851602236.png)
+
+*圖 1：Grok Bot 介紹圖。圖片來源：[Trendium AI 電子報](https://maily.so/trendium.ai/posts/wdr9q649olx)。*
+
 ## 1. 背景
 
 ### 1.1 問題：單一 agent 的職責過載
@@ -25,6 +29,10 @@ Grok Bot 於 2026 年 8 月進入 beta，11 月推出 1.0。它與 Grok 聊天 A
 - **Skill**：把做事方法存成可重用技能，供所有 Bots 使用。
 - **Routine**：以排程或事件觸發自動執行。
 - **批准機制**：寄送、發布、付款、刪除等風險動作先請使用者批准。
+
+![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)
+
+*圖 2：四大個人 AI Agent 定位比較（進財繪製）。*
 
 ## 2. 相關工作（Related Work）
 
@@ -71,6 +79,10 @@ Grok Bot 的差異化在於編排（orchestration）：它販售的不是單一�
 2. **Skill**：把成功流程存成技能，固定方法。
 3. **Routine**：設定排程或事件觸發，讓它自動重複。
 4. **擴編**：當新職責出現時，再建立新 Bot 並定義交接方式。
+
+![Grok Bot 團隊架構](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/grok-team.svg)
+
+*圖 3：Grok Bot 多 Bot 分工、Skill 與 Routine 架構（進財繪製）。*
 
 ## 4. 實證案例：誰用了、怎麼用、效果如何
 

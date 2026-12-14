@@ -8,6 +8,10 @@ Dot 是 OpenAI 在 ChatGPT 中推出的 always-on 個人 agent。使用者給予
 
 **關鍵詞**：OpenAI Dots、always-on agent、standing brief、Custom Rules、目標委派
 
+![OpenAI Dots 介紹圖](https://www.androidinfotech.com/wp-content/uploads/2026/09/OpenAI-Dots.jpg)
+
+*圖 1：OpenAI Dots 介紹圖。圖片來源：[Android InfoTech](https://www.androidinfotech.com/openai-dots-explained-what-it-is-how-it-works-why-it-matters-and-pricing/)。*
+
 ## 1. 背景
 
 ### 1.1 問題：一次性對話無法承載長期專案
@@ -24,6 +28,14 @@ Dots 於 2026 年 9 月在 DevDay 發表，最初提供給 Pro 與 Business Prem
 - **Standing brief**：長期說明文件，定義監測對象、資料來源、回報頻率與決策界線。
 - **Custom Rules**：將動作分為可自行執行、預先批准、執行前詢問、交回使用者四類。
 - **活動檢視**：可查看進行中與已完成工作，並暫停排程。
+
+![OpenAI Dots 架構總覽](https://www.oflight.co.jp/columns/diagrams/openai-dots-always-on-personal-agent-2026/overview.en.png)
+
+*圖 2：OpenAI Dots always-on agent 架構總覽。圖片來源：[Oflight](https://www.oflight.co.jp/en/columns/openai-dots-always-on-personal-agent-2026)。*
+
+![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)
+
+*圖 3：四大個人 AI Agent 定位比較（進財繪製）。*
 
 ## 2. 相關工作（Related Work）
 
@@ -75,6 +87,10 @@ Dot 的差異化在於「目標＋規則」的委派模型：把管理學中的�
 ### 3.4 漸進擴大責任
 
 先給低風險、可驗證的第一任務，檢查活動紀錄與輸出品質，再逐步增加 apps 與自主權。
+
+![Dot 委派模型](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/dot-brief.svg)
+
+*圖 4：Dot 以 standing brief 與 Custom Rules 委派工作的模型（進財繪製）。*
 
 ## 4. 實證案例：誰用了、怎麼用、效果如何
 

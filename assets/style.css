@@ -53,6 +53,7 @@ dialog::backdrop{background:rgba(10,12,30,.55);overscroll-behavior:contain}
 .markdown-body pre{background:#14112e;color:#e6e2ff;border-radius:14px;padding:16px;overflow-x:auto;line-height:1.65}
 .markdown-body pre code{background:none;color:inherit;padding:0;word-break:normal}
 .markdown-body a{color:var(--accent);word-break:break-all}
+.markdown-body img{display:block;max-width:100%;height:auto;border-radius:16px;margin:16px auto;border:1px solid var(--line)}
 .markdown-body hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .markdown-body .table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px}
 .markdown-body table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
