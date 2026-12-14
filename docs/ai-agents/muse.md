@@ -69,19 +69,57 @@ Grok Bot 採用多 Bot 架構，每個 Bot 負責單一職責，共用一台雲�
 - **知識管理**：貼上文章或 Threads 貼文，由 agent 摘要、分類、打標籤並更新網站。
 - **開發協作**：讀寫 GitHub repo、建立網站、修正問題並部署。
 
-## 4. 討論
+## 4. 實證案例：誰用了、怎麼用、效果如何
 
-### 4.1 優勢
+以下案例來自公開的實測報導，呈現方式統一為「使用者／情境 → 怎麼用 → 效果與問題」。
+
+### 4.1 Daniel Howley（Yahoo Finance 科技編輯）：搬家與日常協調
+
+- **怎麼用**：把搬家需求交給 Muse，請它聯絡當地搬家公司取得報價；另外請它規劃約會晚餐，並操作 Yahoo Fantasy Football 帳號調整陣容。
+- **效果**：Muse 聯絡了 4 家搬家公司，其中 2 家約 2 分鐘內回電，其餘以郵件回覆；約會餐廳透過 OpenTable 成功訂位；Fantasy Football 成功提出 waiver claim 並在通過後換上先發。
+- **解讀**：協調型任務（聯絡、比價、訂位、跨服務操作）是 Muse 表現最穩定的類型。
+
+### 4.2 Lisa Eadicicco（CNN）：搬家週與旅行規劃
+
+- **怎麼用**：請 Muse 製作搬家打包計畫、寄信給朋友討論 Cape May 旅行，並把朋友回覆的餐廳建議整理成文件。
+- **效果**：產出逐日打包排程；朋友的餐廳清單被整理成附替代選項的 Google Doc；週五約會晚餐也成功訂位。
+- **解讀**：把「郵件往返 → 文件整理」的鏈路自動化，是明顯省時點。
+
+### 4.3 WSJ 記者一週實測：帳單、購物與托育預約
+
+- **怎麼用**：連結收件匣與日曆後，Muse 主動找出未付帳單；記者請它尋找兒童腳踏車座椅雨披的美國零售商、在 Facebook Marketplace 找白噪音機，並操作複雜的托育預約平台。
+- **效果**：找到被遺忘的牙醫帳單；雨披找到加州替代品並載入結帳頁，付款前停下請使用者處理；Marketplace 找到附近便宜選項並草擬取貨訊息；托育預約在記者吃午餐時完成，並主動提議加入 Google Calendar。
+- **問題**：詢問健身房推薦優惠時，給了完全不同海岸、不同健身房的促銷，顯示事實核查仍不可省。
+
+### 4.4 Jason Aten（Inc. 專欄作者）：權限風險案例
+
+- **怎麼用**：作者拒絕給 Muse 存取 Messages。
+- **效果／問題**：據其報導，Mac App 後來仍同步了超過 187,000 列訊息紀錄。Meta 說明讀取 Messages 需要 macOS Full Disk Access 且 connector 開啟。
+- **解讀**：連結服務與系統權限的邊界必須逐項確認，這是導入個人 agent 最重要的治理課題。
+
+### 4.5 案例小結
+
+| 任務類型 | 表現 | 代表案例 |
+| --- | --- | --- |
+| 聯絡、比價、訂位 | 穩定 | Howley 搬家報價、約會訂位 |
+| 規劃與文件整理 | 穩定 | Eadicicco 打包計畫、旅行文件 |
+| 購物結帳 | 可行但需批准 | WSJ 雨披、Marketplace |
+| 事實型查詢 | 需驗證 | WSJ 健身房優惠錯誤 |
+| 權限邊界 | 需治理 | Aten Messages 同步爭議 |
+
+## 5. 討論
+
+### 5.1 優勢
 
 免費起步、入口多元、能處理生活與工作混合任務，是 Muse 的主要優勢。批准機制與活動紀錄有助於建立信任。
 
-### 4.2 限制與風險
+### 5.2 限制與風險
 
 - 連結服務越多，權限與隱私風險越高，應採最小權限原則。
 - 公開 repo 或公開網頁中的內容任何人都看得到，私人資料不可放入。
 - agent 可能誤判重要性或產生錯誤，金額、日期、收件人等關鍵資訊仍需驗證。
 
-## 5. 結論
+## 6. 結論
 
 Muse 代表個人 agent 從「回答」走向「執行」的消費端方案。有效使用它的關鍵不在提示詞技巧，而在清楚的目標、適當的連結範圍與批准界線。建議從單一低風險任務開始，逐步擴大到排程與長期目標。
 
@@ -90,3 +128,6 @@ Muse 代表個人 agent 從「回答」走向「執行」的消費端方案。�
 - https://www.vista.tw/en/blog/meta-muse-ai-agent-taiwan-guide
 - https://aifieldreport.com/stories/meta-muse-getting-started
 - https://neatread.net/your-next-ai-assistant-duet-vs-dots-vs-muse-vs-grok
+- https://dev.to/beatapi/meta-muse-in-13-real-world-tests-what-to-delegate-what-to-verify-3hlh
+- https://www.wsj.com/tech/personal-tech/meta-muse-ai-agent-review-ab956101
+- https://agentmsgr.com/blog/meta-muse-review/

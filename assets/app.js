@@ -70,11 +70,12 @@ function inlineMd(text){
 }
 function renderMarkdown(md){
   const lines=String(md||'').replace(/\r\n/g,'\n').split('\n');
-  let html='',list=null,para=[],code=null,quote=[];
+  let html='',list=null,para=[],code=null,quote=[],table=null;
   const flushPara=()=>{if(para.length){html+='<p>'+para.map(inlineMd).join('<br>')+'</p>';para=[]}};
   const flushList=()=>{if(list){html+='</'+list+'>';list=null}};
   const flushQuote=()=>{if(quote.length){html+='<blockquote>'+quote.map(inlineMd).join('<br>')+'</blockquote>';quote=[]}};
-  const flushAll=()=>{flushPara();flushList();flushQuote()};
+  const flushTable=()=>{if(table){html+='<div class="table-wrap"><table><thead><tr>'+table.head.map(c=>'<th>'+inlineMd(c)+'</th>').join('')+'</tr></thead><tbody>'+table.rows.map(r=>'<tr>'+r.map(c=>'<td>'+inlineMd(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';table=null}};
+  const flushAll=()=>{flushPara();flushList();flushQuote();flushTable()};
   for(const raw of lines){
     const line=raw.trimEnd();
     if(code!==null){
@@ -87,12 +88,19 @@ function renderMarkdown(md){
     const heading=line.match(/^(#{1,4})\s+(.*)$/);
     if(heading){flushAll();const lv=heading[1].length;html+=`<h${lv}>${inlineMd(heading[2])}</h${lv}>`;continue}
     if(/^(-{3,}|\*{3,})$/.test(line.trim())){flushAll();html+='<hr>';continue}
-    if(line.startsWith('> ')){flushPara();flushList();quote.push(line.slice(2));continue}
+    if(line.startsWith('> ')){flushPara();flushList();flushTable();quote.push(line.slice(2));continue}
+    if(/^\|.*\|$/.test(line.trim())){
+      const cells=line.trim().slice(1,-1).split('|').map(c=>c.trim());
+      if(cells.every(c=>/^:?-{3,}:?$/.test(c)))continue;
+      flushPara();flushList();flushQuote();
+      if(!table)table={head:cells,rows:[]};else table.rows.push(cells);
+      continue;
+    }
     const ul=line.match(/^\s*[-*]\s+(.*)$/);
-    if(ul){flushPara();flushQuote();if(list!=='ul'){flushList();html+='<ul>';list='ul'}html+='<li>'+inlineMd(ul[1])+'</li>';continue}
+    if(ul){flushPara();flushQuote();flushTable();if(list!=='ul'){flushList();html+='<ul>';list='ul'}html+='<li>'+inlineMd(ul[1])+'</li>';continue}
     const ol=line.match(/^\s*\d+[.)]\s+(.*)$/);
-    if(ol){flushPara();flushQuote();if(list!=='ol'){flushList();html+='<ol>';list='ol'}html+='<li>'+inlineMd(ol[1])+'</li>';continue}
-    flushList();flushQuote();para.push(line);
+    if(ol){flushPara();flushQuote();flushTable();if(list!=='ol'){flushList();html+='<ol>';list='ol'}html+='<li>'+inlineMd(ol[1])+'</li>';continue}
+    flushList();flushQuote();flushTable();para.push(line);
   }
   if(code!==null)html+='<pre><code>'+esc(code.join('\n'))+'</code></pre>';
   flushAll();

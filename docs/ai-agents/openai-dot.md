@@ -76,20 +76,59 @@ Dot 的差異化在於「目標＋規則」的委派模型：把管理學中的�
 
 先給低風險、可驗證的第一任務，檢查活動紀錄與輸出品質，再逐步增加 apps 與自主權。
 
-## 4. 討論
+## 4. 實證案例：誰用了、怎麼用、效果如何
 
-### 4.1 優勢
+### 4.1 Diana（AI Agents Library 創辦人）：10 項真實業務任務評測
+
+- **怎麼用**：將 dot 命名為 Sparky，用自己的帳號、收件匣、日曆與檔案，在兩天內執行 10 項業務任務，並以統一五項標準評分。
+- **效果**：任務平均 8.8／10，整體體驗 9.2／10。四項任務達 9.8／10：準確比較 AI 平台、建立並發布網頁、依真實業務脈絡規劃內容、設定 recurring job。弱項是會議後追蹤（7／10）、收件匣分類與試算表（各 7.5／10，試算表外觀良好但公式匯入 Google Sheets 後損壞）。
+- **解讀**：研究、發布與排程類工作成熟；需要細緻判斷的跟進與格式相容性仍需監督。
+
+### 4.2 AI for Mortals 評測者：購物、旅行與主動抓帳單問題
+
+- **怎麼用**：將 dot 命名為 László，連結 Gmail、Contacts、Drive 與 Slack，交辦 Amazon 購物清單與 Montreal 旅行規劃。
+- **效果**：Amazon 直接封鎖其瀏覽器，使用者要求繞過封鎖時 dot 拒絕，改用使用者電腦的 Chrome；旅行規劃則順利操作 Airbnb 與 Air Canada，比較住宿與附近飯店，並從評論中找出 4.75 星房源反覆出現的抱怨。最令人印象深刻的是它未經要求，主動在郵件中發現一個帳務問題。
+- **解讀**：網站封鎖是 agent 購物的現實限制；主動發現問題展現 always-on 的價值。
+
+### 4.3 The Slide Factory（行銷代理商）：五小時實務導入
+
+- **怎麼用**：將 dot 命名為 Toby，交辦日曆衝突、客戶跟進、Slack 對話與 SEO 監測等實際工作。
+- **效果**：早期就發現客戶討論涉及預算外工作、週一與週三的日曆重疊，並指出一份試算表似乎是唯讀、可能妨礙客戶編輯。SEO 工作有具體進展。
+- **問題**：誤以為使用者用 Gmail（實際是 Zoho＋Apple Mail＋Outlook），設定流程失敗並產生三個損壞連結；在 Slack 群組中，同事下午 4:24 要求 PDF 摘要，Toby 約 5:13 才注意到，5:15 送出，約 50 分鐘延遲不符合即時對話期待。
+- **解讀**：背景型 agent 的反應速度與整合假設，是團隊導入時要先管理的預期。
+
+### 4.4 Zen Aegis（AI agent 團隊建置者）：單一 dot 擔任幕僚長
+
+- **怎麼用**：將 dot 命名為 Victor，長期負責管理 coding sessions、網站建置與重要客戶收件匣。
+- **效果**：完整網站建置中，Victor 自行登記 Claude Code sessions 執行程式撰寫並蒐集圖像素材；評測者認為單一 dot 的表現優於把工作拆給多個工具。
+- **問題**：批准提示過於頻繁是最大抱怨；自訂規則可放寬，但內建安全檢查無法完全覆寫。另希望一個帳號能有多個 dots 分擔負載。
+- **解讀**：自主權與批准摩擦的平衡，是重度使用者最在意的治理議題。
+
+### 4.5 案例小結
+
+| 任務類型 | 表現 | 代表案例 |
+| --- | --- | --- |
+| 研究、發布、排程 | 強 | Diana 四項 9.8／10 |
+| 旅行規劃與比較 | 強 | László Montreal 行程 |
+| 主動發現問題 | 強 | László 帳務問題、Toby 日曆衝突 |
+| 購物 | 受網站封鎖限制 | Amazon 封鎖瀏覽器 |
+| 即時群組回應 | 弱 | Toby Slack 延遲約 50 分鐘 |
+| 格式相容性 | 需驗證 | Diana 試算表公式損壞 |
+
+## 5. 討論
+
+### 5.1 優勢
 
 目標導向適合長期專案；規則治理使自主權可預期；與 ChatGPT、Slack、Teams 整合降低使用摩擦。
 
-### 4.2 限制與風險
+### 5.2 限制與風險
 
 - 連結 app 代表 dot 可能在背景讀取並形成記憶，應採最小權限。
 - 規則過於模糊會導致 agent 自行擴大範圍；過於嚴格則降低效益。
 - 排程與主動研究消耗方案額度，需留意工作量限制。
 - 平台間功能不一致，建立入口以桌面為主。
 
-## 5. 結論
+## 6. 結論
 
 Dot 將個人 agent 的使用模式從「下指令」轉變為「寫職責說明與授權規則」。它適合已有 ChatGPT 訂閱、需要長期專案跟進的使用者與團隊。導入成效取決於 brief 的品質與規則的校準，而非單次提示詞。
 
@@ -98,3 +137,7 @@ Dot 將個人 agent 的使用模式從「下指令」轉變為「寫職責說明
 - https://aifrontierpost.com/articles/openai-dots-hands-on-tutorial/
 - https://zachdoesai.com/guides/openai-dots/
 - https://engerektech.com/en/blog/how-to-use-openai-dots
+- https://www.aiagentslibrary.com/blog/openai-dots-review/
+- https://www.aiformortals.co/blog/openai-dots
+- https://www.theslidefactory.com/post/openai-dots-review
+- https://zenaegis.com/openai-dots-review/
