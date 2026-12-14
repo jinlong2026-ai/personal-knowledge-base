@@ -5,6 +5,8 @@ const localNotes=()=>{try{return JSON.parse(localStorage.getItem('kb-local-notes
 const PALETTE=['#c96f4a','#6a994e','#38618c','#d9a441','#8c5e58','#2a7f76','#7d8c3f','#b55242'];
 const SOURCE_COLORS={'筆記':'#38618c','網路文章':'#2a7f76','Threads':'#8c5e58','工具研究':'#c96f4a','使用指南':'#d9a441','研究主題':'#6a994e','職涯':'#7d8c3f','週報':'#b55242'};
 const sourceColor=name=>SOURCE_COLORS[name]||PALETTE[[...String(name)].reduce((a,c)=>a+c.charCodeAt(0),0)%PALETTE.length];
+const tagColor=tag=>PALETTE[[...String(tag)].reduce((a,c)=>a*7+c.charCodeAt(0),3)%PALETTE.length];
+const tagStyle=tag=>`background:${tagColor(tag)}22;color:${tagColor(tag)}`;
 
 async function load(){
   try{const r=await fetch('data/notes.json',{cache:'no-store'});state.notes=await r.json()}catch{state.notes=[]}
@@ -24,7 +26,7 @@ function cardHTML(n){
   return `<button class="card" data-note="${esc(n.id)}" type="button">
     <span class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span></span>
     <h3>${esc(n.title)}</h3><p>${esc(n.summary||n.content)}</p>
-    <span class="tags">${(n.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</span></button>`;
+    <span class="tags">${(n.tags||[]).map(t=>`<span class="tag" style="${tagStyle(t)}">#${esc(t)}</span>`).join('')}</span></button>`;
 }
 function bindCards(root){
   root.querySelectorAll('[data-note]').forEach(c=>c.onclick=()=>showDetail(c.dataset.note));
@@ -35,7 +37,7 @@ function renderAll(){
   $('topic-tiles').innerHTML=cats.map(([name,count],i)=>
     `<button class="tile" data-topic="${esc(name)}" type="button" style="background:linear-gradient(140deg,${PALETTE[i%PALETTE.length]},${PALETTE[(i+3)%PALETTE.length]})"><b>${esc(name)}</b><span>${count} 則收藏</span></button>`).join('');
   $('topic-tiles').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>openSheet('category',b.dataset.topic));
-  $('tag-cloud').innerHTML=tags.map(([tag,count])=>`<button class="tag" data-tag="${esc(tag)}" type="button">#${esc(tag)} ${count}</button>`).join('');
+  $('tag-cloud').innerHTML=tags.map(([tag,count])=>`<button class="tag" data-tag="${esc(tag)}" type="button" style="${tagStyle(tag)}">#${esc(tag)} ${count}</button>`).join('');
   $('tag-cloud').querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>openSheet('tag',b.dataset.tag));
   const sources=[['全部',state.notes.length],...counts('source')];
   $('source-filters').innerHTML=sources.map(([name,count])=>`<button class="chip${state.source===name?' active':''}" data-source="${esc(name)}" type="button" style="${state.source===name?'':'color:'+sourceColor(name)+';border-color:'+sourceColor(name)+'66'}">${esc(name)} ${count}</button>`).join('');
@@ -123,7 +125,7 @@ function showDetail(id){
   $('detail').innerHTML=`<div class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span>${n.author?`<span>${esc(n.author)}</span>`:''}</div>
     <h2 style="margin:14px 0 10px;line-height:1.4">${esc(n.title)}</h2>
     <p><strong>${esc(n.summary)}</strong></p><div class="markdown-body">${renderMarkdown(n.content)}</div>
-    <div style="margin:18px 0">${(n.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join(' ')}</div>
+    <div style="margin:18px 0">${(n.tags||[]).map(t=>`<span class="tag" style="${tagStyle(t)}">#${esc(t)}</span>`).join(' ')}</div>
     ${n.url?`<p><a href="${esc(n.url)}" target="_blank" rel="noopener">開啟原始連結 ↗</a></p>`:''}`;
   openDialog($('detail-dialog'));
 }
