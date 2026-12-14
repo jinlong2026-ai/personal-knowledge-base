@@ -8,9 +8,9 @@ Dot 是 OpenAI 在 ChatGPT 中推出的 always-on 個人 agent。使用者給予
 
 **關鍵詞**：OpenAI Dots、always-on agent、standing brief、Custom Rules、目標委派
 
-![OpenAI Dots 介紹圖](https://www.androidinfotech.com/wp-content/uploads/2026/09/OpenAI-Dots.jpg)
+![OpenAI Dots 介紹圖](https://gagadget.com/media/cache/9d/39/9d39b832628eadc62cfc0bf3e7d0abb8.webp)
 
-*圖 1：OpenAI Dots 介紹圖。圖片來源：[Android InfoTech](https://www.androidinfotech.com/openai-dots-explained-what-it-is-how-it-works-why-it-matters-and-pricing/)。*
+*圖 1：OpenAI Dots 介紹圖。圖片來源：[gagadget](https://gagadget.com/en/728430-openai-unveils-dots-ai-agents-with-human-like-reasoning-and-4000-plugins-for-personalized-help/)。*
 
 ## 1. 背景
 
