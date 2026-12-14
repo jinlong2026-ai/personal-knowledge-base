@@ -1,34 +1,66 @@
 # 進財知識庫
 
-個人知識管理網站，收藏 Threads 貼文、網路文章、論文與個人筆記。
+個人知識管理網站：把 Threads 貼文、網路文章、論文、工具研究與個人筆記，整理成可檢索、可視化、可追溯的知識資產。使用者是博士班研究生兼大學教師，研究與教學關注程式教育與 AI。
+
+- 網站：https://jinlong2026-ai.github.io/personal-knowledge-base/
+- 部署：GitHub Pages（`main` 分支根目錄），純靜態網站，無後端、無建置流程
+- 維護規範：所有 AI Agent 維護本專案前，必須先讀 [AGENTS.md](AGENTS.md) 與 [docs/research-protocol.md](docs/research-protocol.md)
+
+> 注意：本 Repository 與網站為公開，寫入的內容都會公開。私人資訊入庫前必須先經使用者確認。
 
 ## 功能
 
-- 全文搜尋：標題、摘要、內容、作者、分類與標籤
-- 來源與分類篩選
-- 標籤雲與知識圖譜
-- 卡片式瀏覽與詳情彈窗
-- 瀏覽器本機新增筆記、JSON 匯入／匯出
+- **知識圖譜**：打開先看完整圖譜，心智圖式階層連接（知識庫 → 主題 → 標籤 → 文章，例如 Dot 文章連到 OpenAI，OpenAI 再連到 AI Agent）；有機分布、可拖曳平移、雙指縮放，顯示 3–4 個層級
+- **主題**：主題色塊與標籤雲；不同主題、來源分類與標籤以不同顏色區分（明亮日系大地色系，主題不用粉紅色）
+- **搜尋**：全文搜尋標題、摘要、內容、作者、分類與標籤，附來源快捷篩選
+- **收藏**：依新增日期排序，附搜尋框與來源分類快捷篩選按鈕（筆記、網路文章、Threads 等）
+- **文章閱讀**：Markdown 渲染（標題、表格、圖片直接嵌入）、文章目錄跳轉、閱讀進度條、相關文章推薦；點標籤顯示該標籤全部文章（依日期排序，彈窗疊在原頁）
+- **本機筆記**：瀏覽器內新增筆記（存於 localStorage）、JSON 匯入／匯出
+- **手機優先**：版面與互動以手機瀏覽為準
+
+## 架構
+
+```
+index.html                  網站結構（圖譜／主題／搜尋／收藏四個檢視）
+assets/
+  app.js                    前端邏輯：搜尋篩選、Markdown 渲染、知識圖譜
+  style.css                 樣式（日系大地色系、手機優先）
+data/
+  notes.json                正式收藏資料（網站實際讀取來源）
+docs/
+  research-protocol.md      研究助理工作協議
+  ai-agents/                AI Agent 主題文件與示意圖
+  weekly/                   週五整週統整週報（建立後）
+AGENTS.md                   AI Agent 治理規範
+README.md                   本文件
+```
+
+正式收藏存於 `data/notes.json`；長篇文件以 Markdown 存於 `docs/`，並同步一份內容進 `notes.json` 的 `content` 欄位供網站呈現，兩邊必須一致。
 
 ## 資料格式
 
-所有正式收藏存放在 `data/notes.json`，每則包含：
+`data/notes.json` 每則收藏包含：
 
 ```json
 {
   "id": "unique-id",
   "title": "標題",
-  "source": "Threads | 網路文章 | 論文 | 筆記 | 其他",
-  "category": "分類",
+  "source": "筆記 | Threads | 網路文章 | 論文 | 工具研究 | 使用指南 | 研究主題 | 職涯 | 週報 | 其他",
+  "category": "主題分類",
   "tags": ["標籤"],
+  "parentTag": "圖譜父標籤",
   "author": "作者",
   "url": "原始連結",
   "date": "2026-12-14",
-  "summary": "摘要",
-  "content": "重點整理"
+  "summary": "一句話摘要",
+  "content": "Markdown 全文"
 }
 ```
 
+## 知識整理流程
+
+使用者提供 Threads 貼文、網路文章、連結或主題後，由研究助理依 [docs/research-protocol.md](docs/research-protocol.md) 處理：擴充檢索、查證、證據分級，寫成學術論文層次文件（摘要、背景、相關工作、作法、實證案例、討論、結論、參考文獻），案例呈現「誰用了什麼、怎麼用、效果如何」，附圖表與示意圖，分類打標籤後入庫。每日晨報彙報昨日整理，每週五整週統整寫成週報文件。
+
 ## 部署
 
-GitHub Pages：Settings → Pages → Deploy from a branch → `main` / `(root)`。
+GitHub Pages：Settings → Pages → Deploy from a branch → `main` / `(root)`。推送 `main` 後自動更新；修改 CSS/JS 時同步更新 `index.html` 的資源版本號（`?v=`）避免手機快取舊版。
