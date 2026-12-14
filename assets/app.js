@@ -185,15 +185,17 @@ function resizeGraph(){
   cv.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
   if(!graph.stars.length)graph.stars=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,p:Math.random()*7}));
 }
+function jitter(seed,amt){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))%997;return((h/997)-.5)*2*amt}
 function buildGraph(){
   resizeGraph();
+  graph.scale=.78;graph.ox=graph.w/2*(1-graph.scale);graph.oy=graph.h/2*(1-graph.scale);
   const cx=graph.w/2,cy=graph.h/2+10;
   const nodes=[{id:'__center',label:'知識庫',type:'center',r:42,x:cx,y:cy,ax:cx,ay:cy,vx:0,vy:0,fixed:true,phase:0,color:'#f2b705'}];
   const links=[];
   const catColor={};
   counts('category').forEach(([name,count],i,arr)=>{
     const a=i/Math.max(arr.length,1)*Math.PI*2-Math.PI/2;
-    const x=cx+Math.cos(a)*graph.w*.30,y=cy+Math.sin(a)*graph.h*.24;
+    const x=cx+Math.cos(a+jitter(name,.18))*graph.w*.44+jitter(name+'x',26),y=cy+Math.sin(a+jitter(name,.18))*graph.h*.36+jitter(name+'y',30);
     catColor[name]=PALETTE[i%PALETTE.length];
     nodes.push({id:'cat:'+name,label:name,type:'category',value:name,count,r:34+Math.min(count,10)*2.4,
       color:catColor[name],x,y,ax:x,ay:y,vx:0,vy:0,phase:i*.8});
@@ -215,10 +217,10 @@ function buildGraph(){
     const total=perCatTotal[tagCat[tag]];
     const baseA=Math.atan2((cat?.ay??cy)-cy,(cat?.ax??cx)-cx);
     const spread=total>1?(idx-1)/(total-1)-.5:0;
-    const a=baseA+spread*2.2;
-    const dist=112+((idx-1)%2)*36;
-    const x=Math.max(36,Math.min(graph.w-36,(cat?.ax??cx)+Math.cos(a)*dist));
-    const y=Math.max(116,Math.min(graph.h-74,(cat?.ay??cy)+Math.sin(a)*dist));
+    const a=baseA+spread*2.6+jitter(tag,.28);
+    const dist=158+((idx-1)%3)*44+jitter(tag+'d',26);
+    const x=(cat?.ax??cx)+Math.cos(a)*dist+jitter(tag+'x',20);
+    const y=(cat?.ay??cy)+Math.sin(a)*dist+jitter(tag+'y',20);
     nodes.push({id:'tag:'+tag,label:tag,type:'tag',value:tag,count,r:17+Math.min(count,8)*2,
       color:catColor[tagCat[tag]]||PALETTE[(i+2)%PALETTE.length],x,y,ax:x,ay:y,vx:0,vy:0,phase:i*.55});
     if(cat)links.push({a:cat.id,b:'tag:'+tag,strength:.7,main:true});
@@ -229,9 +231,10 @@ function buildGraph(){
     const parent=nodes.find(n=>n.id===(primary?'tag:'+primary:'cat:'+note.category));
     const key=parent?parent.id:'none';
     const idx=perTagIdx[key]=(perTagIdx[key]||0)+1;
-    const a=idx*2.39996;
-    const x=Math.max(26,Math.min(graph.w-26,(parent?.ax??cx)+Math.cos(a)*54));
-    const y=Math.max(110,Math.min(graph.h-68,(parent?.ay??cy)+Math.sin(a)*54));
+    const a=idx*2.39996+jitter(note.id,.5);
+    const nd=74+jitter(note.id+'d',22);
+    const x=(parent?.ax??cx)+Math.cos(a)*nd;
+    const y=(parent?.ay??cy)+Math.sin(a)*nd;
     nodes.push({id:'note:'+note.id,label:note.title,type:'note',noteId:note.id,r:10,
       color:catColor[note.category]||'#2a9d8f',x,y,ax:x,ay:y,vx:0,vy:0,phase:i*.4});
     if(parent)links.push({a:parent.id,b:'note:'+note.id,strength:.9,main:true});
@@ -294,7 +297,7 @@ function animateGraph(){
   graph.links.forEach(l=>{
     const a=byId.get(l.a),b=byId.get(l.b);if(!a||!b)return;
     const dx=b.x-a.x,dy=b.y-a.y,d=Math.max(Math.hypot(dx,dy),1);
-    const target=a.type==='center'?Math.min(graph.w,graph.h)*.34:b.type==='note'?86:130;
+    const target=a.type==='center'?Math.min(graph.w,graph.h)*.46:b.type==='note'?92:168;
     const f=(d-target)*.0032*l.strength;
     if(!a.fixed){a.vx+=dx/d*f;a.vy+=dy/d*f}
     if(!b.fixed){b.vx-=dx/d*f;b.vy-=dy/d*f}
@@ -303,17 +306,17 @@ function animateGraph(){
     const a=graph.nodes[i],b=graph.nodes[j];
     let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
     if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1}
-    const d=Math.sqrt(d2),f=Math.min(1100/d2,.6);
+    const d=Math.sqrt(d2),f=Math.min(2600/d2,.9);
     if(!a.fixed){a.vx-=dx/d*f;a.vy-=dy/d*f}
     if(!b.fixed){b.vx+=dx/d*f;b.vy+=dy/d*f}
   }
   graph.nodes.forEach(n=>{
     if(n.fixed||graph.drag?.node===n)return;
-    n.vx+=Math.sin(t*.7+n.phase)*.008+((n.ax??graph.w/2)-n.x)*.012;
-    n.vy+=Math.cos(t*.6+n.phase)*.008+((n.ay??graph.h/2)-n.y)*.012;
+    n.vx+=Math.sin(t*.7+n.phase)*.008+((n.ax??graph.w/2)-n.x)*.006;
+    n.vy+=Math.cos(t*.6+n.phase)*.008+((n.ay??graph.h/2)-n.y)*.006;
     n.vx*=.90;n.vy*=.90;n.x+=n.vx;n.y+=n.vy;
-    n.x=Math.max(30,Math.min(graph.w-30,n.x));
-    n.y=Math.max(104,Math.min(graph.h-64,n.y));
+    n.x=Math.max(-900,Math.min(graph.w+900,n.x));
+    n.y=Math.max(-900,Math.min(graph.h+900,n.y));
   });
   ctx.clearRect(0,0,graph.w,graph.h);
   graph.stars.forEach(s=>{
@@ -360,9 +363,10 @@ function animateGraph(){
     }else if(n.type==='tag'){
       ctx.font='bold 11.5px sans-serif';
       ctx.fillText(n.label.length>8?n.label.slice(0,8)+'…':n.label,n.x,n.y+4);
-    }else if(graph.hover===n){
-      ctx.fillStyle='#4a3f35';ctx.font='bold 12.5px sans-serif';
-      ctx.fillText(n.label.length>16?n.label.slice(0,16)+'…':n.label,n.x,n.y-r-10);
+    }else if(n.type==='note'){
+      ctx.fillStyle='#5b4a3a';ctx.font='11px sans-serif';
+      const short=n.label.replace(/（.*?）/g,'').replace(/整理與教學/g,'');
+      ctx.fillText(short.length>9?short.slice(0,9)+'…':short,n.x,n.y-r-7);
     }
   });
   ctx.restore();
