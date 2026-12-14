@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="assets/style.css?v=20261214-1147">
+  <link rel="stylesheet" href="assets/style.css?v=20261214-1148">
 </head>
 <body>
   <main id="app">
@@ -57,7 +57,10 @@
         <div><h1>收藏</h1><p id="feed-sub"></p></div>
         <button id="export-btn" class="small-btn" type="button">匯出</button>
       </header>
+      <input id="feed-search" class="search-input" type="search" placeholder="搜尋收藏：標題、內容、標籤…" autocomplete="off">
+      <div id="feed-filters" class="chips"></div>
       <div id="feed-list" class="feed"></div>
+      <p id="feed-empty" class="empty" hidden>找不到符合的收藏。</p>
       <label class="import-label">匯入 JSON<input id="import-file" type="file" accept="application/json" hidden></label>
     </section>
   </main>
@@ -90,6 +93,6 @@
     </form>
   </dialog>
 
-  <script src="assets/app.js?v=20261214-1147"></script>
+  <script src="assets/app.js?v=20261214-1148"></script>
 </body>
 </html>

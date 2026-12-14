@@ -1,4 +1,4 @@
-const state={notes:[],query:'',source:'全部'};
+const state={notes:[],query:'',source:'全部',feedQuery:'',feedSource:'全部'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localNotes=()=>{try{return JSON.parse(localStorage.getItem('kb-local-notes')||'[]')}catch{return[]}};
@@ -46,8 +46,16 @@ function renderAll(){
   $('search-results').innerHTML=results.map(cardHTML).join('');
   $('search-empty').hidden=results.length>0;
   bindCards($('search-results'));
-  $('feed-sub').textContent=`共 ${state.notes.length} 則，最新在最上面`;
-  $('feed-list').innerHTML=[...state.notes].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(cardHTML).join('');
+  $('feed-filters').innerHTML=sources.map(([name,count])=>`<button class="chip${state.feedSource===name?' active':''}" data-feed-source="${esc(name)}" type="button">${esc(name)} ${count}</button>`).join('');
+  $('feed-filters').querySelectorAll('[data-feed-source]').forEach(b=>b.onclick=()=>{state.feedSource=b.dataset.feedSource;renderAll()});
+  const fq=state.feedQuery.trim().toLowerCase();
+  const feed=[...state.notes].filter(n=>{
+    const hay=[n.title,n.summary,n.content,n.author,n.category,n.source,...(n.tags||[])].join(' ').toLowerCase();
+    return(!fq||hay.includes(fq))&&(state.feedSource==='全部'||n.source===state.feedSource);
+  }).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('feed-sub').textContent=feed.length===state.notes.length?`共 ${state.notes.length} 則，最新在最上面`:`顯示 ${feed.length}／${state.notes.length} 則`;
+  $('feed-list').innerHTML=feed.map(cardHTML).join('');
+  $('feed-empty').hidden=feed.length>0;
   bindCards($('feed-list'));
 }
 function openSheet(kind,value){
@@ -126,6 +134,7 @@ function switchView(name){
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 $('sheet-close').onclick=()=>{$('sheet').hidden=true};
 $('search').addEventListener('input',e=>{state.query=e.target.value;renderAll()});
+$('feed-search').addEventListener('input',e=>{state.feedQuery=e.target.value;renderAll()});
 $('add-btn').onclick=()=>openDialog($('add-dialog'));
 function openDialog(d){
   graph.scrollY=window.scrollY;
