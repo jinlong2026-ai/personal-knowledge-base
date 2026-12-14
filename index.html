@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="assets/style.css?v=20261215-0240">
+  <link rel="stylesheet" href="assets/style.css?v=20261215-0245">
 </head>
 <body>
   <main id="app">
@@ -66,10 +66,18 @@
     <section id="view-feed" class="view page">
       <header class="page-head">
         <div><h1>收藏</h1><p id="feed-sub"></p></div>
+        <select id="export-scope" aria-label="匯出範圍"><option value="drafts">本機草稿</option><option value="formal">正式知識</option><option value="all">完整知識庫</option></select>
         <button id="export-btn" class="small-btn" type="button">匯出</button>
       </header>
       <input id="feed-search" class="search-input" type="search" placeholder="搜尋收藏：標題、內容、標籤…" autocomplete="off">
       <div id="feed-filters" class="chips"></div>
+      <section class="inbox">
+        <h2 class="section-title">知識收件匣 Inbox</h2>
+        <p class="hint">先丟進來，之後再整理：網址、想法、研究問題。存在這台裝置的瀏覽器。</p>
+        <div class="inbox-add"><input id="inbox-input" type="text" placeholder="貼上網址或寫下想法…"><button id="inbox-add-btn" class="small-btn" type="button">加入</button></div>
+        <div id="inbox-list" class="inbox-list"></div>
+        <p class="hint">跨裝置收件匣可用 GitHub Issues：<a href="https://github.com/jinlong2026-ai/personal-knowledge-base/issues/new" target="_blank" rel="noopener noreferrer">新增 Issue</a>。注意：本 repo 是公開的，Issue 內容任何人都看得到，私人內容不要放。</p>
+      </section>
       <div id="feed-list" class="feed"></div>
       <p id="feed-empty" class="empty" hidden>找不到符合的收藏。</p>
       <label class="import-label">匯入 JSON<input id="import-file" type="file" accept="application/json" hidden></label>
@@ -112,6 +120,6 @@
     </form>
   </dialog>
 
-  <script src="assets/app.js?v=20261215-0240"></script>
+  <script src="assets/app.js?v=20261215-0245"></script>
 </body>
 </html>

@@ -99,3 +99,13 @@ form label{display:block;margin:14px 0;font-weight:650}form input,form textarea,
   .markdown-body{font-size:17px;line-height:1.9}
   .tiles{grid-template-columns:repeat(4,1fr)}
 }
+
+.inbox{margin:6px 0 22px;background:#fffdf8;border:1px dashed #e3c9a8;border-radius:20px;padding:6px 16px 16px}
+.inbox-add{display:flex;gap:8px;margin:10px 0}
+.inbox-add input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:13px;font:inherit;min-width:0}
+.inbox-list{display:grid;gap:8px}
+.inbox-item{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.inbox-item span{flex:1;word-break:break-all;line-height:1.5}
+.inbox-item select{border:1px solid var(--line);border-radius:99px;padding:5px 8px;font-size:12.5px}
+.inbox-item button{border:0;background:none;color:#b55242;font-size:16px}
+.draft-badge{background:#f6d8a8!important;color:#8a5a12!important}

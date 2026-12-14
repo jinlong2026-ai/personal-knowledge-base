@@ -29,7 +29,7 @@
 - 前端：原生 HTML / CSS / JavaScript，無框架、無套件相依。
 - 資料（Single Source of Truth）：Markdown 是唯一正式的知識資料來源，存於 `docs/` 並以 YAML Front Matter 儲存中繼資料；`data/notes.json` 是由 `scripts/build_index.py` 自動生成的索引檔，供網站讀取，**不得手動編輯**。
 - 圖譜：Canvas 繪製，兩種模式——分類圖譜（心智圖階層：知識庫 → 主題 → 標籤 → 文章，文章連到 `parentTag`）與文章關聯圖譜（依 `relations` 連接，可依主題與關係類型篩選）。圖譜靜止時停止動畫運算以節省效能，互動時喚醒。
-- 本機筆記：網站內新增的筆記只存在瀏覽器 `localStorage`（`kb-local-notes`），不屬於正式收藏；正式入庫必須由 Agent 寫入 Repository。
+- 本機草稿與收件匣：網站內新增的筆記是「本機草稿」，只存在瀏覽器 `localStorage`（`kb-local-notes`），與正式知識明確區分，合併時以 ID 去重且正式知識優先。Inbox（`kb-inbox`）保存尚未整理的網址、想法與研究問題，狀態分待處理／處理中／待確認／已入庫。JSON 匯入必須先驗證並預覽新增／更新／重複／衝突數量，確認後才寫入，不得未確認覆蓋本機資料。跨裝置收件匣可評估 GitHub Issues，但公開 repo 的 Issue 內容公開，私人內容不得放入；不得將 GitHub Token 或憑證寫入前端、LocalStorage 或公開 repo；需要後端、付費服務或額外權限時先提出方案取得同意，不得自行導入。
 
 ## 3. 目錄與檔案用途
 

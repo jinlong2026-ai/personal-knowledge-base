@@ -1,4 +1,4 @@
-const state={notes:[],query:'',source:'全部',feedQuery:'',feedSource:'全部',graphMode:'category',graphCat:'',graphRel:'',fCat:'',fType:'',fStatus:'',fDate:'',fSort:'relevance'};
+const state={notes:[],formalNotes:[],query:'',source:'全部',feedQuery:'',feedSource:'全部',graphMode:'category',graphCat:'',graphRel:'',fCat:'',fType:'',fStatus:'',fDate:'',fSort:'relevance'};
 const REL_LABELS={related_to:'相關',supports:'支持',contradicts:'反駁／矛盾',extends:'延伸',compares_with:'比較',depends_on:'前置知識',applies_to:'實際應用',updates:'更新既有知識'};
 const REL_COLORS={related_to:'#38618c',supports:'#6a994e',contradicts:'#b55242',extends:'#2a7f76',compares_with:'#c96f4a',depends_on:'#8c5e58',applies_to:'#d9a441',updates:'#7d8c3f'};
 const $=id=>document.getElementById(id);
@@ -46,7 +46,10 @@ const tagStyle=tag=>`background:${tagColor(tag)}22;color:${tagColor(tag)}`;
 
 async function load(){
   try{const r=await fetch('data/notes.json',{cache:'no-store'});state.notes=await r.json()}catch{state.notes=[]}
-  state.notes=[...localNotes(),...state.notes];
+  const formalIds=new Set(state.notes.map(n=>n.id));
+  const drafts=localNotes().filter(n=>n&&n.id&&!formalIds.has(n.id)).map(n=>({...n,_draft:true}));
+  state.formalNotes=state.notes;
+  state.notes=[...drafts,...state.notes];
   renderAll();buildGraph();
   const m=location.hash.match(/^#\/note\/(.+)$/);
   if(m)showDetail(decodeURIComponent(m[1]));
@@ -64,7 +67,7 @@ function cardHTML(n,terms,snippet){
   const rs=readStates()[n.id];
   const rsLabel=rs==='read'?'已讀':rs==='later'?'稍後閱讀':'未讀';
   return `<article class="card" data-note="${esc(n.id)}" role="button" tabindex="0">
-    <span class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span><span class="read-state">${rsLabel}</span></span>
+    <span class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span>${n._draft?'<span class="badge draft-badge">本機草稿</span>':''}<span>${esc(n.category)}</span><span>${esc(n.date)}</span><span class="read-state">${rsLabel}</span></span>
     <h3>${esc(n.title)}</h3><p>${esc(n.summary||n.content)}</p>
     ${snippet&&terms&&terms.length?`<div class="snippet">${highlight(snippet,terms)}</div>`:''}
     <span class="tags">${(n.tags||[]).map(t=>`<button class="tag" data-tag-link="${esc(t)}" type="button" style="${tagStyle(t)}">#${esc(t)}</button>`).join('')}</span></article>`;
@@ -261,14 +264,39 @@ $('add-form').addEventListener('submit',e=>{
   state.notes.unshift(note);e.target.reset();closeDialog($('add-dialog'));renderAll();buildGraph();
 });
 $('export-btn').onclick=()=>{
+  const scope=$('export-scope').value;
+  const strip=arr=>arr.map(({_draft,...rest})=>rest);
+  const data=scope==='drafts'?strip(state.notes.filter(n=>n._draft))
+    :scope==='formal'?strip(state.formalNotes||[]):strip(state.notes);
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(state.notes,null,2)],{type:'application/json'}));
-  a.download='notes.json';a.click();URL.revokeObjectURL(a.href);
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='knowledge-'+scope+'.json';a.click();URL.revokeObjectURL(a.href);
 };
 $('import-file').addEventListener('change',async e=>{
-  const file=e.target.files[0];if(!file)return;
-  const data=JSON.parse(await file.text());
-  if(Array.isArray(data)){localStorage.setItem('kb-local-notes',JSON.stringify(data));location.reload()}
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  let data;
+  try{data=JSON.parse(await file.text())}catch{alert('匯入失敗：不是有效的 JSON');return}
+  if(!Array.isArray(data)){alert('匯入失敗：JSON 必須是文章陣列');return}
+  const valid=[],invalid=[];
+  for(const item of data){
+    if(item&&typeof item==='object'&&item.id&&item.title)valid.push(item);else invalid.push(item);
+  }
+  const existing=new Map(localNotes().map(n=>[n.id,n]));
+  const formalIds=new Set((state.formalNotes||[]).map(n=>n.id));
+  let added=0,updated=0,duplicate=0,conflict=0;
+  for(const item of valid){
+    if(formalIds.has(item.id)){conflict++;continue}
+    const old=existing.get(item.id);
+    if(!old)added++;
+    else if(JSON.stringify(old)===JSON.stringify(item))duplicate++;
+    else updated++;
+  }
+  const msg=`匯入預覽：\n新增 ${added} 篇、更新 ${updated} 篇、重複 ${duplicate} 篇、與正式知識衝突 ${conflict} 篇（略過）、格式不符 ${invalid.length} 筆（略過）。\n\n確定要匯入為本機草稿嗎？既有本機資料不會被刪除，相同 ID 會以匯入版本更新。`;
+  if(!confirm(msg))return;
+  const merged=new Map(existing);
+  for(const item of valid){if(!formalIds.has(item.id))merged.set(item.id,item)}
+  localStorage.setItem('kb-local-notes',JSON.stringify([...merged.values()]));
+  location.reload();
 });
 
 /* ---------- 知識圖譜：力導向 + 動畫 + 觸控 ---------- */
@@ -512,4 +540,28 @@ addEventListener('popstate',()=>{
 for(const [id,key] of [['filter-category','fCat'],['filter-type','fType'],['filter-status','fStatus'],['filter-date','fDate'],['filter-sort','fSort']]){
   const el=$(id);if(el)el.onchange=e=>{state[key]=e.target.value;renderAll()};
 }
+const INBOX_STATUSES=['待處理','處理中','待確認','已入庫'];
+const inboxItems=()=>{try{return JSON.parse(localStorage.getItem('kb-inbox')||'[]')}catch{return[]}};
+function renderInbox(){
+  const list=$('inbox-list');if(!list)return;
+  const items=inboxItems();
+  list.innerHTML=items.length?items.map((it,i)=>`<div class="inbox-item"><span>${esc(it.text)}</span>
+    <select data-inbox-status="${i}" aria-label="狀態">${INBOX_STATUSES.map(st=>`<option${st===it.status?' selected':''}>${st}</option>`).join('')}</select>
+    <button type="button" data-inbox-del="${i}" aria-label="刪除">×</button></div>`).join('')
+    :'<p class="hint">收件匣是空的。</p>';
+  list.querySelectorAll('[data-inbox-status]').forEach(sel=>sel.onchange=()=>{
+    const arr=inboxItems();arr[Number(sel.dataset.inboxStatus)].status=sel.value;
+    localStorage.setItem('kb-inbox',JSON.stringify(arr));renderInbox();
+  });
+  list.querySelectorAll('[data-inbox-del]').forEach(btn=>btn.onclick=()=>{
+    const arr=inboxItems();arr.splice(Number(btn.dataset.inboxDel),1);
+    localStorage.setItem('kb-inbox',JSON.stringify(arr));renderInbox();
+  });
+}
+$('inbox-add-btn').onclick=()=>{
+  const input=$('inbox-input'),text=input.value.trim();if(!text)return;
+  const arr=inboxItems();arr.unshift({text,status:'待處理',created_at:new Date().toISOString().slice(0,10)});
+  localStorage.setItem('kb-inbox',JSON.stringify(arr));input.value='';renderInbox();
+};
+renderInbox();
 load();
