@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="assets/style.css?v=20261215-0235">
+  <link rel="stylesheet" href="assets/style.css?v=20261215-0240">
 </head>
 <body>
   <main id="app">
@@ -51,6 +51,13 @@
       <header class="page-head"><h1>搜尋</h1><p>找標題、內容、標籤或作者</p></header>
       <input id="search" class="search-input" type="search" placeholder="例如：AI、程式教育、Threads…" autocomplete="off">
       <div id="source-filters" class="chips"></div>
+      <div class="search-filters">
+        <select id="filter-category" aria-label="主題"><option value="">全部主題</option></select>
+        <select id="filter-type" aria-label="知識類型"><option value="">全部類型</option><option value="source">原始收藏</option><option value="research">深入研究</option><option value="synthesis">跨文章整合</option></select>
+        <select id="filter-status" aria-label="查證狀態"><option value="">全部查證狀態</option><option>已查證</option><option>待查證</option><option>無法查證</option><option>存在爭議</option></select>
+        <select id="filter-date" aria-label="日期"><option value="">全部日期</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option></select>
+        <select id="filter-sort" aria-label="排序"><option value="relevance">依相關程度</option><option value="created">依建立日期</option><option value="updated">依更新日期</option></select>
+      </div>
       <div id="search-results" class="feed"></div>
       <p id="search-empty" class="empty" hidden>找不到符合的收藏。</p>
     </section>
@@ -105,6 +112,6 @@
     </form>
   </dialog>
 
-  <script src="assets/app.js?v=20261215-0235"></script>
+  <script src="assets/app.js?v=20261215-0240"></script>
 </body>
 </html>

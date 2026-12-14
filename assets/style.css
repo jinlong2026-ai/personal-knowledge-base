@@ -83,3 +83,19 @@ form label{display:block;margin:14px 0;font-weight:650}form input,form textarea,
 .relations button{text-align:left;border:1px solid #ead9c2;background:#fffaf0;border-radius:14px;padding:10px 12px;display:grid;gap:3px}
 .relations small{color:#7a6a58;line-height:1.5}
 .rel-type{font-size:12px;font-weight:700;color:#c96f4a}
+
+.search-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.search-filters select{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;font-size:13.5px}
+.snippet{background:#faf0e6;border-radius:10px;padding:8px 11px;font-size:13.5px;color:#5b4a3a;line-height:1.6;margin-top:10px}
+.snippet mark{background:#f6d8a8;border-radius:3px;padding:0 2px}
+.read-state{font-size:12px;font-weight:700}
+.card .later-btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;color:#a85638}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.detail-actions button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:13.5px}
+@media(min-width:1024px){
+  .page{max-width:1080px}
+  .feed{grid-template-columns:1fr 1fr}
+  dialog{max-width:860px}
+  .markdown-body{font-size:17px;line-height:1.9}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+}
