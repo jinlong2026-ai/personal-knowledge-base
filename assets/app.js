@@ -99,7 +99,7 @@ function renderMarkdown(md){
     if(line.trim().startsWith('```')){flushAll();code=[];continue}
     if(!line.trim()){flushAll();continue}
     const heading=line.match(/^(#{1,4})\s+(.*)$/);
-    if(heading){flushAll();const lv=heading[1].length;html+=`<h${lv}>${inlineMd(heading[2])}</h${lv}>`;continue}
+    if(heading){flushAll();const lv=heading[1].length;const hid='h-'+heading[2].trim().replace(/[^\w\u4e00-\u9fff]+/g,'-');html+=`<h${lv} id="${hid}">${inlineMd(heading[2])}</h${lv}>`;continue}
     if(/^(-{3,}|\*{3,})$/.test(line.trim())){flushAll();html+='<hr>';continue}
     if(line.startsWith('> ')){flushPara();flushList();flushTable();quote.push(line.slice(2));continue}
     if(/^\|.*\|$/.test(line.trim())){
@@ -122,13 +122,30 @@ function renderMarkdown(md){
 
 function showDetail(id){
   const n=state.notes.find(x=>x.id===id);if(!n)return;
-  $('detail').innerHTML=`<div class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span>${n.author?`<span>${esc(n.author)}</span>`:''}</div>
+  const toc=[...String(n.content||'').matchAll(/^##\s+(.+)$/gm)].map(m=>m[1].trim());
+  const related=state.notes.filter(x=>x.id!==n.id).map(x=>({
+    note:x,score:(x.tags||[]).filter(t=>(n.tags||[]).includes(t)).length*2+(x.category===n.category?1:0)
+  })).filter(r=>r.score>0).sort((a,b)=>b.score-a.score||String(b.note.date).localeCompare(String(a.note.date))).slice(0,3);
+  $('detail').innerHTML=`<div class="read-progress"><span id="read-bar"></span></div>
+    <div class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span>${n.author?`<span>${esc(n.author)}</span>`:''}</div>
     <h2 style="margin:14px 0 10px;line-height:1.4">${esc(n.title)}</h2>
-    <p><strong>${esc(n.summary)}</strong></p><div class="markdown-body">${renderMarkdown(n.content)}</div>
+    <p><strong>${esc(n.summary)}</strong></p>
+    ${toc.length>1?`<nav class="toc"><b>目錄</b>${toc.map(t=>`<button type="button" data-toc="${esc(t)}">${esc(t)}</button>`).join('')}</nav>`:''}
+    <div class="markdown-body">${renderMarkdown(n.content)}</div>
     <div style="margin:18px 0;display:flex;gap:7px;flex-wrap:wrap">${(n.tags||[]).map(t=>`<button class="tag" data-detail-tag="${esc(t)}" type="button" style="${tagStyle(t)}">#${esc(t)}</button>`).join('')}</div>
+    ${related.length?`<h3 class="related-title">相關文章</h3><div class="related">${related.map(r=>`<button type="button" data-related="${esc(r.note.id)}"><span class="badge" style="background:${sourceColor(r.note.source)}22;color:${sourceColor(r.note.source)}">${esc(r.note.source)}</span><b>${esc(r.note.title)}</b><small>${esc(r.note.date)} · ${(r.note.tags||[]).filter(t=>(n.tags||[]).includes(t)).map(t=>'#'+esc(t)).join(' ')}</small></button>`).join('')}</div>`:''}
     ${n.url?`<p><a href="${esc(n.url)}" target="_blank" rel="noopener">開啟原始連結 ↗</a></p>`:''}`;
   $('detail').querySelectorAll('[data-detail-tag]').forEach(b=>b.onclick=()=>{closeDialog($('detail-dialog'));openSheet('tag',b.dataset.detailTag)});
+  $('detail').querySelectorAll('[data-related]').forEach(b=>b.onclick=()=>showDetail(b.dataset.related));
+  $('detail').querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>{
+    const hid='h-'+b.dataset.toc.trim().replace(/[^\w\u4e00-\u9fff]+/g,'-');
+    const el=document.getElementById(hid),dlg=$('detail-dialog');
+    if(el&&dlg)dlg.scrollTo({top:el.offsetTop-70,behavior:'smooth'});
+  });
   openDialog($('detail-dialog'));
+  const dlg=$('detail-dialog'),bar=$('read-bar');
+  const update=()=>{const max=dlg.scrollHeight-dlg.clientHeight;if(bar)bar.style.width=(max>0?Math.min(100,dlg.scrollTop/max*100):100)+'%'};
+  dlg.onscroll=update;update();
 }
 function switchView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));

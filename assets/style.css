@@ -63,3 +63,16 @@ dialog::backdrop{background:rgba(93,64,55,.45);overscroll-behavior:contain}
 form label{display:block;margin:14px 0;font-weight:650}form input,form textarea,form select{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid var(--line);border-radius:13px;font:inherit;font-weight:400}
 .primary{background:var(--accent);color:#fff;border:0;border-radius:15px;padding:15px;width:100%;font-weight:800;font-size:16px}
 @media(min-width:760px){dialog{border-radius:26px;margin:auto}.tiles{grid-template-columns:repeat(3,1fr)}}
+
+.read-progress{position:sticky;top:-24px;height:5px;background:#f0e0cc;border-radius:99px;margin:-8px 0 16px;z-index:5;overflow:hidden}
+.read-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c96f4a,#d9a441);border-radius:99px;transition:width .15s}
+.toc{display:grid;gap:4px;background:#faf0e6;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:16px 0}
+.toc b{color:#a85638;margin-bottom:4px}
+.toc button{border:0;background:none;text-align:left;padding:7px 4px;color:#5b4a3a;border-bottom:1px dashed #ecd9c4;font-size:15px}
+.toc button:last-child{border-bottom:0}
+.related-title{margin:24px 0 10px}
+.related{display:grid;gap:10px}
+.related button{border:1px solid var(--line);background:#fffdf8;border-radius:16px;padding:14px;text-align:left;display:grid;gap:6px}
+.related b{line-height:1.45}
+.related small{color:var(--muted)}
+.related .badge{justify-self:start}
