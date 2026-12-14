@@ -66,7 +66,7 @@ function showDetail(id){
     <p><strong>${esc(n.summary)}</strong></p><div class="detail-content">${esc(n.content)}</div>
     <div style="margin:18px 0">${(n.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join(' ')}</div>
     ${n.url?`<p><a href="${esc(n.url)}" target="_blank" rel="noopener">開啟原始連結 ↗</a></p>`:''}`;
-  $('detail-dialog').showModal();
+  openDialog($('detail-dialog'));
 }
 function switchView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
@@ -77,15 +77,32 @@ function switchView(name){
 document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 $('sheet-close').onclick=()=>{$('sheet').hidden=true};
 $('search').addEventListener('input',e=>{state.query=e.target.value;renderAll()});
-$('add-btn').onclick=()=>$('add-dialog').showModal();
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('add-btn').onclick=()=>openDialog($('add-dialog'));
+function openDialog(d){
+  graph.scrollY=window.scrollY;
+  document.body.style.top='-'+graph.scrollY+'px';
+  document.body.classList.add('dialog-open');
+  d.showModal();
+  d.scrollTop=0;
+}
+function closeDialog(d){
+  d.close();
+  document.body.classList.remove('dialog-open');
+  document.body.style.top='';
+  window.scrollTo(0,graph.scrollY||0);
+}
+document.querySelectorAll('dialog').forEach(d=>{
+  d.addEventListener('cancel',()=>{document.body.classList.remove('dialog-open');document.body.style.top='';window.scrollTo(0,graph.scrollY||0)});
+  d.addEventListener('click',e=>{if(e.target===d)closeDialog(d)});
+});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeDialog(b.closest('dialog')));
 $('add-form').addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(e.target);
   const note={id:'local-'+Date.now(),title:f.get('title'),source:f.get('source'),category:f.get('category')||'未分類',
     tags:String(f.get('tags')||'').split(/[,，]/).map(s=>s.trim()).filter(Boolean),author:'我',url:f.get('url'),
     date:new Date().toISOString().slice(0,10),summary:f.get('summary'),content:f.get('content')};
   const saved=localNotes();saved.unshift(note);localStorage.setItem('kb-local-notes',JSON.stringify(saved));
-  state.notes.unshift(note);e.target.reset();$('add-dialog').close();renderAll();buildGraph();
+  state.notes.unshift(note);e.target.reset();closeDialog($('add-dialog'));renderAll();buildGraph();
 });
 $('export-btn').onclick=()=>{
   const a=document.createElement('a');
