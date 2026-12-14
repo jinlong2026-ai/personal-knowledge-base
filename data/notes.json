@@ -1,1 +1,120 @@
-[{"author":"進財","category":"使用指南","content":"使用方式：\n1. 把 Threads 貼文、文章連結或文字貼給進財。\n2. 進財會整理標題、摘要、重點、分類與標籤。\n3. 資料會寫入 GitHub repo 的 data/notes.json。\n4. 你可以在網站用關鍵字、來源、分類、標籤雲或知識圖譜快速找到收藏。","date":"2026-12-14","id":"welcome","source":"筆記","summary":"把 Threads 貼文或網路文章貼給進財，進財會擷取重點、分類、打標籤，並更新到這個網站。","tags":["知識管理","Threads","文章收藏"],"title":"如何使用這個知識庫","url":""},{"author":"進財整理","category":"程式教育","content":"追蹤方向：\n- LLM 如何改變程式教學與評量\n- AI 助教、自動批改與學習回饋\n- 學生使用生成式 AI 的學習成效與學術誠信\n- 程式教育研究的新論文與實務案例","date":"2026-12-14","id":"programming-education-ai","source":"筆記","summary":"程式教育與 AI 是你的長期關注主題，之後相關論文、Threads 討論與文章可以集中收在這裡。","tags":["程式教育","AI","Google Scholar","LLM"],"title":"程式教育與 AI：持續追蹤主題","url":""},{"author":"進財整理","category":"軟體開發","content":"收藏建議分類：\n- 後端架構與系統設計\n- AI Agent 與 LLM 應用開發\n- GitHub Actions、CI/CD 與開發工具\n- 職缺趨勢與面試準備","date":"2026-12-14","id":"software-ai-career","source":"筆記","summary":"後端開發、AI 工程、GitHub 專案與 CI 是重要工作方向，相關文章與貼文可依標籤快速回顧。","tags":["後端","AI 工程","GitHub","職涯"],"title":"軟體開發與 AI 工程：職涯知識收藏","url":""}]
+[
+  {
+    "id": "ai-agent-grok-bot",
+    "title": "Grok Bot（xAI）整理與教學",
+    "source": "網路文章",
+    "category": "AI Agent",
+    "tags": [
+      "Grok Bot",
+      "xAI",
+      "AI Agent",
+      "教學"
+    ],
+    "author": "進財整理",
+    "date": "2026-12-14",
+    "url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/grok-bot.md",
+    "summary": "xAI 的多 Bot 隊友系統：每個 Bot 一個職責，共用雲端電腦，以 Skill 與 Routine 自動化重複工作。",
+    "content": "# Grok Bot（xAI）整理與教學\n\n> 更新日期：2026-12-14。Grok Bot 與 Grok 聊天 App 是不同產品；方案與功能請以官方文件為準。\n\n## 一句話定位\n\nGrok Bot 是 xAI 的 AI 隊友系統：你可以建立多個有名、有職責、有記憶的 Bots，它們共用一台持久的雲端電腦（瀏覽器、終端機、檔案），即使你關上筆電也能繼續工作。\n\n## 核心概念\n\n- **一 Bot 一職責**：每個 Bot 只負責一件事，記憶與品質更容易累積。\n- **Skill**：把做事方法存成可重用技能，供所有 Bots 使用。\n- **Routine**：把技能排程或用事件觸發，自動重複執行。\n- **多 Bot 協作**：Bots 可互相交接工作，適合組一支小型 agent 團隊。\n- **批准與規則**：寄送、發布、付款、刪除等風險動作會停下來請你批准。\n\n## 快速上手\n\n1. 從 x.ai/bot 下載桌面或手機 App，登入並確認方案包含 Grok Bot。\n2. 建立第一個 Bot，命名並定義單一職責。\n3. 在第一則訊息寫清楚：目標、使用來源、輸出格式、禁止事項與批准界線。\n4. 先連結任務需要的 apps；沒有 connector 的網站，再讓 Bot 用瀏覽器操作，登入與驗證步驟由你接手。\n5. 用一個安全範例跑完任務，修正輸出直到正確。\n6. 把成功流程存成 Skill，再設定 Routine 排程執行。\n\n## Bot 設定範例\n\n```text\n你是我的收件匣整理 Bot。\n目標：每天找出需要我處理的郵件。\n來源：Gmail 與 Google Calendar。\n格式：先列緊急事項，再列待回覆草稿，最後列可封存清單。\n界線：不要寄信、不要取消訂閱、不要刪除；任何對外動作先問我。\n如果來源缺失或資料過期，告訴我，不要猜測。\n```\n\n## 適合誰\n\n- 喜歡自己組裝工作流程、同時跑多個 agent 的進階使用者\n- 有大量重複工作，想用 Skill + Routine 自動化的人\n- 需要瀏覽器、終端機與檔案系統一起工作的開發與營運場景\n\n## 注意事項\n\n- 所有 Bots 共用同一台雲端電腦與登入狀態，權限規劃要謹慎。\n- 沒有免費方案時，先確認訂閱是否包含 Grok Bot 與用量限制。\n- 批准請求可能有時效，長時間離線時重要任務可能停在等待批准。\n- Bot 越多越需要命名與職責治理，避免重複工作與互相干擾。\n\n## 參考來源\n\n- https://thegrokbotguide.com/how-to-use-grok-bot/\n- https://agentmsgr.com/blog/how-to-use-grok-bot/\n- https://grokbotguide.help/guides/how-to-use-grok-bot/\n"
+  },
+  {
+    "id": "ai-agent-dot",
+    "title": "Dot（OpenAI Dots）整理與教學",
+    "source": "網路文章",
+    "category": "AI Agent",
+    "tags": [
+      "Dot",
+      "OpenAI",
+      "AI Agent",
+      "教學"
+    ],
+    "author": "進財整理",
+    "date": "2026-12-14",
+    "url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/openai-dot.md",
+    "summary": "OpenAI 的 always-on agent：以長期目標、standing brief 與 Custom Rules 持續推進專案。",
+    "content": "# Dot（OpenAI Dots）整理與教學\n\n> 更新日期：2026-12-14。Dots 於 2026 年 9 月推出，12 月擴大到更多方案；可用性與額度請以 OpenAI 官方說明為準。\n\n## 一句話定位\n\nDot 是 OpenAI 在 ChatGPT 裡的 always-on 個人 agent：你給它一個長期目標與責任範圍，它用自己的雲端電腦、瀏覽器與連結的 apps 持續推進，遇到需要決策或批准時再找你。\n\n## 核心概念\n\n- **目標導向**：適合跨天、跨週的專案，而不是一次性問答。\n- **Standing brief**：用一份長期說明定義它要盯什麼、去哪找、多久回報、哪些決定屬於你。\n- **Custom Rules**：把動作分成可自行執行、預先批准、執行前詢問、交回給你四類。\n- **多通道**：可在 ChatGPT、Slack、Teams 等地方與它互動（依方案與設定）。\n- **活動檢視**：可查看它正在做什麼、已完成什麼，並暫停排程工作。\n\n## 快速上手\n\n1. 在電腦開啟 chatgpt.com/dots 或 ChatGPT 桌面版，建立你的 dot。\n2. 命名並選擇外觀；名稱會成為它的 handle。\n3. 先只連結第一個任務需要的 apps，例如郵件、日曆或 Drive。\n4. 寫 standing brief：目標、資料來源、回報頻率、完成標準與禁止事項。\n5. 設定 Custom Rules，特別是寄送、購買、刪除與對外發布的批准規則。\n6. 給一個低風險、可驗證的第一任務，檢查結果後再擴大責任。\n\n## Standing brief 範例\n\n```text\n你是我的晨間簡報 dot。\n每個工作日早上 8:30，檢查我的日曆與重要郵件。\n列出今天會議、每位與會者的最新脈絡、需要我決定的事。\n不要寄出任何郵件；需要回覆時只準備草稿。\n如果資料來源缺失或過期，直接告訴我，不要猜測。\n```\n\n## 適合誰\n\n- 已使用 ChatGPT Plus／Pro，想把長期專案交給 agent 的人\n- 需要跨 Slack、Teams 與工作 apps 協作的團隊\n- 喜歡用明確規則治理 agent 自主權的人\n\n## 注意事項\n\n- 連結 app 代表 dot 可能在背景讀取並形成記憶，先從最小範圍開始。\n- 規則寫得越具體，越能避免它自行擴大任務範圍。\n- 排程與主動研究會消耗方案額度，留意每日工作量限制。\n- 建立入口與功能依平台不同，手機與桌面版能力可能不一致。\n\n## 參考來源\n\n- https://aifrontierpost.com/articles/openai-dots-hands-on-tutorial/\n- https://zachdoesai.com/guides/openai-dots/\n- https://engerektech.com/en/blog/how-to-use-openai-dots\n"
+  },
+  {
+    "id": "ai-agent-duet",
+    "title": "Claude Duet（Anthropic）整理與教學",
+    "source": "網路文章",
+    "category": "AI Agent",
+    "tags": [
+      "Claude Duet",
+      "Anthropic",
+      "AI Agent",
+      "教學"
+    ],
+    "author": "進財整理",
+    "date": "2026-12-14",
+    "url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/claude-duet.md",
+    "summary": "Anthropic 的主動式工作 agent：定期巡檢郵件與日曆、送晨間簡報、先準備工作再請你批准。",
+    "content": "# Claude Duet（Anthropic）整理與教學\n\n> 更新日期：2026-12-14。Duet 於 2026 年 12 月 10 日離開 research preview；方案、地區與功能請以 Anthropic 官方頁面為準。\n\n## 一句話定位\n\nClaude Duet 是 Anthropic 的主動式工作 agent：它會定期檢查你連結的郵件、日曆與工作工具，每天早上送簡報，主動指出需要注意的事，並在自己的雲端電腦上先把工作準備好。\n\n## 核心概念\n\n- **主動找你**：不是等你下指令，而是定期巡檢、提醒與推進任務。\n- **晨間簡報**：彙整優先事項、隔夜更新與會議準備。\n- **Tasks 分頁**：它發現可幫忙的事會進任務清單，你可接受、調整或忽略。\n- **沿用 Claude 資產**：可延續既有 Claude 記憶、skills 與 connectors。\n- **批准門檻**：讀取、草擬、準備可自行進行；寄送、付款、簽署、刪除前需批准。\n\n## 快速上手\n\n1. 使用 Claude Pro、Max、Ultra 或 Team 方案，開啟 Duet App（iOS、Android、Mac）或 claude.ai/duet。\n2. 用既有 Claude 帳號登入，確認記憶與 connectors 是否已帶入。\n3. 先連結郵件與日曆，檢查它第一份晨間簡報是否抓到重點。\n4. 設定 standing rules：哪些可自行處理、哪些一定要問、什麼時間不要打擾。\n5. 從 Tasks 分頁挑一項低風險工作讓它先做，例如草擬回覆或整理會議資料。\n6. 逐步連結 Slack、Notion、Drive 等工具，並定期檢查它主動建議的品質。\n\n## 好用指令範例\n\n- 「每天早上 7:30 給我簡報：今天會議、未回郵件、需要我決定的事，各列前三項。」\n- 「每隔幾小時檢查收件匣，緊急信先草擬回覆，但不要寄出。」\n- 「幫我準備明天會議：整理相關文件、未解問題與建議議程。」\n- 「發現可以自動化的重複工作時，先放進 Tasks 建議我，不要直接執行。」\n\n## 適合誰\n\n- 郵件、會議與行政工作很多的專業工作者與小企業主\n- 已是 Claude 付費使用者，想沿用記憶與 connectors 的人\n- 喜歡「agent 先整理好，我來批准」工作方式的人\n\n## 注意事項\n\n- Duet 與 Claude 共用方案用量，背景工作也會消耗額度。\n- 它是定期巡檢，不是即時監控；兩次檢查之間可能錯過新訊息。\n- Team 方案有自動啟用與管理員設定，導入前先確認組織政策。\n- 部分地區尚未提供，登入前先確認可用性。\n\n## 參考來源\n\n- https://scalr.sg/blog/claude-duet/\n- https://www.aiagentsinfo.com/blog/what-is-claude-duet\n- https://www.xda-developers.com/let-claude-duet-take-over-my-daily-routine-for-a-week/\n"
+  },
+  {
+    "id": "ai-agent-muse",
+    "title": "Muse（Meta）整理與教學",
+    "source": "網路文章",
+    "category": "AI Agent",
+    "tags": [
+      "Muse",
+      "Meta",
+      "AI Agent",
+      "教學"
+    ],
+    "author": "進財整理",
+    "date": "2026-12-14",
+    "url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/muse.md",
+    "summary": "Meta 的個人 AI agent：用雲端電腦、瀏覽器與連結服務實際把事情做完，重要動作先批准。",
+    "content": "# Muse（Meta）整理與教學\n\n> 更新日期：2026-12-14。方案與功能變化很快，價格與可用地區請以官方頁面為準。\n\n## 一句話定位\n\nMuse 是 Meta 的個人 AI agent：不只是回答問題，而是用自己的雲端電腦、瀏覽器與你連結的服務，實際幫你把事情做完，例如整理郵件、排程、查資料、做文件與網站、訂位購物等。寄信、付款等重要動作會先請你批准。\n\n## 核心概念\n\n- **給目標，不給步驟**：說明想要的結果、限制與完成標準，Muse 自行規劃執行。\n- **自己的電腦**：有雲端電腦與瀏覽器，關掉 App 後仍可繼續背景工作。\n- **連結服務決定能力**：連結 Gmail、日曆、GitHub 等服務後，才能讀取與操作你的資料。\n- **記憶與個人化**：可命名、設定個性，並記住你的偏好與長期目標。\n- **批准機制**：傳送訊息、購買、刪除等 consequential 動作通常需要你確認。\n\n## 快速上手\n\n1. 下載 Muse App 或開啟 muse.ai，用 Meta 帳號登入。\n2. 替 agent 命名、設定個性，告訴它你的工作與偏好。\n3. 先連結一個最需要的服務，例如 Gmail；權限從最小範圍開始。\n4. 給一個小而明確的任務，例如：「整理我過去 24 小時的重要郵件，列出需要回覆的，不要寄出任何信。」\n5. 檢查結果與批准卡，修正後再逐步擴大任務範圍。\n6. 把重複工作變成排程，例如每日晨間簡報、每週專案回顧。\n\n## 好用指令範例\n\n- 「幫我整理收件匣：封存促銷與舊通知，帳單和重要信件不要動，先給我清單確認。」\n- 「每天早上 8 點整理重要郵件、帳單到期與 GitHub 失敗通知，送一份晨間簡報。」\n- 「幫我做一個個人知識管理網站，部署到 GitHub Pages，手機優先。」\n- 「我貼 Threads 文章給你時，幫我摘要、分類、打標籤並更新知識庫。」\n\n## 適合誰\n\n- 想用免費方案先試個人 agent 的人\n- 日常事務、郵件、排程、購物、研究與文件製作需求多的人\n- 已經在使用 Meta 生態系服務的人\n\n## 注意事項\n\n- 連結服務前先看授權範圍；不需要的服務不要先連。\n- 公開 repo、公開網頁中的內容任何人都看得到，私人資料不要放進去。\n- 重要結果要驗證：金額、日期、收件人與連結都應再確認。\n\n## 參考來源\n\n- https://www.vista.tw/en/blog/meta-muse-ai-agent-taiwan-guide\n- https://aifieldreport.com/stories/meta-muse-getting-started\n- https://neatread.net/your-next-ai-assistant-duet-vs-dots-vs-muse-vs-grok\n"
+  },
+  {
+    "author": "進財",
+    "category": "使用指南",
+    "content": "使用方式：\n1. 把 Threads 貼文、文章連結或文字貼給進財。\n2. 進財會整理標題、摘要、重點、分類與標籤。\n3. 資料會寫入 GitHub repo 的 data/notes.json。\n4. 你可以在網站用關鍵字、來源、分類、標籤雲或知識圖譜快速找到收藏。",
+    "date": "2026-12-14",
+    "id": "welcome",
+    "source": "筆記",
+    "summary": "把 Threads 貼文或網路文章貼給進財，進財會擷取重點、分類、打標籤，並更新到這個網站。",
+    "tags": [
+      "知識管理",
+      "Threads",
+      "文章收藏"
+    ],
+    "title": "如何使用這個知識庫",
+    "url": ""
+  },
+  {
+    "author": "進財整理",
+    "category": "程式教育",
+    "content": "追蹤方向：\n- LLM 如何改變程式教學與評量\n- AI 助教、自動批改與學習回饋\n- 學生使用生成式 AI 的學習成效與學術誠信\n- 程式教育研究的新論文與實務案例",
+    "date": "2026-12-14",
+    "id": "programming-education-ai",
+    "source": "筆記",
+    "summary": "程式教育與 AI 是你的長期關注主題，之後相關論文、Threads 討論與文章可以集中收在這裡。",
+    "tags": [
+      "程式教育",
+      "AI",
+      "Google Scholar",
+      "LLM"
+    ],
+    "title": "程式教育與 AI：持續追蹤主題",
+    "url": ""
+  },
+  {
+    "author": "進財整理",
+    "category": "軟體開發",
+    "content": "收藏建議分類：\n- 後端架構與系統設計\n- AI Agent 與 LLM 應用開發\n- GitHub Actions、CI/CD 與開發工具\n- 職缺趨勢與面試準備",
+    "date": "2026-12-14",
+    "id": "software-ai-career",
+    "source": "筆記",
+    "summary": "後端開發、AI 工程、GitHub 專案與 CI 是重要工作方向，相關文章與貼文可依標籤快速回顧。",
+    "tags": [
+      "後端",
+      "AI 工程",
+      "GitHub",
+      "職涯"
+    ],
+    "title": "軟體開發與 AI 工程：職涯知識收藏",
+    "url": ""
+  }
+]
