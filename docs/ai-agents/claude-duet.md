@@ -10,10 +10,28 @@ updated_at: "2026-12-14"
 summary: "Anthropic 的主動式工作 agent：定期巡檢郵件與日曆、送晨間簡報、先準備工作再請你批准。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/claude-duet.md"
 parentTag: "Anthropic"
+note_type: "research"
+verification_status: "待查證"
+review_after: "2027-01-15"
+evidence:
+  - claim: "Claude Duet 主動巡檢並提供晨間簡報，跨工具追蹤承諾"
+    source_url: "https://www.xda-developers.com/let-claude-duet-take-over-my-daily-routine-for-a-week/"
+    source_type: "媒體報導"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "已查證"
+    evidence_note: "一週實測支持主動巡檢；緊急程度誤判案例見正文。來源發布日期未確認，補齊前維持待查證。"
+  - claim: "日本使用者兩日實測 Duet 日常流程"
+    source_url: "https://note.com/saooooto/n/ncda7138d9ab7?hl=en"
+    source_type: "個人實測"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "待查證"
+    evidence_note: "個人自述，樣本小，效果不可外推。來源發布日期未確認，補齊前維持待查證。"
 ---
 # Claude Duet（Anthropic）主動式工作 Agent：背景、相關工作與使用方法
 
-> 更新日期：2026-12-14。Duet 於 2026 年 12 月 10 日離開 research preview，方案與地區請以官方頁面為準。
+> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。Duet 於 2026 年 12 月 10 日離開 research preview，方案與地區請以官方頁面為準。
 
 ## 摘要
 

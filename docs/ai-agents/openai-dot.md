@@ -10,10 +10,28 @@ updated_at: "2026-12-14"
 summary: "OpenAI 的 always-on agent：以長期目標、standing brief 與 Custom Rules 持續推進專案。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/openai-dot.md"
 parentTag: "OpenAI"
+note_type: "research"
+verification_status: "待查證"
+review_after: "2027-01-15"
+evidence:
+  - claim: "Dot 以 standing brief 與 Custom Rules 治理長期目標"
+    source_url: "https://www.aiagentslibrary.com/blog/openai-dots-review/"
+    source_type: "個人實測"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "待查證"
+    evidence_note: "10 項商業任務實測含評分；非官方文件，方案細節待官方查證。來源發布日期未確認，補齊前維持待查證。"
+  - claim: "Dot 實作教學與使用限制（購物封鎖、批准摩擦）"
+    source_url: "https://aifrontierpost.com/articles/openai-dots-hands-on-tutorial/"
+    source_type: "個人實測"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "已查證"
+    evidence_note: "教學型實測，限制描述需與官方文件交叉確認。來源發布日期未確認，補齊前維持待查證。"
 ---
 # Dot（OpenAI Dots）Always-On Agent：背景、相關工作與使用方法
 
-> 更新日期：2026-12-14。Dots 於 2026 年 9 月推出，12 月擴大到更多方案；可用性與額度請以官方說明為準。
+> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。Dots 於 2026 年 9 月推出，12 月擴大到更多方案；可用性與額度請以官方說明為準。
 
 ## 摘要
 

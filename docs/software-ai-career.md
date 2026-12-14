@@ -10,6 +10,8 @@ updated_at: "2026-12-14"
 summary: "後端開發、AI 工程、GitHub 專案與 CI 是重要工作方向，相關文章與貼文可依標籤快速回顧。"
 source_url: ""
 parentTag: "AI 工程"
+note_type: "source"
+verification_status: "待查證"
 ---
 收藏建議分類：
 - 後端架構與系統設計

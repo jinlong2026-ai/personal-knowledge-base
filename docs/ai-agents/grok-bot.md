@@ -10,10 +10,28 @@ updated_at: "2026-12-14"
 summary: "xAI 的多 Bot 隊友系統：每個 Bot 一個職責，共用雲端電腦，以 Skill 與 Routine 自動化重複工作。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/grok-bot.md"
 parentTag: "xAI"
+note_type: "research"
+verification_status: "待查證"
+review_after: "2027-01-15"
+evidence:
+  - claim: "Grok Bot 多 Bot 分工、共用雲端電腦、Skill 與 Routine"
+    source_url: "https://yuvalgg.com/reviews/grok-bot-review"
+    source_type: "個人實測"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "待查證"
+    evidence_note: "建置 Email CRM 完整案例；數字為作者自述。來源發布日期未確認，補齊前維持待查證。"
+  - claim: "14 天生活行政自動化，每週行政時間大幅下降"
+    source_url: "https://starkslab.com/grok-bot/how-i-got-a-day-of-my-week-back-in-14-days-using-grok-bot-2129562168836210688"
+    source_type: "個人實測"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "待查證"
+    evidence_note: "前後對照自述，無對照組，效果僅供參考。來源發布日期未確認，補齊前維持待查證。"
 ---
 # Grok Bot（xAI）多 Agent 隊友系統：背景、相關工作與使用方法
 
-> 更新日期：2026-12-14。Grok Bot 與 Grok 聊天 App 是不同產品；方案與功能請以官方文件為準。
+> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。Grok Bot 與 Grok 聊天 App 是不同產品；方案與功能請以官方文件為準。
 
 ## 摘要
 

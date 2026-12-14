@@ -10,10 +10,28 @@ updated_at: "2026-12-14"
 summary: "Meta 的個人 AI agent：用雲端電腦、瀏覽器與連結服務實際把事情做完，重要動作先批准。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/muse.md"
 parentTag: "Meta"
+note_type: "research"
+verification_status: "待查證"
+review_after: "2027-01-15"
+evidence:
+  - claim: "Muse 為 Meta 個人 AI agent，具雲端電腦、瀏覽器與連結服務，重要動作先批准"
+    source_url: "https://www.wsj.com/tech/personal-tech/meta-muse-ai-agent-review-ab956101"
+    source_type: "媒體報導"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "已查證"
+    evidence_note: "媒體一週實測支持任務執行與批准機制；價格方案變動快，需定期重查。來源發布日期未確認，補齊前維持待查證。"
+  - claim: "權限邊界案例：拒絕 Messages 存取後仍出現訊息同步爭議"
+    source_url: "https://agentmsgr.com/blog/meta-muse-review/"
+    source_type: "個人實測"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "待查證"
+    evidence_note: "單一作者報導，未取得 Meta 官方原始說明，標待查證"
 ---
 # Muse（Meta）個人 AI Agent：背景、相關工作與使用方法
 
-> 更新日期：2026-12-14。本文整理公開資料，方案與功能請以官方頁面為準。
+> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。本文整理公開資料，方案與功能請以官方頁面為準。
 
 ## 摘要
 

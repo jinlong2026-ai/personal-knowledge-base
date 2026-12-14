@@ -3,19 +3,164 @@
   "title": "Knowledge note Markdown Front Matter",
   "description": "Schema for the YAML Front Matter of every knowledge document under docs/. Format validation only; passing does not mean the article's facts are verified.",
   "type": "object",
-  "required": ["id", "title", "source", "category", "tags", "author", "created_at", "updated_at", "summary", "source_url"],
+  "required": [
+    "id",
+    "title",
+    "source",
+    "category",
+    "tags",
+    "author",
+    "created_at",
+    "updated_at",
+    "summary",
+    "source_url"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Globally unique, lowercase letters, digits and hyphens"},
-    "title": {"type": "string", "minLength": 1},
-    "source": {"type": "string", "minLength": 1, "examples": ["筆記", "Threads", "網路文章", "論文", "工具研究", "使用指南", "研究主題", "職涯", "週報", "其他"]},
-    "category": {"type": "string", "minLength": 1},
-    "tags": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
-    "author": {"type": "string", "minLength": 1},
-    "created_at": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-    "updated_at": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
-    "summary": {"type": "string", "minLength": 1},
-    "source_url": {"type": "string", "description": "Original source URL; may be empty for original notes"},
-    "parentTag": {"type": "string", "minLength": 1, "description": "Optional graph parent tag"}
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Globally unique, lowercase letters, digits and hyphens"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "examples": [
+        "筆記",
+        "Threads",
+        "網路文章",
+        "論文",
+        "工具研究",
+        "使用指南",
+        "研究主題",
+        "職涯",
+        "週報",
+        "其他"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Original source URL; may be empty for original notes"
+    },
+    "parentTag": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional graph parent tag"
+    },
+    "note_type": {
+      "type": "string",
+      "enum": [
+        "source",
+        "research",
+        "synthesis"
+      ],
+      "description": "source=原始資訊收藏, research=深入主題研究, synthesis=跨文章整合"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "已查證",
+        "待查證",
+        "無法查證",
+        "存在爭議"
+      ]
+    },
+    "review_after": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "重新查證日期，快速變動資訊必填"
+    },
+    "evidence": {
+      "type": "array",
+      "description": "結構化證據紀錄",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "source_url",
+          "source_type",
+          "published_at",
+          "checked_at",
+          "verification_status",
+          "evidence_note"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "官方文件",
+              "同儕審查論文",
+              "媒體報導",
+              "個人實測",
+              "社群貼文",
+              "其他"
+            ]
+          },
+          "published_at": {
+            "type": "string",
+            "description": "YYYY-MM-DD，未知留空並標待查證"
+          },
+          "checked_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "已查證",
+              "待查證",
+              "無法查證",
+              "存在爭議"
+            ]
+          },
+          "evidence_note": {
+            "type": "string"
+          }
+        }
+      }
+    }
   },
   "additionalProperties": true
 }

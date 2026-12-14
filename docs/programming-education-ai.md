@@ -10,6 +10,8 @@ updated_at: "2026-12-14"
 summary: "程式教育與 AI 是你的長期關注主題，之後相關論文、Threads 討論與文章可以集中收在這裡。"
 source_url: ""
 parentTag: "AI"
+note_type: "source"
+verification_status: "待查證"
 ---
 追蹤方向：
 - LLM 如何改變程式教學與評量

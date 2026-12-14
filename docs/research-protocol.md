@@ -10,6 +10,8 @@ updated_at: "2026-12-14"
 summary: "進財作為研究助理的標準流程：每份文件檢索查證、學術論文層次統整、每日晨報彙報昨日整理、週五整週統整。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/research-protocol.md"
 parentTag: "研究助理"
+note_type: "synthesis"
+verification_status: "已查證"
 ---
 # 研究助理工作協議
 
@@ -36,19 +38,24 @@ parentTag: "研究助理"
 1. **辨識主題**：確認使用者給的資訊主題、來源與意圖；不確定時先查證再寫作。
 2. **擴充檢索**：搜尋官方文件、實測報導、使用者案例與反方觀點，至少涵蓋「是什麼、怎麼用、誰用過、效果如何、限制為何」。
 3. **證據分級**：官方說明、獨立實測、使用者自述分開標示；數字與日期註明來源。
-4. **結構化寫作**：採學術論文層次——摘要、背景、相關工作、作法、實證案例、討論、結論、參考文獻。
-5. **案例呈現**：每個案例統一呈現「誰用了什麼、怎麼用、效果如何、問題為何、解讀」。
-6. **圖表與示意圖**：每份文件須加入圖表或示意圖輔助理解，包括網路檢索到的產品圖、架構圖（註明圖片來源）與自繪流程圖、比較圖；圖片加圖說編號，純文字不算完成。
-7. **入庫**：每個主題一份獨立 Markdown 文件（docs/ 下），以 YAML Front Matter 記錄中繼資料（id、title、source、category、tags、author、created_at、updated_at、summary、source_url、parentTag）。Markdown 是唯一正式資料來源；寫入後執行 `python3 scripts/build_index.py` 生成 data/notes.json（不得手動編輯索引檔），推送 GitHub 並驗證網站更新。
-8. **公開提醒**：repo 為公開，內容若涉及私人資訊，先向使用者確認再入庫。
+4. **分層選擇**：依資訊價值與使用者需求選擇知識類型，不要求所有收藏都寫成長篇學術文章——
+   - **Source Note**（`note_type: source`）：原始資訊收藏，含來源、摘要、重要觀點、收藏原因。
+   - **Research Note**（`note_type: research`）：深入主題研究，含多來源查證、比較、案例、限制、結論；採學術論文層次（摘要、背景、相關工作、作法、實證案例、討論、結論、參考文獻）。
+   - **Synthesis Note**（`note_type: synthesis`）：跨文章整合，含既有知識的關聯、矛盾、研究缺口、應用方向。
+5. **案例呈現**：Research Note 每個案例統一呈現「誰用了什麼、怎麼用、效果如何、問題為何、解讀」。
+6. **結構化證據**：重要主張在 Front Matter `evidence` 逐筆記錄 claim、source_url、source_type（官方文件／同儕審查論文／媒體報導／個人實測等）、published_at、checked_at、verification_status（已查證／待查證／無法查證／存在爭議）、evidence_note。無法確認的資訊不得標示為已查證；無原始證據就標待查證，不得補造來源。
+7. **事實與觀點區分**：客觀事實、作者觀點、AI 推論分開標示；新證據與既有內容矛盾時，記錄差異及修改原因。快速變動的產品資訊設定 `review_after` 重新查證日期。
+8. **圖表**：以實際理解需求為準，不強制每篇加圖片；需要時用檢索圖（註明來源）或自繪圖，加圖說，圖片直接嵌入。
+9. **入庫**：每個主題一份獨立 Markdown 文件（docs/ 下），以 YAML Front Matter 記錄中繼資料（id、title、source、category、tags、author、created_at、updated_at、summary、source_url、parentTag）。Markdown 是唯一正式資料來源；寫入後執行 `python3 scripts/build_index.py` 生成 data/notes.json（不得手動編輯索引檔），推送 GitHub 並驗證網站更新。
+10. **公開提醒**：repo 為公開，內容若涉及私人資訊，先向使用者確認再入庫。
 
 ### 3.2 每日晨報
 
-每天早上約 8:16 的晨間簡報包含「昨日知識整理」段落：前一天新增或更新了哪些文件、每份的一句話結論、待追蹤事項。若前一天沒有新增整理，簡短註明。
+每天早上約 8:16 的晨間簡報包含「昨日知識整理」段落：新增知識、重要更新、待查證事項（verification_status 為待查證或 review_after 到期）、值得閱讀的內容。若前一天沒有新增整理，簡短註明。
 
 ### 3.3 週五整週統整
 
-每週五傍晚提供整週統整：本週新增文件清單、主題之間的關聯與比較、重要結論、未解問題與下週建議追蹤方向，並將統整寫成一份週報文件加入知識庫。
+每週五傍晚提供整週統整（Synthesis Note）：跨文章的關聯與矛盾、重要發現、研究缺口、教學應用、下週追蹤方向，而非單純列出文章摘要；寫成週報文件加入知識庫。
 
 ## 4. 實證案例
 

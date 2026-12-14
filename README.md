@@ -48,7 +48,7 @@ Markdown 是唯一正式的知識資料來源（Single Source of Truth）：每�
 
 ## 資料格式
 
-每篇 Markdown 的 YAML Front Matter 包含 `id`、`title`、`source`、`category`、`tags`、`author`、`created_at`、`updated_at`、`summary`、`source_url` 與選填的 `parentTag`。生成後的 `data/notes.json` 每則收藏包含：
+每篇 Markdown 的 YAML Front Matter 包含 `id`、`title`、`source`、`category`、`tags`、`author`、`created_at`、`updated_at`、`summary`、`source_url`，以及分層與證據欄位 `note_type`（source／research／synthesis）、`verification_status`、`review_after`、`evidence`（結構化證據紀錄）與選填的 `parentTag`。生成後的 `data/notes.json` 每則收藏包含：
 
 ```json
 {

@@ -58,13 +58,33 @@ def parse_front_matter(text, path):
     if end == -1:
         raise ValueError(f"{path}: unterminated YAML Front Matter")
     meta = {}
+    current_list = None
+    current_item = None
     for line in text[4:end].splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
+        stripped = line.strip()
+        if stripped.startswith("- ") and current_list is not None:
+            current_item = {}
+            meta[current_list].append(current_item)
+            stripped = stripped[2:].strip()
+            if not stripped:
+                continue
+        if line[:1] in (" ", "\t") and current_item is not None:
+            key, sep, value = stripped.partition(":")
+            if not sep:
+                raise ValueError(f"{path}: invalid front matter line: {line!r}")
+            current_item[key.strip()] = parse_scalar(value)
+            continue
+        current_list, current_item = None, None
         key, sep, value = line.partition(":")
         if not sep:
             raise ValueError(f"{path}: invalid front matter line: {line!r}")
-        meta[key.strip()] = parse_scalar(value)
+        if value.strip() == "":
+            meta[key.strip()] = []
+            current_list = key.strip()
+        else:
+            meta[key.strip()] = parse_scalar(value)
     body = text[end + 5:].lstrip("\n")
     return meta, body
 
@@ -98,6 +118,9 @@ def main():
         }
         if meta.get("parentTag"):
             note["parentTag"] = meta["parentTag"]
+        for extra in ("note_type", "verification_status", "review_after", "evidence"):
+            if meta.get(extra):
+                note[extra] = meta[extra]
         notes.append(note)
     notes.sort(key=lambda n: (n["date"], n["id"]), reverse=True)
     OUT.parent.mkdir(parents=True, exist_ok=True)

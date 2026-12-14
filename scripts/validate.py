@@ -84,6 +84,38 @@ def validate(root, check_external=False):
                     errors.append(f"{rel}: {field} '{value}' is not a real date")
         if str(meta.get("updated_at", "")) < str(meta.get("created_at", "")):
             warnings.append(f"{rel}: updated_at is before created_at")
+        note_type = meta.get("note_type")
+        if note_type not in (None, "source", "research", "synthesis"):
+            errors.append(f"{rel}: note_type '{note_type}' must be source/research/synthesis")
+        if note_type is None:
+            warnings.append(f"{rel}: note_type not set (source/research/synthesis)")
+        vstatus = meta.get("verification_status")
+        if vstatus not in (None, "已查證", "待查證", "無法查證", "存在爭議"):
+            errors.append(f"{rel}: invalid verification_status '{vstatus}'")
+        review = str(meta.get("review_after", ""))
+        if review and not DATE_RE.match(review):
+            errors.append(f"{rel}: review_after '{review}' is not YYYY-MM-DD")
+        elif review and review < datetime.date.today().isoformat():
+            warnings.append(f"{rel}: review_after {review} has passed; re-verify")
+        evidence = meta.get("evidence")
+        if note_type == "research" and not evidence:
+            warnings.append(f"{rel}: research note without structured evidence records")
+        if evidence is not None:
+            if not isinstance(evidence, list):
+                errors.append(f"{rel}: evidence must be a list")
+            else:
+                for i, ev in enumerate(evidence):
+                    for f in ("claim", "source_url", "source_type", "published_at",
+                              "checked_at", "verification_status", "evidence_note"):
+                        if f not in ev:
+                            errors.append(f"{rel}: evidence[{i}] missing '{f}'")
+                    if ev.get("verification_status") not in \
+                            ("已查證", "待查證", "無法查證", "存在爭議"):
+                        errors.append(f"{rel}: evidence[{i}] invalid verification_status")
+                    if ev.get("verification_status") == "已查證" and not ev.get("source_url"):
+                        errors.append(f"{rel}: evidence[{i}] marked verified without source_url")
+                    if ev.get("published_at") and not DATE_RE.match(str(ev["published_at"])):
+                        errors.append(f"{rel}: evidence[{i}] published_at not YYYY-MM-DD")
         if not body.strip():
             errors.append(f"{rel}: empty Markdown body")
         if body.count("```") % 2:

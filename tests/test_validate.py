@@ -24,6 +24,7 @@ created_at: "2026-12-14"
 updated_at: "2026-12-14"
 summary: "A good note."
 source_url: ""
+note_type: "source"
 ---
 # Good Note
 
@@ -120,3 +121,28 @@ class ValidateTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvidenceTest(ValidateTest):
+    def test_verified_evidence_without_source_is_error(self):
+        bad = GOOD.replace('source_url: ""', '''source_url: ""
+note_type: "research"
+evidence:
+  - claim: "x"
+    source_url: ""
+    source_type: "個人實測"
+    published_at: ""
+    checked_at: "2026-12-15"
+    verification_status: "已查證"
+    evidence_note: "n"''')
+        self.write("a.md", bad)
+        self.good_index()
+        errors, _ = validator.validate(self.tmp)
+        self.assertTrue(any("verified without source" in e for e in errors))
+
+    def test_invalid_note_type_is_error(self):
+        self.write("a.md", GOOD.replace('note_type: "source"',
+                                        'note_type: "essay"'))
+        self.good_index()
+        errors, _ = validator.validate(self.tmp)
+        self.assertTrue(any("note_type" in e for e in errors))
