@@ -23,13 +23,14 @@ function notesFor(kind,value){
     .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
 function cardHTML(n){
-  return `<button class="card" data-note="${esc(n.id)}" type="button">
+  return `<article class="card" data-note="${esc(n.id)}" role="button" tabindex="0">
     <span class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span></span>
     <h3>${esc(n.title)}</h3><p>${esc(n.summary||n.content)}</p>
-    <span class="tags">${(n.tags||[]).map(t=>`<span class="tag" style="${tagStyle(t)}">#${esc(t)}</span>`).join('')}</span></button>`;
+    <span class="tags">${(n.tags||[]).map(t=>`<button class="tag" data-tag-link="${esc(t)}" type="button" style="${tagStyle(t)}">#${esc(t)}</button>`).join('')}</span></article>`;
 }
 function bindCards(root){
   root.querySelectorAll('[data-note]').forEach(c=>c.onclick=()=>showDetail(c.dataset.note));
+  root.querySelectorAll('[data-tag-link]').forEach(b=>b.onclick=e=>{e.stopPropagation();openSheet('tag',b.dataset.tagLink)});
 }
 function renderAll(){
   const cats=counts('category'),tags=counts('tags');
@@ -65,7 +66,7 @@ function renderAll(){
 function openSheet(kind,value){
   const list=notesFor(kind,value);
   $('sheet-title').textContent=kind==='tag'?'#'+value:value;
-  $('sheet-sub').textContent=`${list.length} 則收藏`;
+  $('sheet-sub').textContent=`${list.length} 則收藏 · 依新增日期排序（新到舊）`;
   $('sheet-list').innerHTML=list.length?list.map(cardHTML).join(''):'<p class="empty">這個主題還沒有收藏。</p>';
   bindCards($('sheet-list'));
   switchView('graph');
@@ -125,8 +126,9 @@ function showDetail(id){
   $('detail').innerHTML=`<div class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span>${n.author?`<span>${esc(n.author)}</span>`:''}</div>
     <h2 style="margin:14px 0 10px;line-height:1.4">${esc(n.title)}</h2>
     <p><strong>${esc(n.summary)}</strong></p><div class="markdown-body">${renderMarkdown(n.content)}</div>
-    <div style="margin:18px 0">${(n.tags||[]).map(t=>`<span class="tag" style="${tagStyle(t)}">#${esc(t)}</span>`).join(' ')}</div>
+    <div style="margin:18px 0;display:flex;gap:7px;flex-wrap:wrap">${(n.tags||[]).map(t=>`<button class="tag" data-detail-tag="${esc(t)}" type="button" style="${tagStyle(t)}">#${esc(t)}</button>`).join('')}</div>
     ${n.url?`<p><a href="${esc(n.url)}" target="_blank" rel="noopener">開啟原始連結 ↗</a></p>`:''}`;
+  $('detail').querySelectorAll('[data-detail-tag]').forEach(b=>b.onclick=()=>{closeDialog($('detail-dialog'));openSheet('tag',b.dataset.detailTag)});
   openDialog($('detail-dialog'));
 }
 function switchView(name){

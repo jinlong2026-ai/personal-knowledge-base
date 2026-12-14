@@ -25,7 +25,7 @@ button{font:inherit;cursor:pointer}h1{margin:0;font-size:26px}h2{margin:0}
 .search-input{width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:17px;font-size:17px;background:#fff;box-shadow:0 6px 20px rgba(23,32,51,.06)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px}.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .feed{display:grid;gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;text-align:left;width:100%;box-shadow:0 8px 22px rgba(23,32,51,.05)}
+.card{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;text-align:left;width:100%;box-shadow:0 8px 22px rgba(23,32,51,.05)}
 .card:active{transform:scale(.99)}.meta{display:flex;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;align-items:center}
 .badge{background:#dff3ee;color:#1f7a6d;border-radius:99px;padding:3px 9px;font-weight:700}
 .card h3{margin:10px 0 7px;font-size:18px;line-height:1.45}.card p{margin:0;color:#475467;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
