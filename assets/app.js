@@ -2,7 +2,9 @@ const state={notes:[],query:'',source:'全部',feedQuery:'',feedSource:'全部'}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localNotes=()=>{try{return JSON.parse(localStorage.getItem('kb-local-notes')||'[]')}catch{return[]}};
-const PALETTE=['#ef7aa5','#7fb069','#4ea8de','#f2b705','#9b7ede','#eb6a4a','#2a9d8f','#f28bb4'];
+const PALETTE=['#c96f4a','#6a994e','#38618c','#d9a441','#8c5e58','#2a7f76','#7d8c3f','#b55242'];
+const SOURCE_COLORS={'筆記':'#38618c','網路文章':'#2a7f76','Threads':'#8c5e58','工具研究':'#c96f4a','使用指南':'#d9a441','研究主題':'#6a994e','職涯':'#7d8c3f','週報':'#b55242'};
+const sourceColor=name=>SOURCE_COLORS[name]||PALETTE[[...String(name)].reduce((a,c)=>a+c.charCodeAt(0),0)%PALETTE.length];
 
 async function load(){
   try{const r=await fetch('data/notes.json',{cache:'no-store'});state.notes=await r.json()}catch{state.notes=[]}
@@ -20,7 +22,7 @@ function notesFor(kind,value){
 }
 function cardHTML(n){
   return `<button class="card" data-note="${esc(n.id)}" type="button">
-    <span class="meta"><span class="badge">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span></span>
+    <span class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span></span>
     <h3>${esc(n.title)}</h3><p>${esc(n.summary||n.content)}</p>
     <span class="tags">${(n.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</span></button>`;
 }
@@ -36,7 +38,7 @@ function renderAll(){
   $('tag-cloud').innerHTML=tags.map(([tag,count])=>`<button class="tag" data-tag="${esc(tag)}" type="button">#${esc(tag)} ${count}</button>`).join('');
   $('tag-cloud').querySelectorAll('[data-tag]').forEach(b=>b.onclick=()=>openSheet('tag',b.dataset.tag));
   const sources=[['全部',state.notes.length],...counts('source')];
-  $('source-filters').innerHTML=sources.map(([name,count])=>`<button class="chip${state.source===name?' active':''}" data-source="${esc(name)}" type="button">${esc(name)} ${count}</button>`).join('');
+  $('source-filters').innerHTML=sources.map(([name,count])=>`<button class="chip${state.source===name?' active':''}" data-source="${esc(name)}" type="button" style="${state.source===name?'':'color:'+sourceColor(name)+';border-color:'+sourceColor(name)+'66'}">${esc(name)} ${count}</button>`).join('');
   $('source-filters').querySelectorAll('[data-source]').forEach(b=>b.onclick=()=>{state.source=b.dataset.source;renderAll()});
   const q=state.query.trim().toLowerCase();
   const results=state.notes.filter(n=>{
@@ -46,7 +48,7 @@ function renderAll(){
   $('search-results').innerHTML=results.map(cardHTML).join('');
   $('search-empty').hidden=results.length>0;
   bindCards($('search-results'));
-  $('feed-filters').innerHTML=sources.map(([name,count])=>`<button class="chip${state.feedSource===name?' active':''}" data-feed-source="${esc(name)}" type="button">${esc(name)} ${count}</button>`).join('');
+  $('feed-filters').innerHTML=sources.map(([name,count])=>`<button class="chip${state.feedSource===name?' active':''}" data-feed-source="${esc(name)}" type="button" style="${state.feedSource===name?'':'color:'+sourceColor(name)+';border-color:'+sourceColor(name)+'66'}">${esc(name)} ${count}</button>`).join('');
   $('feed-filters').querySelectorAll('[data-feed-source]').forEach(b=>b.onclick=()=>{state.feedSource=b.dataset.feedSource;renderAll()});
   const fq=state.feedQuery.trim().toLowerCase();
   const feed=[...state.notes].filter(n=>{
@@ -118,7 +120,7 @@ function renderMarkdown(md){
 
 function showDetail(id){
   const n=state.notes.find(x=>x.id===id);if(!n)return;
-  $('detail').innerHTML=`<div class="meta"><span class="badge">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span>${n.author?`<span>${esc(n.author)}</span>`:''}</div>
+  $('detail').innerHTML=`<div class="meta"><span class="badge" style="background:${sourceColor(n.source)}22;color:${sourceColor(n.source)}">${esc(n.source)}</span><span>${esc(n.category)}</span><span>${esc(n.date)}</span>${n.author?`<span>${esc(n.author)}</span>`:''}</div>
     <h2 style="margin:14px 0 10px;line-height:1.4">${esc(n.title)}</h2>
     <p><strong>${esc(n.summary)}</strong></p><div class="markdown-body">${renderMarkdown(n.content)}</div>
     <div style="margin:18px 0">${(n.tags||[]).map(t=>`<span class="tag">#${esc(t)}</span>`).join(' ')}</div>
