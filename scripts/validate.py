@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Validate knowledge documents under docs/ against schemas/note.schema.json.
+
+Errors block publishing; warnings (duplicate titles/source URLs, dead
+external links) are reported but do not fail unless --strict is given.
+Format validation only: passing does NOT mean article facts are verified.
+Standard library only.
+"""
+import argparse
+import datetime
+import json
+import pathlib
+import re
+import sys
+import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build_index import parse_front_matter  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)[^)]*\)")
+SOURCES_REQUIRING_URL = {"Threads", "網路文章", "論文"}
+
+
+def load_schema(root):
+    return json.loads((root / "schemas" / "note.schema.json").read_text(encoding="utf-8"))
+
+
+def validate(root, check_external=False):
+    errors, warnings = [], []
+    schema = load_schema(root)
+    required = schema["required"]
+    docs = sorted((root / "docs").rglob("*.md"))
+    ids, titles, urls = {}, {}, {}
+    notes = []
+    for path in docs:
+        rel = path.relative_to(root)
+        text = path.read_text(encoding="utf-8")
+        try:
+            meta, body = parse_front_matter(text, path)
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+        notes.append((meta, body, rel))
+        for field in required:
+            if field not in meta or meta[field] in ("", None):
+                if field == "source_url":
+                    continue  # may be empty for original notes; checked below
+                errors.append(f"{rel}: missing required field '{field}'")
+        nid = meta.get("id", "")
+        if nid and not ID_RE.match(str(nid)):
+            errors.append(f"{rel}: id '{nid}' must be lowercase letters, digits and hyphens")
+        if nid in ids:
+            errors.append(f"{rel}: duplicate id '{nid}' (also in {ids[nid]})")
+        ids[nid] = rel
+        title = str(meta.get("title", "")).strip()
+        if title in titles:
+            warnings.append(f"{rel}: duplicate title '{title}' (also in {titles[title]})")
+        titles[title] = rel
+        url = str(meta.get("source_url", "")).strip()
+        if url:
+            if url in urls:
+                warnings.append(f"{rel}: duplicate source_url {url} (also in {urls[url]})")
+            urls[url] = rel
+            if not url.startswith(("http://", "https://")):
+                errors.append(f"{rel}: source_url is not an http(s) URL: {url}")
+        elif meta.get("source") in SOURCES_REQUIRING_URL:
+            errors.append(f"{rel}: source '{meta.get('source')}' requires a source_url")
+        tags = meta.get("tags")
+        if not isinstance(tags, list) or not tags or not all(isinstance(t, str) and t for t in tags):
+            errors.append(f"{rel}: tags must be a non-empty list of strings")
+        elif len(set(tags)) != len(tags):
+            warnings.append(f"{rel}: duplicate tags {tags}")
+        for field in ("created_at", "updated_at"):
+            value = str(meta.get(field, ""))
+            if not DATE_RE.match(value):
+                errors.append(f"{rel}: {field} '{value}' is not YYYY-MM-DD")
+            else:
+                try:
+                    datetime.date.fromisoformat(value)
+                except ValueError:
+                    errors.append(f"{rel}: {field} '{value}' is not a real date")
+        if str(meta.get("updated_at", "")) < str(meta.get("created_at", "")):
+            warnings.append(f"{rel}: updated_at is before created_at")
+        if not body.strip():
+            errors.append(f"{rel}: empty Markdown body")
+        if body.count("```") % 2:
+            errors.append(f"{rel}: unclosed code fence (Markdown may not parse)")
+        for target in LINK_RE.findall(body):
+            if target.startswith(("http://", "https://")):
+                if check_external:
+                    try:
+                        req = urllib.request.Request(target, method="HEAD",
+                                                     headers={"User-Agent": "kb-validate"})
+                        with urllib.request.urlopen(req, timeout=10) as resp:
+                            if resp.status >= 400:
+                                warnings.append(f"{rel}: external link HTTP {resp.status}: {target}")
+                    except Exception as exc:  # noqa: BLE001 - warning only
+                        warnings.append(f"{rel}: external link unreachable ({exc}): {target}")
+                continue
+            if target.startswith(("#", "mailto:")):
+                continue
+            local = (path.parent / target.split("#")[0]).resolve()
+            if not local.exists():
+                errors.append(f"{rel}: local link/image not found: {target}")
+    # JSON index consistency
+    index_path = root / "data" / "notes.json"
+    if not index_path.exists():
+        errors.append("data/notes.json missing; run scripts/build_index.py")
+    else:
+        try:
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"data/notes.json is not valid JSON: {exc}")
+            index = []
+        index_ids = [n.get("id") for n in index]
+        if sorted(index_ids) != sorted(ids):
+            errors.append("data/notes.json ids do not match Markdown ids; "
+                          "run scripts/build_index.py")
+        by_id = {m["id"]: (m, b) for m, b, _ in notes if m.get("id")}
+        for note in index:
+            meta_body = by_id.get(note.get("id"))
+            if not meta_body:
+                continue
+            meta, body = meta_body
+            if note.get("title") != meta.get("title") or \
+               note.get("content", "").strip() != body.strip():
+                errors.append(f"data/notes.json entry '{note.get('id')}' differs from "
+                              "Markdown; run scripts/build_index.py")
+    return errors, warnings
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", default=str(ROOT))
+    parser.add_argument("--check-external", action="store_true",
+                        help="also HEAD-check external links (warnings only)")
+    parser.add_argument("--strict", action="store_true",
+                        help="treat warnings as errors")
+    args = parser.parse_args()
+    errors, warnings = validate(pathlib.Path(args.root), args.check_external)
+    for w in warnings:
+        print(f"WARNING: {w}")
+    for e in errors:
+        print(f"ERROR: {e}")
+    print(f"validation: {len(errors)} error(s), {len(warnings)} warning(s) "
+          "(format check only; facts are not verified by this tool)")
+    if errors or (args.strict and warnings):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

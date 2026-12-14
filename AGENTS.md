@@ -40,6 +40,10 @@
 | `assets/style.css` | 全部樣式：明亮日系大地色系、手機優先版面 | 主題顏色不用粉紅色；用偏橙色或更深的大地色 |
 | `data/notes.json` | 自動生成的索引檔（網站實際讀取） | **不得手動編輯**；改 Markdown 後執行 `python3 scripts/build_index.py` 重新生成 |
 | `scripts/build_index.py` | 索引生成程式：讀取 `docs/` Markdown 與 Front Matter，生成 `data/notes.json` | 純標準函式庫；重複執行結果一致（冪等） |
+| `schemas/note.schema.json` | Front Matter 資料 Schema：必要欄位、型態與格式 | 屬治理文件，修改須經使用者同意 |
+| `scripts/validate.py` | 自動驗證程式：ID 唯一、必要欄位、日期、來源、本地圖片／連結、索引一致性 | 錯誤阻止發布；重複標題／來源網址、外部連結失效只警告。格式通過不等於事實查證 |
+| `tests/test_validate.py` | 驗證程式測試案例 | 修改驗證程式時同步更新並執行 |
+| `.github/workflows/deploy.yml` | GitHub Actions：驗證、索引檢查、測試通過後部署 Pages | 不得讓 Workflow commit 回 repo，避免無限迴圈 |
 | `docs/research-protocol.md` | 研究助理工作協議：檢索、寫作、入庫、晨報、週報流程 | 屬治理文件，修改須經使用者同意（見第 9 節） |
 | `docs/ai-agents/` | AI Agent 主題文件（Muse、Claude Duet、Dot、Grok Bot） | 每個主題一份獨立文件 |
 | `docs/ai-agents/images/` | 自繪示意圖（SVG）與檢索圖片 | 外部圖片須註明來源；圖片必須直接嵌入文章顯示 |
@@ -163,9 +167,9 @@ parentTag: "圖譜父標籤"
 每次修改後必須驗證功能，並確認部署結果，不能只看本機檔案：
 
 1. **確認修改真的生效**：讀回修改後的檔案或搜尋預期標記，抓出靜默替換失敗；不得讓使用者先發現錯誤。
-2. **資料驗證**：執行 `python3 scripts/build_index.py` 成功且重複執行結果一致；`data/notes.json` 是合法 JSON、`id` 不重複、文章數量與 `docs/` 文件相符；連結與圖片路徑有效。
+2. **資料驗證**：先執行 `python3 scripts/build_index.py` 更新索引，再執行 `python3 scripts/validate.py` 與 `python3 -m unittest discover -s tests`，全部通過才推送。驗證檢查 ID 唯一、必要欄位、日期格式、必要來源、本地圖片／內部連結、索引與 Markdown 一致；重複標題／來源網址與外部連結失效只警告。**格式驗證通過不等於文章事實已查證**，事實查證仍依第 8 節人工（Agent）檢索。
 3. **程式驗證**：修改 `assets/app.js` 後做語法檢查；修改 CSS/JS 後更新 `index.html` 的資源版本號，避免手機快取舊版。
-4. **部署驗證**：推送後開啟線上網站確認新內容已上線（GitHub Pages 部署可能延遲），檢查新文件、圖片嵌入、圖譜連接是否正確。
+4. **部署驗證**：推送後確認 GitHub Actions Workflow 執行成功（驗證、索引檢查、測試、部署），再開啟線上網站確認新內容已上線，檢查新文件、圖片嵌入、圖譜連接是否正確。Workflow 驗證失敗時不得部署錯誤版本，須修正後重新推送。
 5. **手機驗證**：以手機版面檢查 Markdown 渲染、表格、圖片、目錄跳轉、標籤彈窗（背景留在原頁）、文章捲動鎖定等受影響的互動。
 6. **誠實回報**：無法驗證的項目要明說未驗證，不得宣稱完成；不得在未檢查部署版本前，把問題歸咎於使用者快取。
 

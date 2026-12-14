@@ -29,6 +29,13 @@ data/
   notes.json                自動生成的索引檔（勿手動編輯）
 scripts/
   build_index.py            由 Markdown 生成 data/notes.json
+  validate.py               知識資料自動驗證（格式檢查，非事實查證）
+schemas/
+  note.schema.json          Front Matter 資料 Schema
+tests/
+  test_validate.py          驗證程式測試
+.github/workflows/
+  deploy.yml                GitHub Actions 驗證與部署
 docs/
   research-protocol.md      研究助理工作協議
   ai-agents/                AI Agent 主題文件與示意圖
@@ -65,4 +72,8 @@ Markdown 是唯一正式的知識資料來源（Single Source of Truth）：每�
 
 ## 部署
 
-GitHub Pages：Settings → Pages → Deploy from a branch → `main` / `(root)`。推送 `main` 後自動更新；修改 CSS/JS 時同步更新 `index.html` 的資源版本號（`?v=`）避免手機快取舊版。
+推送 `main` 後，GitHub Actions（`.github/workflows/deploy.yml`）自動執行資料驗證、JSON 索引一致性檢查與測試，全部通過才部署 GitHub Pages；驗證失敗不部署，錯誤訊息保留在 Actions 執行紀錄。Workflow 不會 commit 回 repo，不會形成迴圈。
+
+本機驗證：`python3 scripts/build_index.py && python3 scripts/validate.py && python3 -m unittest discover -s tests`
+
+注意：格式驗證通過不等於文章事實已查證。修改 CSS/JS 時同步更新 `index.html` 的資源版本號（`?v=`）避免手機快取舊版。

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge note Markdown Front Matter",
+  "description": "Schema for the YAML Front Matter of every knowledge document under docs/. Format validation only; passing does not mean the article's facts are verified.",
+  "type": "object",
+  "required": ["id", "title", "source", "category", "tags", "author", "created_at", "updated_at", "summary", "source_url"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Globally unique, lowercase letters, digits and hyphens"},
+    "title": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1, "examples": ["筆記", "Threads", "網路文章", "論文", "工具研究", "使用指南", "研究主題", "職涯", "週報", "其他"]},
+    "category": {"type": "string", "minLength": 1},
+    "tags": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+    "author": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "updated_at": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "summary": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "description": "Original source URL; may be empty for original notes"},
+    "parentTag": {"type": "string", "minLength": 1, "description": "Optional graph parent tag"}
+  },
+  "additionalProperties": true
+}
