@@ -10,7 +10,7 @@ button{font:inherit;cursor:pointer}h1{margin:0;font-size:26px}h2{margin:0}
 .round-btn{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid #f0d9c8;background:rgba(255,255,255,.85);color:#c96f4a;box-shadow:0 6px 18px rgba(201,111,74,.2);font-size:26px;line-height:1;backdrop-filter:blur(8px)}
 .round-btn.light{background:#f7e8dd;color:#a85638;border-color:transparent;font-size:22px}
 .graph-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;color:#7a6a58;background:rgba(255,255,255,.82);box-shadow:0 4px 14px rgba(160,120,80,.15);padding:7px 14px;border-radius:99px;font-size:13px;white-space:nowrap;pointer-events:none;backdrop-filter:blur(6px)}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:62%;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;animation:rise .28s ease}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:72dvh;z-index:30;max-width:760px;margin:auto;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;animation:rise .28s ease}
 .sheet[hidden]{display:none}@keyframes rise{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 .sheet-grab{width:44px;height:5px;border-radius:99px;background:#d9dce8;margin:2px auto 12px}
 .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.sheet-head h2{font-size:22px}.sheet-head p{margin:4px 0 0;color:var(--muted)}

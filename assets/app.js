@@ -69,7 +69,6 @@ function openSheet(kind,value){
   $('sheet-sub').textContent=`${list.length} 則收藏 · 依新增日期排序（新到舊）`;
   $('sheet-list').innerHTML=list.length?list.map(cardHTML).join(''):'<p class="empty">這個主題還沒有收藏。</p>';
   bindCards($('sheet-list'));
-  switchView('graph');
   $('sheet').hidden=false;
 }
 

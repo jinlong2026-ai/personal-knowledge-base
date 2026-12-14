@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="assets/style.css?v=20261214-1200">
+  <link rel="stylesheet" href="assets/style.css?v=20261214-1202">
 </head>
 <body>
   <main id="app">
@@ -24,14 +24,6 @@
         <button id="add-btn" class="round-btn" type="button" aria-label="新增筆記">＋</button>
       </header>
       <div class="graph-hint">點主題看收藏 · 拖曳移動 · 雙指縮放</div>
-      <div id="sheet" class="sheet" hidden>
-        <div class="sheet-grab"></div>
-        <div class="sheet-head">
-          <div><h2 id="sheet-title"></h2><p id="sheet-sub"></p></div>
-          <button id="sheet-close" class="round-btn light" type="button" aria-label="關閉">×</button>
-        </div>
-        <div id="sheet-list" class="sheet-list"></div>
-      </div>
     </section>
 
     <!-- 主題 -->
@@ -63,6 +55,14 @@
       <p id="feed-empty" class="empty" hidden>找不到符合的收藏。</p>
       <label class="import-label">匯入 JSON<input id="import-file" type="file" accept="application/json" hidden></label>
     </section>
+    <div id="sheet" class="sheet" hidden>
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+      <div><h2 id="sheet-title"></h2><p id="sheet-sub"></p></div>
+        <button id="sheet-close" class="round-btn light" type="button" aria-label="關閉">×</button>
+      </div>
+      <div id="sheet-list" class="sheet-list"></div>
+      </div>
   </main>
 
   <nav class="bottom-nav" aria-label="主要導覽">
@@ -93,6 +93,6 @@
     </form>
   </dialog>
 
-  <script src="assets/app.js?v=20261214-1200"></script>
+  <script src="assets/app.js?v=20261214-1202"></script>
 </body>
 </html>
