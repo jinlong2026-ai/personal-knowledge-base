@@ -5,7 +5,7 @@ const localNotes=()=>{try{return JSON.parse(localStorage.getItem('kb-local-notes
 const PALETTE=['#8b6cff','#2dd4bf','#ffb020','#ff6b9d','#4cc9f0','#a3e635','#fb923c','#e879f9'];
 
 async function load(){
-  try{const r=await fetch('data/notes.json');state.notes=await r.json()}catch{state.notes=[]}
+  try{const r=await fetch('data/notes.json',{cache:'no-store'});state.notes=await r.json()}catch{state.notes=[]}
   state.notes=[...localNotes(),...state.notes];
   renderAll();buildGraph();
 }
