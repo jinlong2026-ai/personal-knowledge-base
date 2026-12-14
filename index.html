@@ -2,76 +2,69 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>進財知識庫｜個人知識管理</title>
-  <meta name="description" content="收藏 Threads 貼文、網路文章與個人筆記，可搜尋、標籤分類與知識圖譜瀏覽。">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>進財知識庫</title>
+  <meta name="description" content="個人知識管理：知識圖譜、主題、搜尋與收藏。">
+  <meta name="theme-color" content="#14112e">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div>
-        <p class="eyebrow">PERSONAL KNOWLEDGE BASE</p>
-        <h1>進財知識庫</h1>
-        <p class="subtitle">把 Threads 貼文、網路文章和想法，整理成找得到、用得上的知識。</p>
-      </div>
-      <div class="stats" aria-label="知識庫統計">
-        <div><strong id="stat-total">0</strong><span>則收藏</span></div>
-        <div><strong id="stat-tags">0</strong><span>個標籤</span></div>
-        <div><strong id="stat-sources">0</strong><span>種來源</span></div>
-      </div>
-    </div>
-    <div class="searchbar">
-      <input id="search" type="search" placeholder="搜尋標題、內容、標籤、作者…（例如：AI、程式教育、後端）" autocomplete="off">
-      <select id="sort" aria-label="排序">
-        <option value="newest">最新優先</option>
-        <option value="oldest">最舊優先</option>
-        <option value="title">標題排序</option>
-      </select>
-      <button id="add-btn" type="button">＋ 新增筆記</button>
-    </div>
-  </header>
-
-  <main class="layout">
-    <aside class="sidebar">
-      <section>
-        <h2>來源</h2>
-        <div id="source-filters" class="chips"></div>
-      </section>
-      <section>
-        <h2>分類</h2>
-        <div id="category-filters" class="chips"></div>
-      </section>
-      <section>
-        <h2>標籤雲</h2>
-        <div id="tag-cloud" class="tag-cloud"></div>
-      </section>
-      <section class="tools">
-        <h2>資料工具</h2>
-        <button id="export-btn" type="button">匯出 JSON</button>
-        <label class="import-label">匯入 JSON<input id="import-file" type="file" accept="application/json" hidden></label>
-        <p>把 Threads 貼文或文章連結貼給進財，進財會摘要、打標籤並更新這個網站。</p>
-      </section>
-    </aside>
-
-    <section class="content">
-      <div class="content-head">
-        <h2 id="result-title">全部收藏</h2>
-        <span id="result-count"></span>
-      </div>
-      <div id="cards" class="cards"></div>
-      <p id="empty" class="empty" hidden>找不到符合的收藏，換個關鍵字或清除篩選試試。</p>
-
-      <section class="graph-section">
-        <div class="content-head">
-          <h2>知識圖譜</h2>
-          <span>拖曳節點、滾輪縮放；點標籤篩選，點收藏看詳情</span>
+  <main id="app">
+    <!-- 圖譜 -->
+    <section id="view-graph" class="view active">
+      <canvas id="graph" aria-label="互動式知識圖譜"></canvas>
+      <header class="graph-head">
+        <div>
+          <h1>進財知識庫</h1>
+          <p id="graph-stats">載入中…</p>
         </div>
-        <canvas id="graph" width="1000" height="560" aria-label="互動式知識圖譜"></canvas>
-        <div class="graph-legend"><span><i class="dot center"></i>知識庫</span><span><i class="dot tag"></i>標籤</span><span><i class="dot note"></i>收藏</span></div>
-      </section>
+        <button id="add-btn" class="round-btn" type="button" aria-label="新增筆記">＋</button>
+      </header>
+      <div class="graph-hint">點主題看收藏 · 拖曳移動 · 雙指縮放</div>
+      <div id="sheet" class="sheet" hidden>
+        <div class="sheet-grab"></div>
+        <div class="sheet-head">
+          <div><h2 id="sheet-title"></h2><p id="sheet-sub"></p></div>
+          <button id="sheet-close" class="round-btn light" type="button" aria-label="關閉">×</button>
+        </div>
+        <div id="sheet-list" class="sheet-list"></div>
+      </div>
+    </section>
+
+    <!-- 主題 -->
+    <section id="view-topics" class="view page">
+      <header class="page-head"><h1>主題</h1><p>點一個主題，看底下的收藏</p></header>
+      <div id="topic-tiles" class="tiles"></div>
+      <h2 class="section-title">標籤</h2>
+      <div id="tag-cloud" class="tag-cloud"></div>
+    </section>
+
+    <!-- 搜尋 -->
+    <section id="view-search" class="view page">
+      <header class="page-head"><h1>搜尋</h1><p>找標題、內容、標籤或作者</p></header>
+      <input id="search" class="search-input" type="search" placeholder="例如：AI、程式教育、Threads…" autocomplete="off">
+      <div id="source-filters" class="chips"></div>
+      <div id="search-results" class="feed"></div>
+      <p id="search-empty" class="empty" hidden>找不到符合的收藏。</p>
+    </section>
+
+    <!-- 收藏 -->
+    <section id="view-feed" class="view page">
+      <header class="page-head">
+        <div><h1>收藏</h1><p id="feed-sub"></p></div>
+        <button id="export-btn" class="small-btn" type="button">匯出</button>
+      </header>
+      <div id="feed-list" class="feed"></div>
+      <label class="import-label">匯入 JSON<input id="import-file" type="file" accept="application/json" hidden></label>
     </section>
   </main>
+
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <button data-view="graph" class="active" type="button"><span>◎</span>圖譜</button>
+    <button data-view="topics" type="button"><span>▦</span>主題</button>
+    <button data-view="search" type="button"><span>⌕</span>搜尋</button>
+    <button data-view="feed" type="button"><span>☰</span>收藏</button>
+  </nav>
 
   <dialog id="detail-dialog">
     <button class="dialog-close" data-close type="button" aria-label="關閉">×</button>
@@ -84,19 +77,16 @@
     <p class="hint">先存在這個瀏覽器裡；匯出 JSON 後貼給進財，就能正式收進知識庫。</p>
     <form id="add-form">
       <label>標題<input name="title" required></label>
-      <label>來源
-        <select name="source"><option>筆記</option><option>Threads</option><option>網路文章</option><option>論文</option><option>其他</option></select>
-      </label>
-      <label>分類<input name="category" placeholder="例如：AI、程式教育、軟體開發"></label>
+      <label>來源<select name="source"><option>筆記</option><option>Threads</option><option>網路文章</option><option>論文</option><option>其他</option></select></label>
+      <label>主題／分類<input name="category" placeholder="例如：AI、程式教育"></label>
       <label>標籤（逗號分隔）<input name="tags" placeholder="AI, LLM, 教學"></label>
       <label>連結<input name="url" type="url" placeholder="https://…"></label>
       <label>摘要<textarea name="summary" rows="3"></textarea></label>
-      <label>內容<textarea name="content" rows="7"></textarea></label>
+      <label>內容<textarea name="content" rows="6"></textarea></label>
       <button class="primary" type="submit">儲存筆記</button>
     </form>
   </dialog>
 
-  <footer>由進財整理 · 資料存放在 GitHub repo 的 <code>data/notes.json</code></footer>
   <script src="assets/app.js"></script>
 </body>
 </html>
