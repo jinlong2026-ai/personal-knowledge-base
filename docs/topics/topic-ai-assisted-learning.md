@@ -6,7 +6,7 @@ category: "主題層"
 tags: ["主題層", "AI 輔助學習", "程式教育"]
 author: "進財"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: "2026-12-20"
 summary: "主題層活文件：AI 輔助學習的目前結論是設計深度決定效果——無護欄傷害學習、提示護欄止血、完整教學法工程化超越課堂最佳實務。含證據梯度、未解矛盾、關鍵篇目與追蹤缺口，週報由此提取。"
 source_url: ""
 parentTag: "AI"
@@ -26,6 +26,9 @@ relations:
   - target: "programming-education-ai"
     type: "related_to"
     reason: "程式教育與 AI 的持續追蹤主題頁"
+  - target: "cape-p-practical-sessions-badhani"
+    type: "related_to"
+    reason: "流程端護欄：AI 照用、認知工作被四階段流程強制回來；僅感知問卷證據"
 ---
 
 # 主題：AI 輔助學習
@@ -41,12 +44,14 @@ relations:
 | 無護欄（直接給答案） | Bastani 等人 PNAS 2025，近千名高中生數學 RCT | 練習 +48%，拿掉 AI 考試 −17% |
 | 提示護欄（只給提示） | 同上 GPT Tutor 組 | 練習 +127%，考試與對照組無差異 |
 | 完整教學法工程化 | Kestin 等人 Scientific Reports 2025，哈佛 194 人交叉 RCT | 效果量 0.63 SD，用時 49 vs 60 分鐘 |
+| 流程護欄（CAPE-P） | Badhani 等人 2026，20 人一次實作課試行 | 僅感知問卷（85% 認為 Explain 有助理解），無成效量測 |
 
 ## 未解矛盾與缺口
 
 - 護欄止血到增益之間缺什麼機制，未拆解。
 - Kestin 為即時後測，無保留／遷移量測；增益倍數算法有再分析爭議（逾兩倍 vs 約 +31%）。
-- 兩篇皆 2023 年實驗，學生 AI 使用行為可能已改變；程式教育場景的直接 RCT 尚缺。
+- 兩篇 RCT 皆 2023 年實驗，學生 AI 使用行為可能已改變；程式教育場景的直接 RCT 尚缺。
+- 工具端護欄（PNAS）與流程端護欄（CAPE-P）何者有效、能否疊加，未有對照證據；CAPE-P 尚待以無 AI 遷移測驗驗證。
 
 ## 關鍵篇目
 
@@ -54,6 +59,7 @@ relations:
 - AI 家教勝過課堂主動學習：哈佛物理 RCT（ai-tutoring-outperforms-active-learning-kestin）
 - 用 AI 讀論文：Keshav 三遍閱讀法的 AI 修訂版（how-to-read-paper-ai-keshav）
 - 程式教育與 AI：持續追蹤主題（programming-education-ai）
+- 實作課的流程護欄：CAPE-P 框架（cape-p-practical-sessions-badhani）
 
 ## 追蹤方向
 

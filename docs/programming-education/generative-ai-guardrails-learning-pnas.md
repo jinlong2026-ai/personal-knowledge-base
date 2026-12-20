@@ -6,7 +6,7 @@ category: "程式教育"
 tags: ["程式教育", "AI 輔助學習", "PNAS", "RCT", "護欄設計", "認知卸載"]
 author: "進財"
 created_at: "2026-12-18"
-updated_at: "2026-12-18"
+updated_at: "2026-12-20"
 summary: "Bastani 等人 PNAS 2025：近千名土耳其高中生數學 RCT。GPT-4 練習時成績大漲（Base +48%、Tutor +127%），但拿掉 AI 後 Base 組考試比對照組低 17%；有教師設計護欄的 Tutor 組傷害基本消除，但也無正效果。表現不等於學習。"
 source_url: "https://www.pnas.org/doi/10.1073/pnas.2422633122"
 parentTag: "AI"
@@ -45,6 +45,12 @@ relations:
   - target: "ai-agent-muse"
     type: "compares_with"
     reason: "批准邊界在教育場景的對應：能力給滿但出口設限，Tutor 護欄即學習版批准卡"
+  - target: "cape-p-practical-sessions-badhani"
+    type: "compares_with"
+    reason: "工具端護欄（只給提示）對流程端護欄（AI 照用、四階段強制認知工作）；本篇 RCT 證據，CAPE-P 僅感知問卷"
+  - target: "ai-tutoring-outperforms-active-learning-kestin"
+    type: "contradicts"
+    reason: "表面結論相反：本篇無護欄 AI 傷害學習，Kestin 完整教學法 AI 家教勝課堂；共同變因是設計深度"
 ---
 
 # 無護欄的生成式 AI 會傷害學習：PNAS 高中數學 RCT
