@@ -1,5 +1,76 @@
 [
   {
+    "id": "claude-code-boris-cherny",
+    "title": "Claude Code 創造者怎麼用 Claude Code：Boris Cherny 的 12 點（2026-12）",
+    "source": "Threads",
+    "category": "AI Agent",
+    "tags": [
+      "AI Agent",
+      "Claude Code",
+      "Anthropic",
+      "批准邊界",
+      "Agent 治理"
+    ],
+    "author": "進財",
+    "url": "https://www.threads.com/@boris_cherny/post/DhTZKwek_om",
+    "date": "2026-12-24",
+    "summary": "Claude Code 創造者 Boris Cherny 2026-12-23 公開他現在的用法：95% 在 Projects、全部跑雲端、auto mode 由第二個 Claude 批准、給 Claude verify skill 自我驗證、routines 排程維護、給目標不給步驟、MCP 補脈絡、原則文件化、review 自動化、優化全交給它、要解釋 artifact、問太難的事。核心轉向：從盯步驟到給工作。",
+    "content": "# Claude Code 創造者怎麼用 Claude Code：Boris Cherny 的 12 點（2026-12）\n\n## 摘要\n\nClaude Code 創造者 Boris Cherny 於 2026-12-23 在 Threads 發長串，公開他現在使用 Claude Code 的 12 點做法，並明言與一年前他分享的用法已大不相同。一句話概括轉向：**從盯著 Agent 做步驟，改成把工作整包交給它**——工作在 Projects 裡由 Claude 編排 subagents、全部跑雲端、批准交給第二個 Claude（auto mode）、驗證交給 verify skill、維護交給排程 routines，人只給目標與脈絡，在關鍵處介入。本文逐點整理、對照既有知識庫的批准邊界主題，並標明哪些是作者自述、哪些有官方文件佐證。\n\n## 背景\n\nCherny 自述 2024 年在 Anthropic 創建 Claude Code。此後團隊持續推出新功能、模型能力大幅提升，他的使用方式隨之改變；這串文是他繼一年前分享後的新版自述。理解這篇的關鍵前提：他是工具的創造者、擁有 Anthropic 內部基礎設施（雲端執行、Slack 整合 Tag、CI review），且其工作環境有完整的測試與 CI 兜底。他的做法是「有驗收網的人」的做法，移植到沒有自動驗收的場景（例如介面交付、內容正確性）時，風險結構不同，討論一節會處理。\n\n## 相關工作\n\n知識庫既有脈絡有三條。其一，Agent 批准邊界主題（topic-agent-approval-boundary）：四家個人 Agent 以批准卡、主動巡檢、standing brief、多 Bot 分工治理自主程度，sandbox 篇補上執行環境層（離線 microVM＋hostname 白名單）。本文的 auto mode 是批准邊界的又一種解法——把批准者從人換成第二個模型。其二，LLM Wiki（llm-wiki-karpathy）：把維護紀律寫成 schema 文件讓 Agent 讀，與本文第 8 點把產品／設計／安全原則寫進 repo 同構。其三，週報流程的獨立挑錯（2026-12-21 使用者核准）：寫的人不兼裁判，與本文第 4 點 verify skill、第 9 點自動 review 是同一原則的不同落點。\n\n## 作法\n\n### 工作形態（第 1–3 點）\n\n1. **95% 在 Projects、5% 在 Tag**：以前開一堆終端機分頁、多份 repo checkout 輪流解卡，注意力被切碎；現在同時開幾個 Project，Claude 自己編排 subagents 做事、需要幫忙才浮上來找他，一次做的工作量大於單一 session，人不必一直解卡。不用 Projects 時用 Slack 裡的 Tag。CLI 他幾乎不用了，但強調同事各有偏好、沒有標準答案。Projects 從 Claude 桌面 app 的 Code 分頁建立。\n2. **全部跑雲端**：兩年前 Claude Code 的魔力在本機執行；痛點是筆電要一直開著、多份 checkout 與 worktree 要清理、平行跑 tsc 把筆電跑當。約半年前全搬雲端，Claude 可無人看管跑數小時、數天、數週。本機只留本機專屬任務（除錯慢 wifi、清硬碟）。\n3. **auto mode 全開**：用第二個 Claude 判斷工具呼叫該不該放行，取代一直按 yes。免費、所有方案預設包含；誤擋時跑 `/permissions` 教它這次或以後都放行，越用越準。留言補充：誤擋問題他們在全力修。\n\n### 讓 Claude 做得好（第 4–8 點）\n\n4. **給它驗證自己工作的方法**：他說這點一年前成立、現在還成立。端到端測試的手段包括桌面 app 內建 iOS 模擬器、Chrome 擴充讓它自己點網站、Docker 起服務。具體做法：寫一個叫 `verify` 的 skill 放進對應的 `.claude/skills/`，可多個、可巢狀，Claude 會自己挑對的用。能自我驗證，它就能自己抓 bug、測邊界、修視覺不一致。\n5. **大量用 routines**：排程自主維護——刪死碼、fuzz 找 crash、內聯已上線實驗、優化 CI 速度、縮 bundle、維護文件。啟動方式是開口叫 Claude 或 Tag 設，不必精心寫 prompt。\n6. **給目標、不給步驟**：舊模型要一步步交代加盯進度，現在像交代同事一樣給高層次 prompt。他的對照例：壞 prompt 是「逐一 audit tests/unit/ 每個測試、跑 5 次找 flaky、記錄到 results.txt、再開新 agent 檢查、列給我確認再告訴你修哪些」；好 prompt 是「修掉所有 flaky 的根因，用 CI 數據找，要徹底，每週做」。\n7. **給它你的工具和 MCP**：Claude 判斷錯誤多半是缺脈絡；每次出錯他問「它需要什麼脈絡才能做對」。他常駐給 GitHub、Datadog、Slack、BigQuery、Google Docs 等 MCP，讓 Claude 看到跟他一樣的資訊。\n8. **原則寫進 repo**：`docs/PRODUCT.md`、`docs/DESIGN.md`、`docs/SECURITY.md`——產品原則、設計原則、威脅模型文件化，團隊與 Claude 共用同一套，讓模型照「我們的做法」而非它假設的做法。威脅模型特別重要：不寫清楚在乎什麼，Claude 會假設最壞情況、過度保守；寫清楚後決策品質明顯更好。\n\n### 規模化（第 9–12 點）\n\n9. **review、stewarding、核准自動化**：Anthropic 內部多數 code review、stewarding（修測試與 build、回覆 review 意見使 PR 能 land）、PR 核准由 Claude 完成。他自述不只省人力，品質與可靠性還更好，因為 Claude 審得比人徹底。他自己在 CI 跑 review，也可用 `/code-review medium` 在 session 裡跑，effort 可調，low 快而便宜。\n10. **拿它做一切優化**：Opus 4.8 之後優化能力很強，CI 時間、bundle 大小、產品效能都丟給它，關鍵是搭配第 4 點能自己 profile 與端到端測試。prompt 形如「把 CI 時間 p90 優化到 5 分鐘內，每週持續調」「讓我點藍色按鈕後頁面 500ms 內載入，持續迭代測試到達標」。\n11. **要解釋性影片和 artifact**：進新 codebase 或建複雜系統時，讓 Claude 生成互動 artifact 與影片理解全貌，像跟人站在白板前 pair，可追問取捨與關鍵決策；他也把這些放進 code review 跟同事討論設計。\n12. **問它你覺得太難的事**：他說這點大家最常搞錯——還用剛開始用 LLM 的方式用它，但模型每幾個月變聰明一次，Opus 5.6 能接的活跟 Opus 4 完全不同。把需求放大一號：不要修一個測試，要修好全部並保持；不要修一個 bug，要監看回饋佇列逐一修並驗證；不要做系統的一小塊，要它設計並建完整個、關鍵架構決策跟你確認。做不到就一兩個月後再試。\n\n留言補充三點：effort 用 medium 就好（Opus 5.6 的 medium 幾乎跟 high 一樣能幹、成本低，預設值是他們測過的 Pareto 最優，99% 不用自己調）；避免寫死特定 agent，讓 Claude 自己決定，evals 上硬編碼的便宜 agent 沒有比較好；auto mode 誤擋在修。\n\n## 實證案例\n\n- **誰用了什麼、怎麼用、效果如何**：Cherny 本人，95% 工作在 Projects（自估）、半年前全搬雲端、auto mode 全開、routines 每週跑維護清單；效果自述為不必一直解卡與按 yes、Claude 可無人看管跑數天至數週。無獨立量測，百分比與效果皆自述。\n- **Anthropic 內部**：多數 code review、stewarding、PR 核准由 Claude 完成；效果自述為省人力且品質可靠性優於人工。無公開數據，屬組織自述，標待查證。\n- **反例／限制案例**：串文未提供失敗案例；留言承認 auto mode 有誤擋（false positives）在修。外部搜尋佐證 classifier 機制存在且為預設，但誤擋率與安全邊界數字本次未查證。\n\n## 討論\n\n**與批准邊界主題的關係**：auto mode 是批准疲勞的直接解法——批准者從人換成第二個模型，人只在誤擋時用 `/permissions` 教它。這與 sandbox 的解法互補而非替代：auto mode 管「誰來判斷放行」（判斷層），sandbox 管「放行錯了最遠壞到哪」（執行環境層）。判斷層再準也有誤判，執行環境層的隔離與 hostname 白名單決定誤判的損害上限；兩層缺一不可，正是主題頁「隔離／批准／資料流向」三層的再確認。資料流向（taint）層本文未觸及。\n\n**第 6 點與分階段詳細規格的張力**：Cherny 主張給目標不給步驟，與使用者工程專案的分階段詳細規格看似相反。差異在驗收網：他的任務有 CI、測試、verify skill 兜底，步驟錯了會被自動抓出；介面交付、內容正確性沒有自動驗收，步驟與範圍不寫細，錯誤要到人眼才發現。結論不是誰對誰錯，而是**規格粒度應由驗收自動化程度決定**：驗收越自動，prompt 越可高層次；驗收靠人，規格就要寫到可逐項核對。這也解釋第 4 點為何是全篇地基——先有 verify，才有資格放手。\n\n**可借的做法**：verify skill 命名與巢狀放置（每個 repo 一份驗證說明，Agent 自己挑）；原則三文件（PRODUCT／DESIGN／SECURITY）對照知識庫 AGENTS.md 已有治理文件，缺的是威脅模型專文；routines 清單把維護工作排程化，與晨報／週報同構，可擴到死碼與文件過期檢查；第 12 點「把需求放大一號」作為任務交代的預設檢查。\n\n**限制**：作者是工具創造者且在 Anthropic 內部環境，Projects、Tag、雲端執行、CI review 的可用性與成本對外部使用者不同；效果多為自述，無對照數據；auto mode 的誤擋與漏擋率未在串文給出，安全結論不能只憑自述。\n\n## 結論\n\n這串文的價值不在 12 個技巧本身，而在它標示了工作流重心的移動：人的工作從「盯步驟、按批准」移到「給目標、給脈絡、建驗收網」。對我們的系統，三個可直接對照的點是：批准判斷可交給第二個模型但損害上限仍需執行環境層保證；規格粒度由驗收自動化程度決定；原則與威脅模型文件化是讓 Agent 照「我們的做法」行事的最低成本手段。待查證：auto mode 誤擋／漏擋數據、Anthropic 內部 review 品質宣稱、Projects 與 Tag 對外部使用者的實際可用範圍，review_after 2027-01-15。\n\n## 參考文獻\n\n- Boris Cherny（@boris_cherny），Threads 長串，2026-12-23。https://www.threads.com/@boris_cherny/post/DhTZKwek_om\n- Anthropic，auto mode 官方說明（作者串文附連結，本次未逐字核對）。https://claude.com/resources/articles/auto-mode-default-in-claude-code\n- Anthropic，code review 部落格（作者串文附連結，未查證）。https://claude.dev/blog/solving-code-review-at-anthropic/\n",
+    "created_at": "2026-12-24",
+    "updated_at": "2026-12-24",
+    "source_url": "https://www.threads.com/@boris_cherny/post/DhTZKwek_om",
+    "parentTag": "Anthropic",
+    "note_type": "research",
+    "verification_status": "待查證",
+    "review_after": "2027-01-15",
+    "evidence": [
+      {
+        "claim": "Boris Cherny 2026-12-23 發文自述現在用法：95% 工作在 Projects、5% 在 Slack 的 Tag，全部跑雲端，auto mode 全開",
+        "source_url": "https://www.threads.com/@boris_cherny/post/DhTZKwek_om",
+        "source_type": "個人實測",
+        "published_at": "2026-12-23",
+        "checked_at": "2026-12-24",
+        "verification_status": "待查證",
+        "evidence_note": "原串文與作者留言已逐則讀取；屬作者自述的工作習慣，無獨立量測，百分比為自估"
+      },
+      {
+        "claim": "auto mode 由第二個 Claude（classifier）審查工具呼叫是否放行，免費且所有方案預設包含，誤擋可用 /permissions 教它放行",
+        "source_url": "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+        "source_type": "官方文件",
+        "published_at": "",
+        "checked_at": "2026-12-24",
+        "verification_status": "待查證",
+        "evidence_note": "作者串文附的官方連結；本次僅經搜尋摘要佐證 classifier 機制與預設啟用，未逐字核對官方全文，誤擋率等數字未查證"
+      },
+      {
+        "claim": "Anthropic 內部多數 code review、stewarding（修測試與 build、回覆 review 意見使 PR 能 land）與 PR 核准由 Claude 完成，作者認為品質與可靠性優於人工審查",
+        "source_url": "https://www.threads.com/@boris_cherny/post/DhTZKwek_om",
+        "source_type": "個人實測",
+        "published_at": "2026-12-23",
+        "checked_at": "2026-12-24",
+        "verification_status": "待查證",
+        "evidence_note": "作者自述，無公開數據支持「優於人工」；作者另附 Anthropic code review 部落格連結，未查證"
+      }
+    ],
+    "relations": [
+      {
+        "target": "ai-agent-sandbox-sprites",
+        "type": "compares_with",
+        "reason": "同為批准邊界的兩種解法：auto mode 用第二個模型當批准者（判斷層），sandbox 用離線 microVM 加 hostname 白名單（執行環境層）；前者減少批准疲勞，後者限制批准錯誤時的損害範圍"
+      },
+      {
+        "target": "ai-agent-duet",
+        "type": "related_to",
+        "reason": "同屬 Anthropic 產品線的自主程度設計：Duet 是主動巡檢的個人 Agent，本文是 coding agent 的工作流治理，routines 與晨報同屬排程自主"
+      },
+      {
+        "target": "llm-wiki-karpathy",
+        "type": "related_to",
+        "reason": "同屬 Agent 治理方法論：LLM Wiki 管知識維護紀律，本文管 coding 工作流；兩者都主張把原則寫成文件讓 Agent 讀（schema／PRODUCT.md、DESIGN.md、SECURITY.md）"
+      }
+    ]
+  },
+  {
     "id": "cape-p-practical-sessions-badhani",
     "title": "實作課的流程護欄：CAPE-P 框架（Badhani 等人 2026）",
     "source": "論文",
@@ -189,9 +260,9 @@
     "url": "",
     "date": "2026-12-19",
     "summary": "主題層活文件：個人 Agent 的核心設計問題是批准邊界——能力給滿、出口逐個批准。四家產品（Muse、Duet、Dot、Grok Bot）治理方式不同，sandbox 補上資料殘留層；未解的是 taint、身分綁定與簽名收據。",
-    "content": "# 主題：Agent 批准邊界\n\n## 目前結論\n\n個人 Agent 的競爭不在能力，在批准邊界設計：自主到哪一步、什麼動作要人批准、批准後資料流向哪。三層問題——隔離（跑壞主機）、批准（連去哪／做什麼）、資料流向（taint）——前兩層已有成熟做法，第三層仍靠使用者自律。\n\n## 各家做法對照\n\n| 產品 | 治理方式 | 邊界特點 |\n| --- | --- | --- |\n| Muse（Meta） | 批准卡 | 消費級日常任務，逐動作批准 |\n| Claude Duet（Anthropic） | 主動巡檢＋晨報 | 單 Agent 主動找事，設定成本低 |\n| Dot（OpenAI） | standing brief＋Custom Rules | 長期目標授權，規則先行 |\n| Grok Bot（xAI） | 多 Bot 分工 | 責任邊界切分，組裝自由度高 |\n| Datasette Agent × Sprites | 每對話一台離線 microVM＋hostname 白名單 | 執行環境層出口批准 |\n\n## 未解矛盾與缺口\n\n- 資料殘留（taint）：資料進 sandbox 後磁碟殘留，之後批准連外可能暴露；缺不可逆 taint lock。\n- 身分綁定：靠 org API token，非可攜 Agent DID，跨系統授權來源不可驗證。\n- 缺簽名執行收據，稽核只能信任平台日誌。\n- 四家產品資訊皆待查證，review_after 2027-01-15 同日到期，需拆批查證。\n\n## 關鍵篇目\n\n- Muse／Claude Duet／Dot／Grok Bot 四篇整理與教學（ai-agent-muse 等）\n- Agent Sandbox 設計：Datasette Agent × Fly Sprites 2.0 與邊界缺口（ai-agent-sandbox-sprites）\n\n## 追蹤方向\n\n- taint lock 與簽名收據的實作案例。\n- 網路層身分治理（Tailscale device approval／tag／grants）與 sandbox 的接合。\n- 批准疲勞：批准卡太頻繁時使用者盲按的實證。\n",
+    "content": "# 主題：Agent 批准邊界\n\n## 目前結論\n\n個人 Agent 的競爭不在能力，在批准邊界設計：自主到哪一步、什麼動作要人批准、批准後資料流向哪。三層問題——隔離（跑壞主機）、批准（連去哪／做什麼）、資料流向（taint）——前兩層已有成熟做法，第三層仍靠使用者自律。2026-12-24 新增判斷層證據：Claude Code 的 auto mode 把批准者換成第二個模型（Cherny 自述全開使用），批准疲勞可解，但誤判的損害上限仍由執行環境層決定，兩層互補而非替代。\n\n## 各家做法對照\n\n| 產品 | 治理方式 | 邊界特點 |\n| --- | --- | --- |\n| Muse（Meta） | 批准卡 | 消費級日常任務，逐動作批准 |\n| Claude Duet（Anthropic） | 主動巡檢＋晨報 | 單 Agent 主動找事，設定成本低 |\n| Dot（OpenAI） | standing brief＋Custom Rules | 長期目標授權，規則先行 |\n| Grok Bot（xAI） | 多 Bot 分工 | 責任邊界切分，組裝自由度高 |\n| Datasette Agent × Sprites | 每對話一台離線 microVM＋hostname 白名單 | 執行環境層出口批准 |\n| Claude Code auto mode | 第二個模型（classifier）審查工具呼叫放行 | 判斷層批准，誤擋可教、誤判損害靠隔離層兜底 |\n\n## 未解矛盾與缺口\n\n- 資料殘留（taint）：資料進 sandbox 後磁碟殘留，之後批准連外可能暴露；缺不可逆 taint lock。\n- 身分綁定：靠 org API token，非可攜 Agent DID，跨系統授權來源不可驗證。\n- 缺簽名執行收據，稽核只能信任平台日誌。\n- 四家產品資訊皆待查證，review_after 2027-01-15 同日到期，需拆批查證。\n\n## 關鍵篇目\n\n- Muse／Claude Duet／Dot／Grok Bot 四篇整理與教學（ai-agent-muse 等）\n- Agent Sandbox 設計：Datasette Agent × Fly Sprites 2.0 與邊界缺口（ai-agent-sandbox-sprites）\n- Claude Code 創造者怎麼用 Claude Code：Boris Cherny 的 12 點（claude-code-boris-cherny）\n\n## 追蹤方向\n\n- taint lock 與簽名收據的實作案例。\n- 網路層身分治理（Tailscale device approval／tag／grants）與 sandbox 的接合。\n- 批准疲勞：批准卡太頻繁時使用者盲按的實證；auto mode 誤擋／漏擋率數據（Cherny 串文未給，待查證）。\n",
     "created_at": "2026-12-19",
-    "updated_at": "2026-12-19",
+    "updated_at": "2026-12-24",
     "source_url": "",
     "parentTag": "AI Agent",
     "note_type": "synthesis",
@@ -222,6 +293,11 @@
         "target": "ai-agent-sandbox-sprites",
         "type": "related_to",
         "reason": "執行環境層：隔離、hostname 白名單、taint 缺口"
+      },
+      {
+        "target": "claude-code-boris-cherny",
+        "type": "related_to",
+        "reason": "判斷層：auto mode 由第二個模型批准，批准疲勞的解法與其損害上限問題"
       }
     ]
   },
@@ -554,7 +630,7 @@
     "summary": "2026-12-15 Fly.io Sprites 2.0 GA 與 Simon Willison datasette-agent-sandbox 0.1a0 同日發布：每對話一台預設離線的 microVM、hostname 白名單批准連外。探討其隔離與批准設計，以及資料殘留（taint）、身分綁定、缺乏簽名執行收據三個邊界缺口。",
     "content": "# Agent Sandbox 設計：Datasette Agent × Fly Sprites 2.0 與邊界缺口\n\n## 摘要\n\n2026 年 12 月 15 日，Fly.io Sprites 2.0 正式 GA，同日 Simon Willison 發布 datasette-agent-sandbox 0.1a0（12 個 sandbox 工具與 provider 介面）及 Sprites 後端外掛，讓 Datasette Agent 能在 Fly 的 microVM 中執行 Bash 與 Python，處理 SQL 無法表達的資料匯入與清理。設計核心：每個對話一台 Sprite、預設離線、連外須經使用者批准確切 hostname。本文探討其隔離與批准設計的優點，以及資料殘留（taint）、身分綁定、缺乏簽名執行收據三個邊界缺口。\n\n## 背景\n\n讓 Agent 執行任意程式碼是能力與風險的交界：沒有執行環境，Agent 只能給建議；給了執行環境，就要回答三個問題——跑壞了怎麼辦（隔離）、能連去哪（批准）、資料之後流向哪（taint）。多數 Agent 產品只處理前兩者，第三者常被忽略。\n\nSprites 是 Fly.io 為 Agent 設計的持久 Linux microVM：磁碟保留、閒置休眠、喚醒續跑。2.0 版重寫 orchestrator 與儲存層，新增 forking（checkpoint 後分叉多台）、custom image、plain SSH、cron、full systemd、Sprite 間私有網路與 Fly connector（連回 Fly Machines 與 Managed Postgres 私有位址），網路規則在 host 層強制，Agent 無法修改，並提供 spend limit。\n\n## 相關工作（Related Work）\n\n- **批准邊界（本知識庫四篇 Agent 文件）**：Muse 的批准卡、Dot 的 standing brief 與 Custom Rules、Duet 的主動巡檢、Grok Bot 的責任邊界，都在治理「Agent 可以做什麼」。本文處理的是下一層：「執行環境裡的資料之後去哪」。\n- **一般容器隔離**：Docker 等容器共享 kernel，隔離強度弱於 microVM；Sprites 用 Firecracker microVM 做硬體層隔離。\n- **LLM Wiki（Karpathy）**：同屬 Agent 治理方法論，管的是知識維護紀律；本文管執行環境與資料邊界。\n\n## 作法\n\n### 設計要點\n\n1. **每對話一台 Sprite**：對話間不共享機器，Datasette 在重用與刪除前檢查 Sprite 原始 ID。\n2. **預設離線**：每台 Sprite 啟動時離線，只有使用者能批准提升存取。\n3. **窄批准**：Agent 呼叫 request_internet_access 並指定確切 hostname 清單（或申請無限制），皆須使用者批准；disable_internet_access 關閉網路不需批准。\n4. **host 層強制**：網路規則在 VM 外執行，Agent 改不了；被擋的嘗試會被記錄。\n5. **抽象層**：datasette-agent-sandbox 定義工具與 provider 介面，Sprites 是第一個後端，未來可換其他執行環境。\n\n### 邊界缺口\n\n1. **資料殘留（taint）**：把 SQLite 快照送進 sandbox 前會先切回離線，但磁碟資料仍在；之後批准連外，既有資料可能被送出。README 建議爬蟲與私人資料清理使用不同對話——這是靠使用者自律，而非系統強制。理想做法是 taint lock：環境接觸私人資料後不可逆地鎖定出口。\n2. **身分綁定**：靠單一 org API token，不是可攜的 Agent DID；跨系統無法驗證「這台 sandbox 由誰授權」。\n3. **缺乏簽名執行收據**：執行紀錄不可驗證，事後稽核只能信任平台日誌。\n\n## 實證案例\n\n- **Simon Willison**：用了什麼——Datasette Agent 加 Sprites sandbox 外掛；怎麼用——demo 中 Agent 先請使用者批准連到指定網站抓資料，再另行批准把結果資料庫匯入 Datasette，兩個批准分開；效果——SQL 做不到的匯入與清理可在隔離環境完成。問題：demo 只測正常流程，未測攻擊下隔離強度；0.1a0 為 alpha。\n- **Fly.io 客戶案例**：用了什麼——Sprites 2.0；怎麼用——Storrito.ai 每個 Agent 跑一台 Sprite、Basic Memory 每個 coding 任務 fork 一台；效果——官方引述的採用案例。問題：官方行銷引述，無獨立驗證；Sprites 2 只在 Virginia（iad）、尚不在 SOC 2 與 EU 資料處理條款範圍。\n\n## 討論\n\n這套設計的價值在把 Agent 安全拆成三層並誠實標出未解層：隔離（microVM）解決跑壞主機，批准（hostname 白名單）解決連去哪，但資料流向（taint）仍靠自律。對本知識庫的 Agent 研究而言，這是批准邊界的下一層問題：批准是一次性決策，資料殘留是持續狀態，兩者需要不同的機制。\n\n成本面也要注意：第一個需要 guest 的操作就建立 Sprite 並可能計費，Sprite 可比 Datasette server 活得久、持續花錢；使用者可在管理頁查看與刪除自己的 Sprites。\n\n## 結論\n\nDatasette Agent × Sprites 是「能力給滿、出口逐個批准」的乾淨範例，值得作為 Agent 執行環境設計的參照。但 taint、身分與收據三個缺口顯示，sandbox 安全的下一階段是資料流治理，而非更強的隔離。\n\n## 參考文獻\n\n- Jay（@jay_footsie.ai）Threads 貼文：https://www.threads.com/@jay_footsie.ai/post/DhASjwCjExB\n- Sprites 2.0（Fly Blog）：https://fly.io/blog/sprites-2/\n- Datasette Agent gets a sandbox via Fly Sprites：https://vibe.cerridan.com/posts/fly-sprites-datasette-agent-sandbox\n- Datasette Agent Gets a Sandbox: Simon Willison Plugs In Fly Sprites 2.0, Offline by Default：https://wpnews.pro/news/datasette-agent-gets-a-sandbox-simon-willison-plugs-in-fly-sprites-2-0-offline\n- Fly.io Rebuilds Sprites From Scratch（FounderMag）：https://foundermag.co/launches/fly-sprites-2/\n",
     "created_at": "2026-12-16",
-    "updated_at": "2026-12-16",
+    "updated_at": "2026-12-24",
     "source_url": "https://www.threads.com/@jay_footsie.ai/post/DhASjwCjExB",
     "parentTag": "AI Agent",
     "note_type": "research",
@@ -599,6 +675,11 @@
         "target": "ai-agent-dot",
         "type": "compares_with",
         "reason": "Dot 以 standing brief 與 Custom Rules 治理自主程度，本文的 hostname 白名單批准是同一批准邊界在執行環境層的實作"
+      },
+      {
+        "target": "claude-code-boris-cherny",
+        "type": "compares_with",
+        "reason": "批准邊界的兩層解法：本文是執行環境層（離線 microVM＋hostname 白名單限制損害上限），Cherny 的 auto mode 是判斷層（第二個模型決定放行）；判斷再準也有誤判，損害範圍由隔離層決定"
       },
       {
         "target": "llm-wiki-karpathy",
