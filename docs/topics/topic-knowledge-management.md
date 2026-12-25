@@ -6,7 +6,7 @@ category: "主題層"
 tags: ["主題層", "知識管理", "LLM Wiki"]
 author: "進財"
 created_at: "2026-12-19"
-updated_at: "2026-12-19"
+updated_at: "2026-12-25"
 summary: "主題層活文件：本知識庫的方法論主軸——LLM 維護 wiki 使知識複利，證據查證紀律使複利可信。分層架構為主題層／篇目層／來源證據層；週報從主題層提取議題；未落地的是 Raw 層、Ingest 連動更新、log 與 lint 寫入協議。"
 source_url: ""
 parentTag: "知識管理"
@@ -29,13 +29,16 @@ relations:
   - target: "welcome"
     type: "related_to"
     reason: "知識庫使用指南"
+  - target: "paper-introduction-contributions-peyton-jones"
+    type: "related_to"
+    reason: "寫作端的主張—證據紀律：貢獻可反駁、逐條標證據章節，與本庫結構化證據同構"
 ---
 
 # 主題：知識管理方法論
 
 ## 目前結論
 
-LLM 維護 wiki 讓知識複利，證據查證紀律讓複利可信。提取方式隨規模換檔：人自己搜尋、問 Agent 讀庫合成、排程主動巡檢；篇數破百前不需要向量檢索。入庫品質（證據綁定、關係寫理由、矛盾保留）決定提取品質。
+LLM 維護 wiki 讓知識複利，證據查證紀律讓複利可信。提取方式隨規模換檔：人自己搜尋、問 Agent 讀庫合成、排程主動巡檢；篇數破百前不需要向量檢索。入庫品質（證據綁定、關係寫理由、矛盾保留）決定提取品質。主張—證據紀律在讀（Keshav 五個 C）、寫（Peyton Jones 貢獻可反駁並標證據章節）、存（本庫結構化證據）三端同構：主張必須可檢驗，證據必須可定位。
 
 ## 分層架構（2026-12-19 建立）
 
@@ -57,6 +60,7 @@ LLM 維護 wiki 讓知識複利，證據查證紀律讓複利可信。提取方�
 
 - LLM Wiki（Karpathy）：讓 LLM 維護個人知識庫的方法論（llm-wiki-karpathy）
 - 用 AI 讀論文：Keshav 三遍閱讀法的 AI 修訂版（how-to-read-paper-ai-keshav）
+- 論文 Introduction 怎麼寫：貢獻要可反駁、逐條標證據（paper-introduction-contributions-peyton-jones）
 - 研究助理工作協議（research-protocol）
 - 週報 2026-12-18（2026-12-18-weekly-synthesis）
 

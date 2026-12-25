@@ -6,7 +6,7 @@ category: "知識管理"
 tags: ["知識管理", "論文閱讀", "研究方法", "Keshav", "AI 輔助學習"]
 author: "進財"
 created_at: "2026-12-17"
-updated_at: "2026-12-17"
+updated_at: "2026-12-25"
 summary: "Keshav 與 Ganjali 修訂 2007 年經典三遍閱讀法：非線性閱讀理由不變，AI 以互補性與脈絡管理兩原則增強讀者。第一遍 AI 起草五個 C、第二遍 AI 出題考讀者、第三遍洞見沉澱為綁定來源的知識碎片，累積成個人研究本體論。"
 source_url: "https://svr-sk818-web.cl.cam.ac.uk/keshav/blog/posts/2026-12-04-how-to-read-a-paper-using-ai.html"
 parentTag: "知識管理"
@@ -45,6 +45,9 @@ relations:
   - target: "programming-education-ai"
     type: "applies_to"
     reason: "第二遍 AI 出題考讀者是主動提取的教學法，可用於程式教育與 AI 輔助學習設計"
+  - target: "paper-introduction-contributions-peyton-jones"
+    type: "compares_with"
+    reason: "讀寫鏡像：本文第一遍五個 C 要抓的 contributions，正是 Peyton Jones 要求作者寫成可反駁主張並標證據章節的清單；作者寫得越符合，讀者與 AI 摘要抽出的碎片越正確"
 ---
 
 # 用 AI 讀論文：Keshav 三遍閱讀法的 AI 修訂版
