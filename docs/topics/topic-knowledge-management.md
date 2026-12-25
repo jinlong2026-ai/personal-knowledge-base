@@ -32,6 +32,9 @@ relations:
   - target: "paper-introduction-contributions-peyton-jones"
     type: "related_to"
     reason: "寫作端的主張—證據紀律：貢獻可反駁、逐條標證據章節，與本庫結構化證據同構"
+  - target: "2026-12-25-weekly-synthesis"
+    type: "related_to"
+    reason: "2026-12-25 週報統整本主題本週變化：主張—證據紀律在讀、寫、存三端同構"
 ---
 
 # 主題：知識管理方法論
@@ -53,8 +56,8 @@ LLM 維護 wiki 讓知識複利，證據查證紀律讓複利可信。提取方�
 - Raw 原始層未建：來源改版或連結失效時證據可能斷裂；repo 公開需注意版權與隱私。
 - Ingest 連動更新未成紀律：新篇入庫時舊頁與主題頁同步更新，靠人工記得。
 - log 與 lint 未寫入 research-protocol（2026-12-16 提出，未決）。
-- 關係不對稱與無入邊：矛盾關係單向、新篇無舊文連入，健檢已抓到待修。
-- 查證債：多篇 review_after 同日到期，證據多數待查證，需拆批。
+- 關係不對稱與無入邊：2026-12-25 週報修復 8 條 compares_with 單向（產品與 LLM Wiki／Keshav 對照）；剩 5 條未修——指向研究助理協議（治理文件）的 2 條、2026-12-18 週報指向論文與 LLM Wiki 的 3 條，理由見該週報。contradicts 已雙向；新篇（Cherny、Peyton Jones）皆有主題頁入邊。
+- 查證債：2026-12-25 盤點 20 篇中 18 篇待查證、15 篇 review_after 同為 2027-01-15，需拆批；Peyton Jones 篇待查證卻未設 review_after。
 
 ## 關鍵篇目
 

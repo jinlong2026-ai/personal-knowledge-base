@@ -6,7 +6,7 @@ category: "AI Agent"
 tags: ["Dot", "OpenAI", "AI Agent", "教學"]
 author: "進財整理"
 created_at: "2026-12-14"
-updated_at: "2026-12-14"
+updated_at: "2026-12-25"
 summary: "OpenAI 的 always-on agent：以長期目標、standing brief 與 Custom Rules 持續推進專案。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/openai-dot.md"
 parentTag: "OpenAI"
@@ -32,6 +32,12 @@ relations:
   - target: "ai-agent-grok-bot"
     type: "compares_with"
     reason: "Dot 用 standing brief 與 Custom Rules 治理單一 agent，Grok Bot 用職責邊界治理多個 Bots"
+  - target: "ai-agent-muse"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：Dot 以 standing brief 長期授權，Muse 以批准卡逐動作治理，入口生態系不同"
+  - target: "ai-agent-sandbox-sprites"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：Dot 的 Custom Rules 是規則層治理，sandbox 的 hostname 白名單是同一批准邊界在執行環境層的實作"
 ---
 # Dot（OpenAI Dots）Always-On Agent：背景、相關工作與使用方法
 

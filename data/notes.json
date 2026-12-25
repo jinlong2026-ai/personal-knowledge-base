@@ -66,6 +66,78 @@
     ]
   },
   {
+    "id": "2026-12-25-weekly-synthesis",
+    "title": "週報 2026-12-25：先建驗收網，才有資格放手",
+    "source": "週報",
+    "category": "知識管理",
+    "tags": [
+      "週報",
+      "AI Agent",
+      "批准邊界",
+      "知識管理",
+      "研究寫作"
+    ],
+    "author": "進財",
+    "url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/weekly/2026-12-25-weekly-synthesis.md",
+    "date": "2026-12-25",
+    "summary": "本週（12-21 至 12-25）新增 2 篇：Cherny 的 Claude Code 用法把批准者換成第二個模型，Peyton Jones 的貢獻清單把 Introduction 變成驗收規格。跨主題結論：放手程度由驗收自動化決定——先建驗收網，才有資格給目標不給步驟。AI 輔助學習主題本週無新證據，狀態不變。",
+    "content": "# 週報 2026-12-25：先建驗收網，才有資格放手\n\n> 統整範圍：2026-12-21（週一）至 2026-12-25（週五），從主題層提取議題。本文區分客觀事實、作者觀點與 AI 推論；無法確認者標待查證，不補造來源。\n\n## 本週盤點（事實）\n\n本週新增 **2 篇** Research Note，觸動 3 個主題中的 2 個：\n\n- **12-24**《Claude Code 創造者怎麼用 Claude Code：Boris Cherny 的 12 點》（claude-code-boris-cherny）→ 主題「Agent 批准邊界」連動更新，sandbox 篇補反向 compares_with。\n- **12-25**《論文 Introduction 怎麼寫：貢獻要可反駁、逐條標證據（Peyton Jones）》（paper-introduction-contributions-peyton-jones）→ 主題「知識管理方法論」連動更新，Keshav 篇補反向 compares_with。\n\n主題「AI 輔助學習」本週**沒有新文件**：它上次更新是 12-20（週日）CAPE-P 入庫，在上週報之後、本週之前，該變化已寫進主題頁證據梯度（流程護欄僅感知問卷、無成效量測），本週無新證據改動其結論，只報狀態、不硬湊。\n\n盤點時全庫 **20 篇**：**18 篇待查證、2 篇已查證**（使用說明與研究助理協議）；**15 篇 `review_after` 同為 2027-01-15**。本週報入庫後為 21 篇、19 篇待查證、16 篇同日到期（本週報自身亦待查證且 review_after 同日），本週無到期，但集中到期是明確的查證債，值得在 1 月中前拆批。Peyton Jones 篇整體標待查證卻未設 `review_after`，是新篇的一個小缺口。\n\n## 重要發現一：放手程度由驗收自動化決定（跨主題）\n\n本週兩篇表面無關——一篇談 coding agent 工作流，一篇談論文寫法——合讀是同一個原則（AI 推論）：\n\n- Cherny 的地基是第 4 點「給它驗證自己工作的方法」（verify skill、端到端測試、CI）。因為驗收自動，他才有資格第 6 點「給目標、不給步驟」、第 3 點 auto mode 全開、第 12 點「問它太難的事」。\n- Peyton Jones 的貢獻清單本質是**驗收規格**：每條貢獻可反駁、標明證據章節；指不出證據的主張，就是論文還沒完成的地方。清單先寫、正文負責證成，跟 verify skill 先寫、Agent 負責通過，結構相同。\n- 本週報流程本週新增的獨立挑錯（寫的人不兼裁判）是第三個落點：驗收者與作者分離。\n\n由此得到可操作的判準（AI 推論）：**規格粒度應由驗收自動化程度決定**。驗收越自動，指令越可高層次；驗收靠人眼（介面呈現、內容正確性），規格就要寫到可逐項核對。這也化解了表面矛盾——Cherny「給目標不給步驟」與分階段詳細規格不是誰對誰錯，共同變因是驗收網的完整度；Cherny 的環境有 CI 與測試兜底，沒有驗收網的場景照搬他的放手程度，錯誤要到人眼才發現。\n\n保留意見（事實）：Cherny 的效果數字（95% 在 Projects、review 品質優於人工）全是自述、無公開數據；Peyton Jones 方法無成效量測。原則的結構可信，效果量不可外推，兩篇都維持待查證。\n\n## 重要發現二：批准邊界多了一層，舊缺口沒被填上\n\n主題「Agent 批准邊界」本週的實質變化（事實）：批准的解法從兩層變三層——\n\n| 層 | 解法 | 管什麼 |\n| --- | --- | --- |\n| 判斷層（本週新增） | auto mode：第二個模型審查工具呼叫放行 | 誰來判斷，解批准疲勞 |\n| 執行環境層 | sandbox 離線 microVM＋hostname 白名單 | 放行錯了最遠壞到哪 |\n| 資料流向層 | 仍無解，靠使用者自律 | taint：資料殘留後被帶出 |\n\n判斷層再準也有誤判，損害上限仍由執行環境層決定——兩層互補而非替代。Cherny 串文未給誤擋／漏擋率，留言只承認誤擋在修；taint、身分綁定、簽名收據三個舊缺口本週都沒有新證據。主題結論因此是「擴充」而非「改寫」：競爭在批准邊界設計這句話不變，邊界的組成變清楚了。\n\n## 重要發現三：主張—證據紀律在讀、寫、存三端同構\n\n主題「知識管理方法論」本週補上寫作端（事實＋AI 推論）：讀（Keshav 五個 C 抓 contributions）、寫（Peyton Jones 貢獻可反駁並標證據章節）、存（本庫結構化證據綁 source_url 與查證狀態）是同一條紀律——主張必須可檢驗，證據必須可定位。作者寫得越符合 Peyton Jones，讀者與 AI 摘要抽出的碎片越正確；作者寫得含糊，AI 只會把含糊放大。這給「入庫品質決定提取品質」補了上游版本：**原文的貢獻清單品質，決定摘要與知識庫能抽出什麼**。\n\n證據等級要分開看（事實）：Peyton Jones 的主張本身已對照投影片原文查證（已查證），但方法效果無量測；Cherny 的機制有官方連結、效果全自述（待查證）。「主張查證」與「效果查證」是兩件事，本庫的 verification_status 目前把兩者壓在同一個欄位，是可以考慮拆分的粒度問題（AI 推論，待決策，不在本週報代改）。\n\n## 各主題狀態（一句話）\n\n- **Agent 批准邊界**：新增判斷層（auto mode），結論擴充未改寫；taint 等三缺口無新證據，auto mode 誤擋／漏擋率待查證。\n- **知識管理方法論**：補上寫作端，主張—證據三端同構成立；Raw 層、log、lint 仍未落地，查證債集中在 2027-01-15（入庫後 16 篇同日到期）。\n- **AI 輔助學習**：本週無新證據，設計深度梯度（無護欄 −17%、提示護欄約 0、完整教學法 +0.63 SD、CAPE-P 僅感知）維持不變；程式教育場景直接 RCT 仍缺。\n\n## 實證案例（誰用了什麼、怎麼用、效果如何）\n\n- **Boris Cherny 本人**：用了 Projects＋雲端執行＋auto mode＋verify skill＋routines；把工作整包交給 Claude 編排 subagents，人給目標與脈絡；效果自述為不必一直解卡與按 yes、可無人看管跑數天至數週。無獨立量測，百分比自估。\n- **Anthropic 內部**：用了 Claude 做多數 code review、stewarding 與 PR 核准；效果自述省人力且品質可靠性優於人工。無公開數據，標待查證。\n- **Peyton Jones／Threads 作者**：用了貢獻清單先行＋可反駁＋forward reference，前者以 WizWoz 虛構例示範，後者以自創影印室排隊例（左隊等 10 分鐘、右隊 1 分鐘、多等 9 分鐘，算術已驗算）轉述；效果無量測，屬專家經驗法則與教學示範。\n\n## 知識健檢（事實）\n\n- **關係不對稱**：盤點發現 13 條 compares_with 單向。本週修復 8 條（Grok Bot 補 Duet／Dot 反向、Duet 補 Muse、Dot 補 Muse／sandbox、Muse 補 sandbox／PNAS、LLM Wiki 補 Keshav），各附反向理由、updated_at 改 2026-12-25。剩 5 條未修並說明理由：LLM Wiki 與 Keshav 指向研究助理協議的 2 條——該文件是治理文件，修改須經同意，不在週報順手改；2026-12-18 週報指向 PNAS、Kestin、LLM Wiki 的 3 條——週報是歷史統整快照，在論文篇目上加指向週報的反向邊會污染篇目關係，較合適的修法是把週報那 3 條改型為 related_to，待同意後處理。\n- **無入邊**：新篇 Cherny、Peyton Jones 皆有主題頁入邊；三個主題頁原本無入邊，本週報以 related_to 連入，其中兩個本週有更新的主題頁已補反向 related_to，AI 輔助學習主題頁本週未動、不為補邊而改其 updated_at；software-ai-career 仍無入邊，是舊缺口。\n- **contradicts**：PNAS↔Kestin 已雙向，本週無新增矛盾關係。\n\n## 概念層掃描（提議，等同意再建立）\n\n- **「批准邊界」**：出現在 7 篇（sandbox、Cherny、Keshav、PNAS、Dot、2026-12-18 週報、主題頁；含本週關係修復新寫入的 reason），用法各異——產品批准卡、hostname 白名單、只委派可檢查之事、Tutor 護欄、auto mode 判斷層。提議在主題「Agent 批准邊界」下建概念筆記，彙整各篇怎麼用這個概念。\n- **「設計深度」**：出現在 5 篇（PNAS、Kestin、CAPE-P、2026-12-18 週報、主題頁），各篇結論落在梯度不同位置（負端、止血、正端、流程端）。提議在主題「AI 輔助學習」下建概念筆記。注意它與「護欄」（6 篇，含本週關係修復新寫入）高度重疊，建一個即可，建議以設計深度為主概念、護欄為其子概念。\n\n兩者皆只提議、不自行建立。\n\n## 研究缺口\n\n1. **auto mode 的誤擋／漏擋率與損害案例**：判斷層可信度目前只有自述，缺官方或獨立數據。\n2. **驗收網判準未實測**：「規格粒度由驗收自動化決定」是本週推論，缺對照案例（同一任務有無 verify 的錯誤率差異）。\n3. **程式教育直接證據仍缺**（延續上週）：AI 輔助學習梯度來自數學與物理，程式場景只能類推；CAPE-P 待無 AI 遷移測驗驗證。\n4. **查證債集中到期**：本週報入庫後 16 篇 review_after 同為 2027-01-15，四篇 Agent 產品資訊與 Cherny 自述是主要債源，需拆批而非同日清倉。\n5. **主張查證與效果查證未拆分**：verification_status 單欄位壓住兩種查證，Peyton Jones 篇（主張已查證、效果無量測）是現成例子。\n\n## 教學應用（點明方向，不代做教材）\n\n- 專題報告的貢獻清單改寫練習：每條改成可反駁主張並標證據位置，指不出來就降格或刪除。\n- 「給目標 vs 給步驟」可作 AI 協作課堂討論：讓學生先寫 verify（測試或檢查表），再決定指令粒度。\n- 批准邊界三層（判斷／執行環境／資料流向）可對照學生使用 AI 的邊界與學術誠信討論，延續上週方向。\n\n## 下週追蹤方向\n\n1. 查 auto mode 官方文件全文與誤擋／漏擋數據，推進 Cherny 篇查證。\n2. 2027-01-15 查證債拆批：先排四篇 Agent 產品的官方來源補齊。\n3. 補程式教育場景的 AI 輔助學習實證，填補缺口 3。\n4. 概念筆記「批准邊界」「設計深度」與週報關係改型，待同意後建立／處理。\n5. Raw 層、log、lint 是否寫入研究協議，仍待決策。\n\n## 參考文獻\n\n- Boris Cherny（@boris_cherny），Threads 長串，2026-12-23。https://www.threads.com/@boris_cherny/post/DhTZKwek_om\n- Simon Peyton Jones, How to Write a Great Research Paper（Microsoft Research 託管投影片）。https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/en-us-events-2013summerschool-simon-pj.pdf\n- 本知識庫：claude-code-boris-cherny、paper-introduction-contributions-peyton-jones、三個主題頁與 2026-12-18 週報。\n",
+    "created_at": "2026-12-25",
+    "updated_at": "2026-12-25",
+    "source_url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/weekly/2026-12-25-weekly-synthesis.md",
+    "parentTag": "知識管理",
+    "note_type": "synthesis",
+    "verification_status": "待查證",
+    "review_after": "2027-01-15",
+    "evidence": [
+      {
+        "claim": "Cherny 自述 95% 工作在 Projects、全部跑雲端、auto mode 全開由第二個 Claude 批准；Anthropic 內部多數 code review 與 PR 核准由 Claude 完成且品質優於人工",
+        "source_url": "https://www.threads.com/@boris_cherny/post/DhTZKwek_om",
+        "source_type": "個人實測",
+        "published_at": "2026-12-23",
+        "checked_at": "2026-12-24",
+        "verification_status": "待查證",
+        "evidence_note": "作者自述，百分比為自估，無獨立量測；auto mode 機制有官方連結佐證但未逐字核對，誤擋／漏擋率未查證。詳見 claude-code-boris-cherny 篇"
+      },
+      {
+        "claim": "Peyton Jones 主張貢獻應可反駁（refutable）、逐條標明證據章節（forward reference）",
+        "source_url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/en-us-events-2013summerschool-simon-pj.pdf",
+        "source_type": "官方文件",
+        "published_at": "",
+        "checked_at": "2026-12-25",
+        "verification_status": "已查證",
+        "evidence_note": "主張本身已對照 Microsoft Research 託管投影片原文查證；但方法無成效量測，證據等級是專家經驗法則。詳見 paper-introduction-contributions-peyton-jones 篇"
+      }
+    ],
+    "relations": [
+      {
+        "target": "topic-agent-approval-boundary",
+        "type": "related_to",
+        "reason": "週報統整本主題本週變化：判斷層（auto mode）加入批准邊界，損害上限仍由執行環境層決定"
+      },
+      {
+        "target": "topic-knowledge-management",
+        "type": "related_to",
+        "reason": "週報統整本主題本週變化：主張—證據紀律在讀、寫、存三端同構"
+      },
+      {
+        "target": "topic-ai-assisted-learning",
+        "type": "related_to",
+        "reason": "本週無新證據動到此主題，週報只報狀態；其設計深度梯度與本週驗收網結論同屬邊界設計"
+      },
+      {
+        "target": "claude-code-boris-cherny",
+        "type": "related_to",
+        "reason": "本週新增篇目之一：給目標不給步驟、verify skill、auto mode 的原始整理"
+      },
+      {
+        "target": "paper-introduction-contributions-peyton-jones",
+        "type": "related_to",
+        "reason": "本週新增篇目之一：貢獻可反駁、逐條標證據章節的原始整理"
+      }
+    ]
+  },
+  {
     "id": "claude-code-boris-cherny",
     "title": "Claude Code 創造者怎麼用 Claude Code：Boris Cherny 的 12 點（2026-12）",
     "source": "Threads",
@@ -226,7 +298,7 @@
     "url": "",
     "date": "2026-12-19",
     "summary": "主題層活文件：本知識庫的方法論主軸——LLM 維護 wiki 使知識複利，證據查證紀律使複利可信。分層架構為主題層／篇目層／來源證據層；週報從主題層提取議題；未落地的是 Raw 層、Ingest 連動更新、log 與 lint 寫入協議。",
-    "content": "# 主題：知識管理方法論\n\n## 目前結論\n\nLLM 維護 wiki 讓知識複利，證據查證紀律讓複利可信。提取方式隨規模換檔：人自己搜尋、問 Agent 讀庫合成、排程主動巡檢；篇數破百前不需要向量檢索。入庫品質（證據綁定、關係寫理由、矛盾保留）決定提取品質。主張—證據紀律在讀（Keshav 五個 C）、寫（Peyton Jones 貢獻可反駁並標證據章節）、存（本庫結構化證據）三端同構：主張必須可檢驗，證據必須可定位。\n\n## 分層架構（2026-12-19 建立）\n\n| 層 | 內容 | 維護方式 |\n| --- | --- | --- |\n| 主題層 | 每主題一份活文件：目前結論、證據梯度、未解矛盾、關鍵篇目、追蹤方向 | 入庫時連動更新；週報由此提取議題 |\n| 篇目層 | Research／Synthesis 單篇 | 依研究助理協議查證入庫 |\n| 來源證據層 | Source Note 與結構化證據 | 證據綁定來源，待查證標記 |\n\n## 未解矛盾與缺口\n\n- Raw 原始層未建：來源改版或連結失效時證據可能斷裂；repo 公開需注意版權與隱私。\n- Ingest 連動更新未成紀律：新篇入庫時舊頁與主題頁同步更新，靠人工記得。\n- log 與 lint 未寫入 research-protocol（2026-12-16 提出，未決）。\n- 關係不對稱與無入邊：矛盾關係單向、新篇無舊文連入，健檢已抓到待修。\n- 查證債：多篇 review_after 同日到期，證據多數待查證，需拆批。\n\n## 關鍵篇目\n\n- LLM Wiki（Karpathy）：讓 LLM 維護個人知識庫的方法論（llm-wiki-karpathy）\n- 用 AI 讀論文：Keshav 三遍閱讀法的 AI 修訂版（how-to-read-paper-ai-keshav）\n- 論文 Introduction 怎麼寫：貢獻要可反駁、逐條標證據（paper-introduction-contributions-peyton-jones）\n- 研究助理工作協議（research-protocol）\n- 週報 2026-12-18（2026-12-18-weekly-synthesis）\n\n## 追蹤方向\n\n- 主題層維護成本實測：入庫連動更新是否真的被執行。\n- Query 回寫：有價值問答自動提議入庫的觸發條件。\n- 篇數破百時的查詢層升級訊號與方案。\n",
+    "content": "# 主題：知識管理方法論\n\n## 目前結論\n\nLLM 維護 wiki 讓知識複利，證據查證紀律讓複利可信。提取方式隨規模換檔：人自己搜尋、問 Agent 讀庫合成、排程主動巡檢；篇數破百前不需要向量檢索。入庫品質（證據綁定、關係寫理由、矛盾保留）決定提取品質。主張—證據紀律在讀（Keshav 五個 C）、寫（Peyton Jones 貢獻可反駁並標證據章節）、存（本庫結構化證據）三端同構：主張必須可檢驗，證據必須可定位。\n\n## 分層架構（2026-12-19 建立）\n\n| 層 | 內容 | 維護方式 |\n| --- | --- | --- |\n| 主題層 | 每主題一份活文件：目前結論、證據梯度、未解矛盾、關鍵篇目、追蹤方向 | 入庫時連動更新；週報由此提取議題 |\n| 篇目層 | Research／Synthesis 單篇 | 依研究助理協議查證入庫 |\n| 來源證據層 | Source Note 與結構化證據 | 證據綁定來源，待查證標記 |\n\n## 未解矛盾與缺口\n\n- Raw 原始層未建：來源改版或連結失效時證據可能斷裂；repo 公開需注意版權與隱私。\n- Ingest 連動更新未成紀律：新篇入庫時舊頁與主題頁同步更新，靠人工記得。\n- log 與 lint 未寫入 research-protocol（2026-12-16 提出，未決）。\n- 關係不對稱與無入邊：2026-12-25 週報修復 8 條 compares_with 單向（產品與 LLM Wiki／Keshav 對照）；剩 5 條未修——指向研究助理協議（治理文件）的 2 條、2026-12-18 週報指向論文與 LLM Wiki 的 3 條，理由見該週報。contradicts 已雙向；新篇（Cherny、Peyton Jones）皆有主題頁入邊。\n- 查證債：2026-12-25 盤點 20 篇中 18 篇待查證、15 篇 review_after 同為 2027-01-15，需拆批；Peyton Jones 篇待查證卻未設 review_after。\n\n## 關鍵篇目\n\n- LLM Wiki（Karpathy）：讓 LLM 維護個人知識庫的方法論（llm-wiki-karpathy）\n- 用 AI 讀論文：Keshav 三遍閱讀法的 AI 修訂版（how-to-read-paper-ai-keshav）\n- 論文 Introduction 怎麼寫：貢獻要可反駁、逐條標證據（paper-introduction-contributions-peyton-jones）\n- 研究助理工作協議（research-protocol）\n- 週報 2026-12-18（2026-12-18-weekly-synthesis）\n\n## 追蹤方向\n\n- 主題層維護成本實測：入庫連動更新是否真的被執行。\n- Query 回寫：有價值問答自動提議入庫的觸發條件。\n- 篇數破百時的查詢層升級訊號與方案。\n",
     "created_at": "2026-12-19",
     "updated_at": "2026-12-25",
     "source_url": "",
@@ -264,6 +336,11 @@
         "target": "paper-introduction-contributions-peyton-jones",
         "type": "related_to",
         "reason": "寫作端的主張—證據紀律：貢獻可反駁、逐條標證據章節，與本庫結構化證據同構"
+      },
+      {
+        "target": "2026-12-25-weekly-synthesis",
+        "type": "related_to",
+        "reason": "2026-12-25 週報統整本主題本週變化：主張—證據紀律在讀、寫、存三端同構"
       }
     ]
   },
@@ -330,10 +407,10 @@
     "author": "進財",
     "url": "",
     "date": "2026-12-19",
-    "summary": "主題層活文件：個人 Agent 的核心設計問題是批准邊界——能力給滿、出口逐個批准。四家產品（Muse、Duet、Dot、Grok Bot）治理方式不同，sandbox 補上資料殘留層；未解的是 taint、身分綁定與簽名收據。",
-    "content": "# 主題：Agent 批准邊界\n\n## 目前結論\n\n個人 Agent 的競爭不在能力，在批准邊界設計：自主到哪一步、什麼動作要人批准、批准後資料流向哪。三層問題——隔離（跑壞主機）、批准（連去哪／做什麼）、資料流向（taint）——前兩層已有成熟做法，第三層仍靠使用者自律。2026-12-24 新增判斷層證據：Claude Code 的 auto mode 把批准者換成第二個模型（Cherny 自述全開使用），批准疲勞可解，但誤判的損害上限仍由執行環境層決定，兩層互補而非替代。\n\n## 各家做法對照\n\n| 產品 | 治理方式 | 邊界特點 |\n| --- | --- | --- |\n| Muse（Meta） | 批准卡 | 消費級日常任務，逐動作批准 |\n| Claude Duet（Anthropic） | 主動巡檢＋晨報 | 單 Agent 主動找事，設定成本低 |\n| Dot（OpenAI） | standing brief＋Custom Rules | 長期目標授權，規則先行 |\n| Grok Bot（xAI） | 多 Bot 分工 | 責任邊界切分，組裝自由度高 |\n| Datasette Agent × Sprites | 每對話一台離線 microVM＋hostname 白名單 | 執行環境層出口批准 |\n| Claude Code auto mode | 第二個模型（classifier）審查工具呼叫放行 | 判斷層批准，誤擋可教、誤判損害靠隔離層兜底 |\n\n## 未解矛盾與缺口\n\n- 資料殘留（taint）：資料進 sandbox 後磁碟殘留，之後批准連外可能暴露；缺不可逆 taint lock。\n- 身分綁定：靠 org API token，非可攜 Agent DID，跨系統授權來源不可驗證。\n- 缺簽名執行收據，稽核只能信任平台日誌。\n- 四家產品資訊皆待查證，review_after 2027-01-15 同日到期，需拆批查證。\n\n## 關鍵篇目\n\n- Muse／Claude Duet／Dot／Grok Bot 四篇整理與教學（ai-agent-muse 等）\n- Agent Sandbox 設計：Datasette Agent × Fly Sprites 2.0 與邊界缺口（ai-agent-sandbox-sprites）\n- Claude Code 創造者怎麼用 Claude Code：Boris Cherny 的 12 點（claude-code-boris-cherny）\n\n## 追蹤方向\n\n- taint lock 與簽名收據的實作案例。\n- 網路層身分治理（Tailscale device approval／tag／grants）與 sandbox 的接合。\n- 批准疲勞：批准卡太頻繁時使用者盲按的實證；auto mode 誤擋／漏擋率數據（Cherny 串文未給，待查證）。\n",
+    "summary": "主題層活文件：個人 Agent 的核心設計問題是批准邊界——能力給滿、出口逐個批准。四家產品治理方式不同，sandbox 補上執行環境層，Cherny 的 auto mode 補上判斷層（第二個模型批准）；未解的是 taint、身分綁定、簽名收據與 auto mode 誤擋／漏擋率。",
+    "content": "# 主題：Agent 批准邊界\n\n## 目前結論\n\n個人 Agent 的競爭不在能力，在批准邊界設計：自主到哪一步、什麼動作要人批准、批准後資料流向哪。三層問題——隔離（跑壞主機）、批准（連去哪／做什麼）、資料流向（taint）——前兩層已有成熟做法，第三層仍靠使用者自律。2026-12-24 新增判斷層證據：Claude Code 的 auto mode 把批准者換成第二個模型（Cherny 自述全開使用），批准疲勞可解，但誤判的損害上限仍由執行環境層決定，兩層互補而非替代。\n\n## 各家做法對照\n\n| 產品 | 治理方式 | 邊界特點 |\n| --- | --- | --- |\n| Muse（Meta） | 批准卡 | 消費級日常任務，逐動作批准 |\n| Claude Duet（Anthropic） | 主動巡檢＋晨報 | 單 Agent 主動找事，設定成本低 |\n| Dot（OpenAI） | standing brief＋Custom Rules | 長期目標授權，規則先行 |\n| Grok Bot（xAI） | 多 Bot 分工 | 責任邊界切分，組裝自由度高 |\n| Datasette Agent × Sprites | 每對話一台離線 microVM＋hostname 白名單 | 執行環境層出口批准 |\n| Claude Code auto mode | 第二個模型（classifier）審查工具呼叫放行 | 判斷層批准，誤擋可教、誤判損害靠隔離層兜底 |\n\n## 未解矛盾與缺口\n\n- 資料殘留（taint）：資料進 sandbox 後磁碟殘留，之後批准連外可能暴露；缺不可逆 taint lock。\n- 身分綁定：靠 org API token，非可攜 Agent DID，跨系統授權來源不可驗證。\n- 缺簽名執行收據，稽核只能信任平台日誌。\n- 四家產品資訊皆待查證，review_after 2027-01-15 同日到期，需拆批查證。\n- auto mode 誤擋／漏擋率無數據（Cherny 自述、留言承認誤擋在修），判斷層可信度尚無量測。\n\n## 關鍵篇目\n\n- Muse／Claude Duet／Dot／Grok Bot 四篇整理與教學（ai-agent-muse 等）\n- Agent Sandbox 設計：Datasette Agent × Fly Sprites 2.0 與邊界缺口（ai-agent-sandbox-sprites）\n- Claude Code 創造者怎麼用 Claude Code：Boris Cherny 的 12 點（claude-code-boris-cherny）\n\n## 追蹤方向\n\n- taint lock 與簽名收據的實作案例。\n- 網路層身分治理（Tailscale device approval／tag／grants）與 sandbox 的接合。\n- 批准疲勞：批准卡太頻繁時使用者盲按的實證；auto mode 誤擋／漏擋率數據（Cherny 串文未給，待查證）。\n- 驗收網與放手程度（2026-12-25 週報）：verify skill／CI 等自動驗收越完整，規格越可高層次；無自動驗收的場景（介面、內容正確性）規格粒度不能照搬 Cherny 做法，待實測對照。\n",
     "created_at": "2026-12-19",
-    "updated_at": "2026-12-24",
+    "updated_at": "2026-12-25",
     "source_url": "",
     "parentTag": "AI Agent",
     "note_type": "synthesis",
@@ -369,6 +446,11 @@
         "target": "claude-code-boris-cherny",
         "type": "related_to",
         "reason": "判斷層：auto mode 由第二個模型批准，批准疲勞的解法與其損害上限問題"
+      },
+      {
+        "target": "2026-12-25-weekly-synthesis",
+        "type": "related_to",
+        "reason": "2026-12-25 週報統整本主題本週變化：判斷層加入後，驗收網決定放手程度"
       }
     ]
   },
@@ -782,7 +864,7 @@
     "summary": "Karpathy 2026 年 4 月提出的 LLM Wiki 模式：不用 RAG 每次重新檢索，而是讓 LLM 把知識編譯一次、持續維護成結構化 Markdown wiki；三層架構（Raw／Wiki／Schema）與三個操作（Ingest／Query／Lint），並對照本知識庫可借的做法。",
     "content": "# LLM Wiki（Karpathy）：讓 LLM 維護個人知識庫的方法論\n\n## 摘要\n\nLLM Wiki 是 Andrej Karpathy 於 2026 年 4 月提出的一種個人知識庫模式（pattern），不是產品。他先在 X 發文表示，自己把大量 token 用在建立個人知識庫而非寫程式，兩天後發布一份 GitHub Gist「idea file」，讓讀者把文件貼給自己的 LLM Agent（Claude Code、Codex 等），由 Agent 依其領域實例化。核心主張：不要用 RAG 在每次查詢時從原始文件重新拼湊知識，而是讓 LLM 增量建立並持續維護一個結構化、互相連結的 Markdown wiki，知識編譯一次、持續更新、反覆複用。社群在一週內出現多個實作與 skill 套件。\n\n## 背景\n\n傳統個人知識庫的死因通常不是工具，而是維護成本：人類蒐集容易、整理困難，摘要、交叉引用、歸檔這類雜務沒人想做，庫就逐漸荒廢。RAG 路線繞開整理問題，查詢時即時檢索原始文件，但每次查詢都要重新發現知識，跨文件的合成、矛盾標記、脈絡累積都不存在。\n\nKarpathy 的觀察是：LLM 恰好擅長這種簿記工作。他用編譯器比喻——原始文件是原始碼，LLM 是編譯器，wiki 是編譯產物；查詢是執行，Lint 是測試。他的名言是「Obsidian 是 IDE，LLM 是程式設計師，wiki 是 codebase」。據轉述，他單一研究主題的 wiki 已成長到約 100 篇文章、40 萬字，幾乎非本人直接撰寫（作者自述，待查證）。\n\n## 相關工作（Related Work）\n\n- **RAG**：查詢時檢索原始文件片段再生成答案。優點是零整理成本；缺點是知識不累積、跨文件合成弱、每次查詢重做工。\n- **一般收藏／筆記工具**：保存連結與標籤，檢索靠關鍵字，缺乏統整與交叉引用維護。\n- **本知識庫**：Markdown 為正式來源、AGENTS.md 治理、分層筆記（Source／Research／Synthesis）、結構化證據與查證狀態、relations 關聯、validate 驗證、晨報與週五 Synthesis。與 LLM Wiki 同屬「LLM 維護知識」路線，但多了證據分級與公開部署。\n\n## 作法\n\n### 三層架構\n\n| 層 | 內容 | 誰負責 |\n| --- | --- | --- |\n| Raw sources | 蒐集的文章、論文、圖片、資料 | 人類放入，LLM 只讀、永不修改，是事實來源 |\n| Wiki | LLM 生成的 Markdown：摘要、實體頁、概念頁、比較、總覽、合成、index、log | LLM 全權維護，人類閱讀 |\n| Schema | CLAUDE.md／AGENTS.md：結構、慣例、Ingest／Query／Lint 工作流程 | 人類與 LLM 共同制定演進 |\n\n### 三個操作\n\n1. **Ingest**：新來源放入 raw 後，LLM 讀取、寫摘要頁，並連動更新約 10–15 個相關 wiki 頁：補交叉連結、標記矛盾、必要時建新概念頁，更新 index.md 與 log.md。\n2. **Query**：對 wiki 提問，LLM 先讀 index 找相關頁，再合成附引用的答案；好的問答結果應回寫進 wiki，而非消失在聊天中。\n3. **Lint**：定期健檢——找矛盾、孤兒頁、過時主張、缺失連結與可補的研究缺口。\n\n### 工具選擇\n\n純 Markdown 加 git 版控，Obsidian 當檢視器，Claude Code 等 Agent 當維護者。index 檔案在約 100 個來源、數百頁規模內足夠，不需要向量資料庫；圖片的內嵌閱讀是已知不便之處。\n\n## 實證案例\n\n- **Karpathy 本人**：用了什麼——LLM Agent 維護研究主題 wiki；怎麼用——蒐集來源、提問、看 wiki 成長，自己幾乎不直接寫；效果——據轉述約 100 篇、40 萬字（自述，待查證）。問題：規模與品質無法獨立驗證。\n- **社群實作**：用了什麼——一週內出現 llmwiki、obsidian-wiki 等實作與 Claude Code skill 套件；怎麼用——把 idea file 貼給 Agent 實例化；效果——模式快速擴散，顯示「貼給 Agent 就能落地」是其傳播關鍵。問題：各實作品質不一，無統一評測。\n- **中文圈實作（kiwi-walk）**：用了什麼——Obsidian 加 Claude Code skills；怎麼用——以生活域為頂層、Inbox 解耦放入與分類、hooks 把規則變成硬約束；效果——跑半年後 skills 收斂成管線。問題：個人經驗，效果屬自述。\n\n## 討論\n\n好處有三。第一，知識複利：整理一次、反覆複用，交叉引用與矛盾標記在 Ingest 時就完成，查詢讀的是成品。第二，維護成本趨近於零：系統能活取決於維護成本，而非架構優雅程度。第三，無鎖定：純 Markdown 加 git，十年後仍可讀。\n\n限制也明確。第一，品質押在 LLM 的整理紀律上：LLM 會自信地寫錯、抹平矛盾、生成無出處的連結；原版沒有證據分級，規模大了之後難以分辨哪句可信。第二，index 做法只適用個人／團隊小規模。第三，圖片處理不便。第四，它是抽象 idea file，結構與工具需自行設計。\n\n### 對照本知識庫可借的做法\n\n本知識庫已有 Schema 層（AGENTS.md＋研究助理協議）、Wiki 層（docs/ Markdown）、Lint（validate＋Actions）、Synthesis（週五週報）與 relations，且多了證據分級。可借者按價值排序：\n\n1. **Raw 層**：原始來源不可變保存，避免來源改版或連結失效後證據斷裂；因 repo 公開，須注意版權與隱私，只存擷取或私人來源不入庫。\n2. **Ingest 連動更新紀律**：入庫時檢查 relations 鄰居，舊頁受影響同步更新並在 commit 說明。\n3. **知識健檢 Lint**：在格式驗證之外，定期查矛盾、孤兒頁、過時主張，配合 review_after 到期。\n4. **Query 回寫**：有價值的問答整理主動提議入庫，不消失在聊天中。\n5. **index／log**：人讀目錄與知識成長流水，可由索引生成程式順便產出，週報兼任 log。\n\n## 結論\n\nLLM Wiki 證明了「LLM 維護 wiki」模式可行且會複利，其傳播力來自 idea file 的低落地門檻。但可信度需要額外紀律：本知識庫的證據結構、查證狀態與驗證流程正好補上原版的缺口；反過來，Raw 層、Ingest 連動更新與知識健檢是本知識庫值得吸收的三項。\n\n## 參考文獻\n\n- Karpathy, A. LLM Wiki idea file（GitHub Gist）：https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f\n- How to Build Karpathy's LLM Wiki: The Complete Guide to AI-Maintained Knowledge Bases：https://wiki.raymondsapida.com/bookmarks/2298\n- Andrej Karpathy's LLM Wiki: Create your own knowledge base（DEV Community）：https://dev.to/urvvil/andrej-karpathys-llm-wiki-create-your-own-knowledge-base-5dij\n- LLM Wiki 知識庫架構（kiwi-walk）：https://kiwi-walk.com/blogs/engineer/llm-wiki-architecture-blog/\n- Karpathy's LLM Wiki: Structure, Workflow & Limits（JAY Project）：https://jay-project.kr/en/blog/karpathy-llm-wiki-explained\n",
     "created_at": "2026-12-15",
-    "updated_at": "2026-12-15",
+    "updated_at": "2026-12-25",
     "source_url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
     "parentTag": "知識管理",
     "note_type": "research",
@@ -827,6 +909,11 @@
         "target": "welcome",
         "type": "related_to",
         "reason": "同屬知識管理主題：welcome 說明本知識庫用法，本文提供外部方法論對照與可借做法"
+      },
+      {
+        "target": "how-to-read-paper-ai-keshav",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：LLM Wiki 增量維護知識庫，Keshav 第三遍 nuggets 累積個人研究本體論；差別在 Keshav 強調只委派可檢查之事"
       }
     ]
   },
@@ -964,7 +1051,7 @@
     "summary": "Meta 的個人 AI agent：用雲端電腦、瀏覽器與連結服務實際把事情做完，重要動作先批准。",
     "content": "# Muse（Meta）個人 AI Agent：背景、相關工作與使用方法\n\n> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。本文整理公開資料，方案與功能請以官方頁面為準。\n\n## 摘要\n\nMuse 是 Meta 推出的個人 AI agent。與以問答為主的聊天機器人不同，Muse 的設計目標是「把事情做完」：它擁有雲端電腦與瀏覽器，可連結使用者的郵件、日曆、社群與工作服務，在批准機制下執行寄信、排程、研究、購物與文件製作等任務。本文整理 Muse 的背景、與其他個人 agent 的關係、實際使用作法，並討論其適用情境與限制。\n\n**關鍵詞**：Muse、Meta、個人 AI agent、任務自動化、批准機制\n\n![Muse from Meta App 介面](https://vashgolos.net/photo/ai/88839_0.jpg)\n\n*圖 1：Muse from Meta App。圖片來源：[vashgolos.net](https://vashgolos.net/news/88839)。*\n\n## 1. 背景\n\n### 1.1 從聊天機器人到個人 agent\n\n傳統聊天機器人的互動模式是「使用者提問、模型回答」，執行權仍在使用者手上。個人 agent 則進一步取得工具與環境：它能開啟瀏覽器、操作連結服務、保存記憶，並在使用者離線時持續工作。2026 年下半年，Meta、OpenAI、Anthropic 與 xAI 先後推出此類產品，顯示競爭焦點已從模型能力轉向「代理執行」與「信任治理」。\n\n### 1.2 Muse 的定位\n\nMuse 於 2026 年 9 月推出，定位為面向一般使用者的個人 agent，並於 12 月在台灣等市場提供服務。使用者可用 Meta 帳號登入，替 agent 命名與設定個性。Meta 的區分是：Meta AI 負責回答與查資訊，Muse 負責完成任務。\n\n### 1.3 核心設計\n\n- **專屬雲端電腦**：每個使用者有自己的虛擬電腦與瀏覽器，可執行多步驟工作。\n- **連結服務（connectors）**：連結 Gmail、日曆、GitHub 等服務後，agent 才能讀取與操作對應資料。\n- **記憶與個人化**：記住偏好、關係與長期目標，減少重複說明。\n- **批准機制**：寄送、購買、刪除等重要動作先請使用者確認。\n\n![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)\n\n*圖 2：四大個人 AI Agent 定位比較（進財繪製）。*\n\n## 2. 相關工作（Related Work）\n\n### 2.1 OpenAI Dot\n\nDot 內建於 ChatGPT，強調長期目標與 standing brief，並以 Custom Rules 治理自主權。相較之下，Muse 更強調日常事務與 Meta 生態系整合，並提供免費方案降低進入門檻。\n\n### 2.2 Anthropic Claude Duet\n\nDuet 強調主動巡檢與晨間簡報，先準備工作再請使用者批准。Muse 則同時涵蓋生活事務與工作任務，互動入口包含 App、網頁與訊息平台。\n\n### 2.3 xAI Grok Bot\n\nGrok Bot 採用多 Bot 架構，每個 Bot 負責單一職責，共用一台雲端電腦。Muse 則以單一個人 agent 為中心，強調記憶連續性與個人化關係。\n\n### 2.4 小結\n\n四者共享「雲端電腦＋連結服務＋批准機制」的基本架構，差異主要在入口生態系、自主程度與目標使用者。Muse 的差異化在於消費端定位與免費起步。\n\n## 3. 作法（使用方法）\n\n### 3.1 初始設定\n\n1. 下載 Muse App 或開啟 muse.ai，用 Meta 帳號登入。\n2. 替 agent 命名、設定個性，說明你的工作、偏好與長期目標。\n3. 先連結一個最需要的服務，例如 Gmail；權限從最小範圍開始。\n\n### 3.2 任務委派原則\n\n給目標，不給步驟。一個好的委派包含四個要素：\n\n- **目標**：想要的結果是什麼。\n- **範圍**：可以看哪些資料、不要碰哪些。\n- **完成標準**：交付格式與品質要求。\n- **批准界線**：哪些動作必須先問。\n\n範例：「整理我過去 24 小時的重要郵件，列出需要回覆的與帳單到期日，不要寄出任何信。」\n\n### 3.3 進階應用\n\n- **收件匣治理**：先分析分類與數量，確認範圍後再封存促銷、舊通知等低價值郵件。\n- **排程工作**：把重複任務變成每日晨間簡報或每週回顧。\n- **知識管理**：貼上文章或 Threads 貼文，由 agent 摘要、分類、打標籤並更新網站。\n- **開發協作**：讀寫 GitHub repo、建立網站、修正問題並部署。\n\n![Muse 工作流程](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/muse-workflow.svg)\n\n*圖 3：Muse 從目標委派到批准交付的工作流程（進財繪製）。*\n\n## 4. 實證案例：誰用了、怎麼用、效果如何\n\n以下案例來自公開的實測報導，呈現方式統一為「使用者／情境 → 怎麼用 → 效果與問題」。\n\n### 4.1 Daniel Howley（Yahoo Finance 科技編輯）：搬家與日常協調\n\n- **怎麼用**：把搬家需求交給 Muse，請它聯絡當地搬家公司取得報價；另外請它規劃約會晚餐，並操作 Yahoo Fantasy Football 帳號調整陣容。\n- **效果**：Muse 聯絡了 4 家搬家公司，其中 2 家約 2 分鐘內回電，其餘以郵件回覆；約會餐廳透過 OpenTable 成功訂位；Fantasy Football 成功提出 waiver claim 並在通過後換上先發。\n- **解讀**：協調型任務（聯絡、比價、訂位、跨服務操作）是 Muse 表現最穩定的類型。\n\n### 4.2 Lisa Eadicicco（CNN）：搬家週與旅行規劃\n\n- **怎麼用**：請 Muse 製作搬家打包計畫、寄信給朋友討論 Cape May 旅行，並把朋友回覆的餐廳建議整理成文件。\n- **效果**：產出逐日打包排程；朋友的餐廳清單被整理成附替代選項的 Google Doc；週五約會晚餐也成功訂位。\n- **解讀**：把「郵件往返 → 文件整理」的鏈路自動化，是明顯省時點。\n\n### 4.3 WSJ 記者一週實測：帳單、購物與托育預約\n\n- **怎麼用**：連結收件匣與日曆後，Muse 主動找出未付帳單；記者請它尋找兒童腳踏車座椅雨披的美國零售商、在 Facebook Marketplace 找白噪音機，並操作複雜的托育預約平台。\n- **效果**：找到被遺忘的牙醫帳單；雨披找到加州替代品並載入結帳頁，付款前停下請使用者處理；Marketplace 找到附近便宜選項並草擬取貨訊息；托育預約在記者吃午餐時完成，並主動提議加入 Google Calendar。\n- **問題**：詢問健身房推薦優惠時，給了完全不同海岸、不同健身房的促銷，顯示事實核查仍不可省。\n\n### 4.4 Jason Aten（Inc. 專欄作者）：權限風險案例\n\n- **怎麼用**：作者拒絕給 Muse 存取 Messages。\n- **效果／問題**：據其報導，Mac App 後來仍同步了超過 187,000 列訊息紀錄。Meta 說明讀取 Messages 需要 macOS Full Disk Access 且 connector 開啟。\n- **解讀**：連結服務與系統權限的邊界必須逐項確認，這是導入個人 agent 最重要的治理課題。\n\n### 4.5 案例小結\n\n| 任務類型 | 表現 | 代表案例 |\n| --- | --- | --- |\n| 聯絡、比價、訂位 | 穩定 | Howley 搬家報價、約會訂位 |\n| 規劃與文件整理 | 穩定 | Eadicicco 打包計畫、旅行文件 |\n| 購物結帳 | 可行但需批准 | WSJ 雨披、Marketplace |\n| 事實型查詢 | 需驗證 | WSJ 健身房優惠錯誤 |\n| 權限邊界 | 需治理 | Aten Messages 同步爭議 |\n\n## 5. 討論\n\n### 5.1 優勢\n\n免費起步、入口多元、能處理生活與工作混合任務，是 Muse 的主要優勢。批准機制與活動紀錄有助於建立信任。\n\n### 5.2 限制與風險\n\n- 連結服務越多，權限與隱私風險越高，應採最小權限原則。\n- 公開 repo 或公開網頁中的內容任何人都看得到，私人資料不可放入。\n- agent 可能誤判重要性或產生錯誤，金額、日期、收件人等關鍵資訊仍需驗證。\n\n## 6. 結論\n\nMuse 代表個人 agent 從「回答」走向「執行」的消費端方案。有效使用它的關鍵不在提示詞技巧，而在清楚的目標、適當的連結範圍與批准界線。建議從單一低風險任務開始，逐步擴大到排程與長期目標。\n\n## 參考文獻\n\n- https://www.vista.tw/en/blog/meta-muse-ai-agent-taiwan-guide\n- https://aifieldreport.com/stories/meta-muse-getting-started\n- https://neatread.net/your-next-ai-assistant-duet-vs-dots-vs-muse-vs-grok\n- https://dev.to/beatapi/meta-muse-in-13-real-world-tests-what-to-delegate-what-to-verify-3hlh\n- https://www.wsj.com/tech/personal-tech/meta-muse-ai-agent-review-ab956101\n- https://agentmsgr.com/blog/meta-muse-review/\n",
     "created_at": "2026-12-14",
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-25",
     "source_url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/muse.md",
     "parentTag": "Meta",
     "note_type": "research",
@@ -1000,6 +1087,16 @@
         "target": "ai-agent-dot",
         "type": "compares_with",
         "reason": "兩者皆以長期目標與批准機制治理自主權，入口生態系不同（Meta App 對 ChatGPT）"
+      },
+      {
+        "target": "ai-agent-sandbox-sprites",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：Muse 以批准卡治理自主行動，sandbox 補上批准之後的資料殘留（taint）層"
+      },
+      {
+        "target": "generative-ai-guardrails-learning-pnas",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：批准卡是產品版出口設限，PNAS 的 Tutor 護欄是學習版批准卡，能力給滿但出口設限"
       }
     ]
   },
@@ -1020,7 +1117,7 @@
     "summary": "xAI 的多 Bot 隊友系統：每個 Bot 一個職責，共用雲端電腦，以 Skill 與 Routine 自動化重複工作。",
     "content": "# Grok Bot（xAI）多 Agent 隊友系統：背景、相關工作與使用方法\n\n> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。Grok Bot 與 Grok 聊天 App 是不同產品；方案與功能請以官方文件為準。\n\n## 摘要\n\nGrok Bot 是 xAI 推出的 AI 隊友系統。使用者可建立多個有名、有職責、有記憶的 Bots，它們共用一台持久的雲端電腦，具備瀏覽器、終端機與檔案系統，即使使用者關上筆電也能持續工作。本文整理 Grok Bot 的背景、與其他個人 agent 的差異、以 Skill 與 Routine 為核心的作法，並討論多 agent 治理議題。\n\n**關鍵詞**：Grok Bot、xAI、多 agent、Skill、Routine、工作流程自動化\n\n![Grok Bot 介紹圖](https://cdn.maily.so/du/trendium.ai/202608/1787221851602236.png)\n\n*圖 1：Grok Bot 介紹圖。圖片來源：[Trendium AI 電子報](https://maily.so/trendium.ai/posts/wdr9q649olx)。*\n\n## 1. 背景\n\n### 1.1 問題：單一 agent 的職責過載\n\n當單一 agent 同時負責郵件、研究、開發與營運時，記憶與指令容易互相干擾，品質難以穩定。多 agent 分工的思路是：每個 agent 只負責一件事，透過交接協作，如同小型團隊。\n\n### 1.2 Grok Bot 的推出\n\nGrok Bot 於 2026 年 8 月進入 beta，11 月推出 1.0。它與 Grok 聊天 App 是不同產品：前者是能實際執行工作的隊友系統，後者是問答型聊天。使用者從 x.ai/bot 下載 App，登入後建立 Bots，並連結需要的 apps。\n\n### 1.3 核心設計\n\n- **一 Bot 一職責**：每個 Bot 有名稱、任務、對話與記憶。\n- **共用雲端電腦**：所有 Bots 共用瀏覽器、終端機、檔案與登入狀態。\n- **Skill**：把做事方法存成可重用技能，供所有 Bots 使用。\n- **Routine**：以排程或事件觸發自動執行。\n- **批准機制**：寄送、發布、付款、刪除等風險動作先請使用者批准。\n\n![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)\n\n*圖 2：四大個人 AI Agent 定位比較（進財繪製）。*\n\n## 2. 相關工作（Related Work）\n\n### 2.1 Meta Muse\n\nMuse 以單一全能個人 agent 為中心，強調生活與工作混合任務。Grok Bot 則把能力拆給多個專職 Bots，適合自行設計流程的進階使用者。\n\n### 2.2 OpenAI Dot\n\nDot 以 standing brief 與 Custom Rules 治理單一 agent 的長期責任。Grok Bot 的治理單位是 Bot 本身：用職責邊界取代部分規則。\n\n### 2.3 Anthropic Claude Duet\n\nDuet 強調主動巡檢與晨間簡報，降低設定成本。Grok Bot 則提供更高的組裝自由度，但需要使用者投入流程設計。\n\n### 2.4 小結\n\nGrok Bot 的差異化在於編排（orchestration）：它販售的不是單一助手，而是一套組建 agent 團隊的基礎設施。\n\n## 3. 作法（使用方法）\n\n### 3.1 初始設定\n\n1. 從 x.ai/bot 下載桌面或手機 App，登入並確認方案包含 Grok Bot。\n2. 建立第一個 Bot，命名並定義單一職責。\n3. 先連結任務需要的 apps；沒有 connector 的網站，再用瀏覽器操作，登入與驗證由使用者接手。\n\n### 3.2 定義 Bot 職責\n\n第一則訊息應包含：目標、來源、輸出格式、禁止事項與批准界線。\n\n```text\n你是我的收件匣整理 Bot。\n目標：每天找出需要我處理的郵件。\n來源：Gmail 與 Google Calendar。\n格式：先列緊急事項，再列待回覆草稿，最後列可封存清單。\n界線：不要寄信、不要取消訂閱、不要刪除；任何對外動作先問我。\n如果來源缺失或資料過期，告訴我，不要猜測。\n```\n\n### 3.3 從任務到自動化\n\n1. **Chat**：先用對話把任務做對一次。\n2. **Skill**：把成功流程存成技能，固定方法。\n3. **Routine**：設定排程或事件觸發，讓它自動重複。\n4. **擴編**：當新職責出現時，再建立新 Bot 並定義交接方式。\n\n![Grok Bot 團隊架構](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/grok-team.svg)\n\n*圖 3：Grok Bot 多 Bot 分工、Skill 與 Routine 架構（進財繪製）。*\n\n## 4. 實證案例：誰用了、怎麼用、效果如何\n\n### 4.1 Yuval（創業者）：用對話建置完整 Email CRM\n\n- **怎麼用**：連結 GitHub、Vercel、Gmail 與 Google Calendar，以連續對話要求 Grok Bot 建置業務用 email CRM，分四階段推進。\n- **效果**：第一階段匯入業務 Gmail 全部歷史，找到 4,518 個對話、12,604 封郵件，移除 9,102 封重複郵件，建置並託管應用程式，每 30 分鐘同步新郵件。第二階段學習作者語氣產生草稿，加入一鍵批准佇列；當草稿出現範本括號被使用者指出後，Bot 修改規則，凡含範本文字的草稿一律重寫。後續接上 PayPal，並把自動寄送鎖定到「先證明可靠」為止。另完成網站 SEO 與 AI 搜尋基礎設定，並運行每日晨間簡報與每週三次新聞貼文 routine。\n- **解讀**：能寫程式、部署並持續迭代，是 Grok Bot 與純聊天助手的根本差異；評測給予 10／10。\n\n### 4.2 Starkslab 作者：14 天把每週行政時間從 9 小時 40 分降到 2 小時 5 分\n\n- **怎麼用**：先記錄一週生活行政耗時（電話等待、收件匣、帳務、補貨、訂旅行共 9 小時 40 分），再建立名為 Errands 的 Bot，定義每週職責：列出拖延的電話、監看帳單與續訂、維護補貨清單與價格上限、每月處理資料仲介退出申請；電話、付款與註冊需批准，週五彙報。\n- **效果**：第一天整理三週收件匣，找出 11 件需處理事項（4 帳單、3 續訂、2 配送問題、2 表單），改以每天早上處理 3 件的節奏推進。拖延兩週的旅行在給定日期與預算後，航班、飯店與租車以一份計畫回傳，一次批准完成。補貨清單在降價時主動通知。兩週後同類行政工作降至 2 小時 5 分。\n- **解讀**：「給職責而非任務清單」加上週報節奏，是效果的關鍵設計。\n\n### 4.3 Do Not Churn 作者：4 個 Bots 分工兩週\n\n- **怎麼用**：建立 4 個專職 Bots：CFO 財務 Bot 每月詢問實際使用的訂閱並代為爭取退款；Research Bot 每天三次彙整追蹤對象的貼文；Odysseus 負責旅行後勤與夫妻雙方日曆同步；另有日常營運 Bot。\n- **效果**：作者以八年管理客服團隊的經驗評估，認為分工模式如同雇用員工：命名、給角色、連結 apps、示範一次、排程執行。用「Teach a task」錄製自己操作瀏覽器的過程，可轉成可重用 skill。\n- **問題**：Routine 每次喚醒都消耗額度，即使無事可做；15 分鐘一次的 routine 一天執行 96 次，成本需管理。\n- **解讀**：多 Bot 分工適合行政量大的人，但排程頻率要與額度一起設計。\n\n### 4.4 Casper（Deeprooted AI）：電話、購物、隱私與影片剪輯\n\n- **怎麼用**：以 chief-of-staff Bot 處理訂位與購物，安裝社群分享的隱私 Bots（Call List Remover、Privacy Scrubber）自動處理 people-search 網站退出，並以自製 HyperBot 剪輯短影片。\n- **效果**：以一則手機訊息完成日曆同步、提醒與 OpenTable 訂位；購物自動帶入 Vault 地址並在付款前要求批准；隱私 Bots 以每月 routine 重新檢查。\n- **問題**：Amazon 封鎖 AI agent；30 美元方案用量吃緊，影片剪輯消耗 200 美元方案約 6–8% 週用量；Apple App 直接自動化有同步限制。\n- **解讀**：能力邊界主要來自網站封鎖與用量成本，而非任務理解。\n\n### 4.5 案例小結\n\n| 任務類型 | 表現 | 代表案例 |\n| --- | --- | --- |\n| 建置與部署軟體 | 強 | Yuval Email CRM 四階段 |\n| 生活行政自動化 | 強 | Starkslab 每週省約 7.5 小時 |\n| 多 Bot 分工 | 強 | Do Not Churn 4 Bots |\n| 購物 | 受網站封鎖限制 | Amazon 封鎖 |\n| 高頻 routine | 成本需管理 | 15 分鐘一次＝一天 96 次 |\n\n## 5. 討論\n\n### 5.1 優勢\n\n分工使記憶與品質可累積；Skill 與 Routine 把一次性成功轉化為長期自動化；終端機與檔案系統支援開發與營運場景。\n\n### 5.2 限制與風險\n\n- 所有 Bots 共用同一台電腦與登入狀態，權限規劃需謹慎。\n- 沒有免費方案時，需先確認訂閱內容與用量限制。\n- 批准請求可能有時效，長時間離線會使任務停在等待狀態。\n- Bot 數量增加後，需要命名與職責治理，避免重複與衝突。\n\n## 6. 結論\n\nGrok Bot 代表個人 agent 的「團隊化」路線：以分工、技能與排程取代單一全能助手。它最適合願意投入流程設計、希望自動化大量重複工作的進階使用者。導入建議從單一 Bot 與單一 Routine 開始，驗證後再擴編。\n\n## 參考文獻\n\n- https://thegrokbotguide.com/how-to-use-grok-bot/\n- https://agentmsgr.com/blog/how-to-use-grok-bot/\n- https://grokbotguide.help/guides/how-to-use-grok-bot/\n- https://yuvalgg.com/reviews/grok-bot-review\n- https://starkslab.com/grok-bot/how-i-got-a-day-of-my-week-back-in-14-days-using-grok-bot-2129562168836210688\n- https://www.donotchurn.com/p/running-my-admin-on-grok-bot\n",
     "created_at": "2026-12-14",
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-25",
     "source_url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/grok-bot.md",
     "parentTag": "xAI",
     "note_type": "research",
@@ -1045,6 +1142,18 @@
         "verification_status": "待查證",
         "evidence_note": "前後對照自述，無對照組，效果僅供參考。來源發布日期未確認，補齊前維持待查證。"
       }
+    ],
+    "relations": [
+      {
+        "target": "ai-agent-duet",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：Grok Bot 以多 Bot 職責邊界換組裝自由度，Duet 以單一 agent 主動巡檢降低設定成本"
+      },
+      {
+        "target": "ai-agent-dot",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：Grok Bot 用職責邊界治理多個 Bots，Dot 用 standing brief 與 Custom Rules 治理單一 agent"
+      }
     ]
   },
   {
@@ -1064,7 +1173,7 @@
     "summary": "Anthropic 的主動式工作 agent：定期巡檢郵件與日曆、送晨間簡報、先準備工作再請你批准。",
     "content": "# Claude Duet（Anthropic）主動式工作 Agent：背景、相關工作與使用方法\n\n> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。Duet 於 2026 年 12 月 10 日離開 research preview，方案與地區請以官方頁面為準。\n\n## 摘要\n\nClaude Duet 是 Anthropic 推出的主動式工作 agent。不同於等待指令的聊天介面，Duet 會定期檢查連結的郵件、日曆與工作工具，每天早上送出簡報，主動指出需要注意的事項，並在自己的雲端電腦上先完成準備工作。本文整理 Duet 的背景、與其他個人 agent 的差異、導入作法，並討論其限制。\n\n**關鍵詞**：Claude Duet、Anthropic、主動式 agent、晨間簡報、工作自動化\n\n![Claude Duet 晨間簡報示意](https://www.eesel.ai/_next/image?url=https%3A%2F%2Fwmeojibgfvjvinftolho.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fblog-research%2Fclaude-duet%2Fimages%2Fclaude-duet-morning-brief-20261022.png&w=1680&q=75)\n\n*圖 1：Claude Duet 晨間簡報示意。圖片來源：[eesel AI](https://www.eesel.ai/blog/claude-duet)。*\n\n## 1. 背景\n\n### 1.1 問題：注意力被行政工作佔據\n\n專業工作者與小企業主的日常常被郵件、會議與跨工具協調切割。傳統 AI 助手需要使用者主動提問，無法在問題發生時即時介入。主動式 agent 的研究問題是：AI 能否在不打擾使用者的前提下，持續監測並預先處理工作？\n\n### 1.2 Duet 的推出\n\nDuet 於 2026 年 10 月以 research preview 形式推出，12 月 10 日正式開放給 Pro、Max、Ultra 與 Team 方案使用者，涵蓋 150 多個國家。它是獨立 App（iOS、Android、Mac 與網頁），沿用既有 Claude 帳號的記憶、skills 與 connectors。\n\n### 1.3 核心設計\n\n- **定期巡檢**：每隔幾小時檢查連結帳號，而非即時串流監控。\n- **晨間簡報**：彙整優先事項、隔夜更新與會議準備。\n- **Tasks 分頁**：主動發現的可協助事項集中呈現，由使用者決定是否執行。\n- **分級批准**：讀取、草擬、準備可自行進行；寄送、付款、簽署、刪除需批准。\n\n![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)\n\n*圖 2：四大個人 AI Agent 定位比較（進財繪製）。*\n\n## 2. 相關工作（Related Work）\n\n### 2.1 Meta Muse\n\nMuse 偏向消費端日常事務，入口包含訊息平台，並提供免費方案。Duet 則明確定位專業工作者，強調主動提醒與工作準備，入口是獨立 App。\n\n### 2.2 OpenAI Dot\n\nDot 以長期目標與 Custom Rules 為核心，使用者在 ChatGPT 內委派跨天專案。Duet 的差異在於「agent 先開口」：巡檢與簡報是預設行為，不需使用者先定義每個任務。\n\n### 2.3 xAI Grok Bot\n\nGrok Bot 以多個專職 Bots 與 Routine 排程見長，適合自行組裝流程。Duet 則以單一 agent 與任務建議降低設定成本。\n\n### 2.4 小結\n\nDuet 的差異化不在執行能力本身，而在主動性設計：把「發現工作」也交給 agent，使用者保留批准權。\n\n## 3. 作法（使用方法）\n\n### 3.1 初始設定\n\n1. 使用 Claude Pro、Max、Ultra 或 Team 方案，開啟 Duet App 或 claude.ai/duet。\n2. 以既有 Claude 帳號登入，確認記憶與 connectors 已帶入。\n3. 先連結郵件與日曆，檢查第一份晨間簡報是否抓到重點。\n\n### 3.2 規則設定\n\n設定 standing rules，明確定義：\n\n- 哪些工作可自行處理（例如草擬回覆、整理文件）。\n- 哪些動作一定要批准（寄送、付款、刪除）。\n- 什麼時間不要打擾、簡報希望的格式與長度。\n\n### 3.3 日常工作流\n\n1. 早上閱讀簡報，確認當日優先事項。\n2. 在 Tasks 分頁審核它建議的工作，接受、調整或忽略。\n3. 對草稿與準備好的文件做最後批准。\n4. 逐步連結 Slack、Notion、Drive 等工具，擴大巡檢範圍。\n\n### 3.4 指令範例\n\n- 「每天早上 7:30 給我簡報：今天會議、未回郵件、需要我決定的事，各列前三項。」\n- 「發現可以自動化的重複工作時，先放進 Tasks 建議我，不要直接執行。」\n\n![Claude Duet 主動巡檢迴路](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/duet-loop.svg)\n\n*圖 3：Duet 定期巡檢、晨報與批准迴路（進財繪製）。*\n\n## 4. 實證案例：誰用了、怎麼用、效果如何\n\n### 4.1 saoto（日本使用者，兩日實測）：從連結帳號到主動提案\n\n- **怎麼用**：連結 Gmail 與 Google Calendar 後，幾乎沒有下詳細指令，先觀察 Duet 如何理解自己的工作。\n- **效果**：Duet 判斷其行程以定期會議為主，主動提出三項工作：整理 7 件未回覆的邀約並指出時間衝突、製作工具訂閱成本草稿（不知道的數字留空標示，不亂填）、整理進行中任務筆記文件。隔天早上約 8:45 開始收到晨間簡報，彙整當日截止事項、會議與下一步。\n- **進階使用**：請 Duet 製作文章說明圖，確認格式後約 3 分鐘在 Figma 完成；後續四項修改要求中，它自行去瀏覽作者的文章並套用相同配色風格。\n- **解讀**：主動提案與「不知道就留空」是信任建立的關鍵行為。\n\n### 4.2 XDA 記者（同時是資工學生）：跨工具承諾追蹤\n\n- **怎麼用**：連結 Slack、Asana、郵件與日曆，幾乎不做自我介紹，觀察 Duet 能否自行拼湊工作脈絡。\n- **效果**：數分鐘內辨識出使用者同時有學生與科技記者兩條工作線；交叉比對 Slack 對話與 Asana 待辦，找出已承諾事項；發現未回覆的媒體簡報邀約且未排入日曆，拆成個別任務，經批准後開始處理。另建立晨間簡報頁面並設定每天 6:30 自動刷新。\n- **解讀**：Tasks 分頁把主動建議與主對話分開，被評為比「在對話裡提醒」更有用。\n\n### 4.3 Allison Johnson（The Verge，一週實測）：忙碌週的把關與誤判\n\n- **怎麼用**：在出差與截稿最忙的一週，連結工作郵件、日曆、Google Docs 與 Slack。\n- **效果**：發現週一 11:00 會議與 11:45 航班衝突；注意到年終選品表只填了 5 項中的 4 項；發現即將休假會讓另一篇稿只剩幾天可寫，主動提出解法、提議更新與編輯共用的週記文件，並草擬 Slack 訊息。\n- **問題**：把一封語氣暗示「沒有硬截止」的郵件誤判為緊急，清晨就催促處理，也沒注意到編輯所在時區才早上 7 點。評測形容它「有點神經質」：擅長抓漏洞，但判斷急迫性的拿捏不穩。\n- **解讀**：跨來源交叉核對是 Duet 的強項；語氣與急迫性判斷是主要弱點，需要使用者回饋校準。\n\n### 4.4 案例小結\n\n| 能力 | 表現 | 代表案例 |\n| --- | --- | --- |\n| 主動發現待辦 | 強 | saoto 7 件未回邀約、XDA 承諾追蹤 |\n| 跨工具交叉核對 | 強 | Johnson 會議與航班衝突 |\n| 產出文件與圖表 | 強 | saoto Figma 圖 3 分鐘完成 |\n| 急迫性判斷 | 不穩 | Johnson 截止誤判 |\n| 不確定資訊處理 | 良好 | saoto 訂閱成本留空標示 |\n\n## 5. 討論\n\n### 5.1 優勢\n\n沿用 Claude 既有資產降低導入成本；主動巡檢能減少使用者自行追蹤的負擔；分級批准兼顧效率與控制。\n\n### 5.2 限制與風險\n\n- 與 Claude 共用方案用量，背景工作也會消耗額度。\n- 定期巡檢不是即時監控，兩次檢查之間可能錯過新訊息。\n- 主動建議可能誤判重要性，初期需要使用者回饋校準。\n- Team 方案涉及自動啟用與管理員政策，組織導入前應先確認。\n\n## 6. 結論\n\nDuet 把個人 agent 的互動模式從「問答」推進到「巡檢與準備」。它最適合郵件與會議密集、已在使用 Claude 的工作者。成功導入的關鍵是先以郵件與日曆驗證簡報品質，再逐步擴大連結範圍與自主權。\n\n## 參考文獻\n\n- https://scalr.sg/blog/claude-duet/\n- https://www.aiagentsinfo.com/blog/what-is-claude-duet\n- https://www.xda-developers.com/let-claude-duet-take-over-my-daily-routine-for-a-week/\n- https://note.com/saooooto/n/ncda7138d9ab7?hl=en\n- https://www.quidproquo.cc/posts/ai/2026-11-20-claude-duet-en/\n",
     "created_at": "2026-12-14",
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-25",
     "source_url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/claude-duet.md",
     "parentTag": "Anthropic",
     "note_type": "research",
@@ -1095,6 +1204,11 @@
         "target": "ai-agent-grok-bot",
         "type": "compares_with",
         "reason": "Duet 以單一 agent 主動巡檢降低設定成本，Grok Bot 以多 Bot 分工換取組裝自由度"
+      },
+      {
+        "target": "ai-agent-muse",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：Duet 強調主動巡檢與晨報，Muse 強調消費端日常任務與逐動作批准卡"
       }
     ]
   },
@@ -1115,7 +1229,7 @@
     "summary": "OpenAI 的 always-on agent：以長期目標、standing brief 與 Custom Rules 持續推進專案。",
     "content": "# Dot（OpenAI Dots）Always-On Agent：背景、相關工作與使用方法\n\n> 更新日期：2026-12-15（證據紀錄試行：重要主張與來源見 Front Matter evidence；無原始證據者標待查證，產品資訊於 2027-01-15 前重新查證）。Dots 於 2026 年 9 月推出，12 月擴大到更多方案；可用性與額度請以官方說明為準。\n\n## 摘要\n\nDot 是 OpenAI 在 ChatGPT 中推出的 always-on 個人 agent。使用者給予長期目標與責任範圍後，Dot 以自己的雲端電腦、瀏覽器與連結的 apps 持續推進工作，並在需要決策或批准時主動聯繫使用者。本文整理 Dot 的背景、與其他個人 agent 的關係、以 standing brief 與 Custom Rules 為核心的使用作法，並討論其治理議題。\n\n**關鍵詞**：OpenAI Dots、always-on agent、standing brief、Custom Rules、目標委派\n\n![OpenAI Dots 介紹圖](https://gagadget.com/media/cache/9d/39/9d39b832628eadc62cfc0bf3e7d0abb8.webp)\n\n*圖 1：OpenAI Dots 介紹圖。圖片來源：[gagadget](https://gagadget.com/en/728430-openai-unveils-dots-ai-agents-with-human-like-reasoning-and-4000-plugins-for-personalized-help/)。*\n\n## 1. 背景\n\n### 1.1 問題：一次性對話無法承載長期專案\n\n聊天式 AI 的上下文以單次對話為單位，難以承載跨天、跨週的專案狀態。Always-on agent 的設計目標，是讓 agent 持有持續的目標、記憶與工作環境，在使用者不在場時仍能推進並回報。\n\n### 1.2 Dot 的推出\n\nDots 於 2026 年 9 月在 DevDay 發表，最初提供給 Pro 與 Business Premium 使用者，12 月擴大到 Plus 等方案。每個 dot 有名稱與 handle、自己的雲端電腦與瀏覽器，可連結大量 apps，並能透過 ChatGPT、Slack、Teams 等通道互動。\n\n### 1.3 核心設計\n\n- **目標導向**：委派的是責任範圍，而非單一問題。\n- **Standing brief**：長期說明文件，定義監測對象、資料來源、回報頻率與決策界線。\n- **Custom Rules**：將動作分為可自行執行、預先批准、執行前詢問、交回使用者四類。\n- **活動檢視**：可查看進行中與已完成工作，並暫停排程。\n\n![OpenAI Dots 架構總覽](https://www.oflight.co.jp/columns/diagrams/openai-dots-always-on-personal-agent-2026/overview.en.png)\n\n*圖 2：OpenAI Dots always-on agent 架構總覽。圖片來源：[Oflight](https://www.oflight.co.jp/en/columns/openai-dots-always-on-personal-agent-2026)。*\n\n![四大個人 AI Agent 定位比較](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/agent-comparison.svg)\n\n*圖 3：四大個人 AI Agent 定位比較（進財繪製）。*\n\n## 2. 相關工作（Related Work）\n\n### 2.1 Meta Muse\n\nMuse 以消費端日常事務與 Meta 生態系為主，提供免費方案。Dot 則深耕 ChatGPT 使用者與工作場景，強調長期專案與規則治理。\n\n### 2.2 Anthropic Claude Duet\n\nDuet 以主動巡檢與晨間簡報為預設行為。Dot 則要求使用者先寫好 standing brief，agent 的自主範圍由規則明確界定，治理色彩更強。\n\n### 2.3 xAI Grok Bot\n\nGrok Bot 以多個專職 Bots 分工。Dot 以單一 dot 承載一個責任範圍，透過規則而非多 agent 分工來控制複雜度。\n\n### 2.4 小結\n\nDot 的差異化在於「目標＋規則」的委派模型：把管理學中的職責說明與授權矩陣，轉化為 agent 的行為規格。\n\n## 3. 作法（使用方法）\n\n### 3.1 初始設定\n\n1. 在電腦開啟 chatgpt.com/dots 或 ChatGPT 桌面版，建立 dot。\n2. 命名並選擇外觀；名稱成為它的 handle。\n3. 先只連結第一個任務需要的 apps，例如郵件、日曆或 Drive。\n\n### 3.2 撰寫 Standing Brief\n\n一份有效的 brief 包含：目標、資料來源、回報頻率、完成標準與禁止事項。\n\n```text\n你是我的晨間簡報 dot。\n每個工作日早上 8:30，檢查我的日曆與重要郵件。\n列出今天會議、每位與會者的最新脈絡、需要我決定的事。\n不要寄出任何郵件；需要回覆時只準備草稿。\n如果資料來源缺失或過期，直接告訴我，不要猜測。\n```\n\n### 3.3 設定 Custom Rules\n\n將動作分類治理：\n\n- **自行執行**：讀取、摘要、草擬。\n- **預先批准**：使用者已明確要求的事項。\n- **執行前詢問**：寄送、對外發布、修改共享文件。\n- **交回使用者**：付款、刪除、簽署。\n\n### 3.4 漸進擴大責任\n\n先給低風險、可驗證的第一任務，檢查活動紀錄與輸出品質，再逐步增加 apps 與自主權。\n\n![Dot 委派模型](https://jinlong2026-ai.github.io/personal-knowledge-base/docs/ai-agents/images/dot-brief.svg)\n\n*圖 4：Dot 以 standing brief 與 Custom Rules 委派工作的模型（進財繪製）。*\n\n## 4. 實證案例：誰用了、怎麼用、效果如何\n\n### 4.1 Diana（AI Agents Library 創辦人）：10 項真實業務任務評測\n\n- **怎麼用**：將 dot 命名為 Sparky，用自己的帳號、收件匣、日曆與檔案，在兩天內執行 10 項業務任務，並以統一五項標準評分。\n- **效果**：任務平均 8.8／10，整體體驗 9.2／10。四項任務達 9.8／10：準確比較 AI 平台、建立並發布網頁、依真實業務脈絡規劃內容、設定 recurring job。弱項是會議後追蹤（7／10）、收件匣分類與試算表（各 7.5／10，試算表外觀良好但公式匯入 Google Sheets 後損壞）。\n- **解讀**：研究、發布與排程類工作成熟；需要細緻判斷的跟進與格式相容性仍需監督。\n\n### 4.2 AI for Mortals 評測者：購物、旅行與主動抓帳單問題\n\n- **怎麼用**：將 dot 命名為 László，連結 Gmail、Contacts、Drive 與 Slack，交辦 Amazon 購物清單與 Montreal 旅行規劃。\n- **效果**：Amazon 直接封鎖其瀏覽器，使用者要求繞過封鎖時 dot 拒絕，改用使用者電腦的 Chrome；旅行規劃則順利操作 Airbnb 與 Air Canada，比較住宿與附近飯店，並從評論中找出 4.75 星房源反覆出現的抱怨。最令人印象深刻的是它未經要求，主動在郵件中發現一個帳務問題。\n- **解讀**：網站封鎖是 agent 購物的現實限制；主動發現問題展現 always-on 的價值。\n\n### 4.3 The Slide Factory（行銷代理商）：五小時實務導入\n\n- **怎麼用**：將 dot 命名為 Toby，交辦日曆衝突、客戶跟進、Slack 對話與 SEO 監測等實際工作。\n- **效果**：早期就發現客戶討論涉及預算外工作、週一與週三的日曆重疊，並指出一份試算表似乎是唯讀、可能妨礙客戶編輯。SEO 工作有具體進展。\n- **問題**：誤以為使用者用 Gmail（實際是 Zoho＋Apple Mail＋Outlook），設定流程失敗並產生三個損壞連結；在 Slack 群組中，同事下午 4:24 要求 PDF 摘要，Toby 約 5:13 才注意到，5:15 送出，約 50 分鐘延遲不符合即時對話期待。\n- **解讀**：背景型 agent 的反應速度與整合假設，是團隊導入時要先管理的預期。\n\n### 4.4 Zen Aegis（AI agent 團隊建置者）：單一 dot 擔任幕僚長\n\n- **怎麼用**：將 dot 命名為 Victor，長期負責管理 coding sessions、網站建置與重要客戶收件匣。\n- **效果**：完整網站建置中，Victor 自行登記 Claude Code sessions 執行程式撰寫並蒐集圖像素材；評測者認為單一 dot 的表現優於把工作拆給多個工具。\n- **問題**：批准提示過於頻繁是最大抱怨；自訂規則可放寬，但內建安全檢查無法完全覆寫。另希望一個帳號能有多個 dots 分擔負載。\n- **解讀**：自主權與批准摩擦的平衡，是重度使用者最在意的治理議題。\n\n### 4.5 案例小結\n\n| 任務類型 | 表現 | 代表案例 |\n| --- | --- | --- |\n| 研究、發布、排程 | 強 | Diana 四項 9.8／10 |\n| 旅行規劃與比較 | 強 | László Montreal 行程 |\n| 主動發現問題 | 強 | László 帳務問題、Toby 日曆衝突 |\n| 購物 | 受網站封鎖限制 | Amazon 封鎖瀏覽器 |\n| 即時群組回應 | 弱 | Toby Slack 延遲約 50 分鐘 |\n| 格式相容性 | 需驗證 | Diana 試算表公式損壞 |\n\n## 5. 討論\n\n### 5.1 優勢\n\n目標導向適合長期專案；規則治理使自主權可預期；與 ChatGPT、Slack、Teams 整合降低使用摩擦。\n\n### 5.2 限制與風險\n\n- 連結 app 代表 dot 可能在背景讀取並形成記憶，應採最小權限。\n- 規則過於模糊會導致 agent 自行擴大範圍；過於嚴格則降低效益。\n- 排程與主動研究消耗方案額度，需留意工作量限制。\n- 平台間功能不一致，建立入口以桌面為主。\n\n## 6. 結論\n\nDot 將個人 agent 的使用模式從「下指令」轉變為「寫職責說明與授權規則」。它適合已有 ChatGPT 訂閱、需要長期專案跟進的使用者與團隊。導入成效取決於 brief 的品質與規則的校準，而非單次提示詞。\n\n## 參考文獻\n\n- https://aifrontierpost.com/articles/openai-dots-hands-on-tutorial/\n- https://zachdoesai.com/guides/openai-dots/\n- https://engerektech.com/en/blog/how-to-use-openai-dots\n- https://www.aiagentslibrary.com/blog/openai-dots-review/\n- https://www.aiformortals.co/blog/openai-dots\n- https://www.theslidefactory.com/post/openai-dots-review\n- https://zenaegis.com/openai-dots-review/\n",
     "created_at": "2026-12-14",
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-25",
     "source_url": "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/openai-dot.md",
     "parentTag": "OpenAI",
     "note_type": "research",
@@ -1146,6 +1260,16 @@
         "target": "ai-agent-grok-bot",
         "type": "compares_with",
         "reason": "Dot 用 standing brief 與 Custom Rules 治理單一 agent，Grok Bot 用職責邊界治理多個 Bots"
+      },
+      {
+        "target": "ai-agent-muse",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：Dot 以 standing brief 長期授權，Muse 以批准卡逐動作治理，入口生態系不同"
+      },
+      {
+        "target": "ai-agent-sandbox-sprites",
+        "type": "compares_with",
+        "reason": "反向對照（2026-12-25 週報修復單向關係）：Dot 的 Custom Rules 是規則層治理，sandbox 的 hostname 白名單是同一批准邊界在執行環境層的實作"
       }
     ]
   }

@@ -6,7 +6,7 @@ category: "AI Agent"
 tags: ["Claude Duet", "Anthropic", "AI Agent", "教學"]
 author: "進財整理"
 created_at: "2026-12-14"
-updated_at: "2026-12-14"
+updated_at: "2026-12-25"
 summary: "Anthropic 的主動式工作 agent：定期巡檢郵件與日曆、送晨間簡報、先準備工作再請你批准。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/claude-duet.md"
 parentTag: "Anthropic"
@@ -32,6 +32,9 @@ relations:
   - target: "ai-agent-grok-bot"
     type: "compares_with"
     reason: "Duet 以單一 agent 主動巡檢降低設定成本，Grok Bot 以多 Bot 分工換取組裝自由度"
+  - target: "ai-agent-muse"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：Duet 強調主動巡檢與晨報，Muse 強調消費端日常任務與逐動作批准卡"
 ---
 # Claude Duet（Anthropic）主動式工作 Agent：背景、相關工作與使用方法
 

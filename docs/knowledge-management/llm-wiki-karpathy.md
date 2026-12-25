@@ -6,7 +6,7 @@ category: "知識管理"
 tags: ["知識管理", "LLM Wiki", "Karpathy", "RAG", "個人知識庫"]
 author: "進財"
 created_at: "2026-12-15"
-updated_at: "2026-12-15"
+updated_at: "2026-12-25"
 summary: "Karpathy 2026 年 4 月提出的 LLM Wiki 模式：不用 RAG 每次重新檢索，而是讓 LLM 把知識編譯一次、持續維護成結構化 Markdown wiki；三層架構（Raw／Wiki／Schema）與三個操作（Ingest／Query／Lint），並對照本知識庫可借的做法。"
 source_url: "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
 parentTag: "知識管理"
@@ -42,6 +42,9 @@ relations:
   - target: "welcome"
     type: "related_to"
     reason: "同屬知識管理主題：welcome 說明本知識庫用法，本文提供外部方法論對照與可借做法"
+  - target: "how-to-read-paper-ai-keshav"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：LLM Wiki 增量維護知識庫，Keshav 第三遍 nuggets 累積個人研究本體論；差別在 Keshav 強調只委派可檢查之事"
 ---
 
 # LLM Wiki（Karpathy）：讓 LLM 維護個人知識庫的方法論

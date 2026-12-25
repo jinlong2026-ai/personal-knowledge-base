@@ -6,7 +6,7 @@ category: "AI Agent"
 tags: ["Grok Bot", "xAI", "AI Agent", "教學"]
 author: "進財整理"
 created_at: "2026-12-14"
-updated_at: "2026-12-14"
+updated_at: "2026-12-25"
 summary: "xAI 的多 Bot 隊友系統：每個 Bot 一個職責，共用雲端電腦，以 Skill 與 Routine 自動化重複工作。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/grok-bot.md"
 parentTag: "xAI"
@@ -28,6 +28,13 @@ evidence:
     checked_at: "2026-12-15"
     verification_status: "待查證"
     evidence_note: "前後對照自述，無對照組，效果僅供參考。來源發布日期未確認，補齊前維持待查證。"
+relations:
+  - target: "ai-agent-duet"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：Grok Bot 以多 Bot 職責邊界換組裝自由度，Duet 以單一 agent 主動巡檢降低設定成本"
+  - target: "ai-agent-dot"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：Grok Bot 用職責邊界治理多個 Bots，Dot 用 standing brief 與 Custom Rules 治理單一 agent"
 ---
 # Grok Bot（xAI）多 Agent 隊友系統：背景、相關工作與使用方法
 

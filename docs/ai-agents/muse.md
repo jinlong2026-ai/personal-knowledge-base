@@ -6,7 +6,7 @@ category: "AI Agent"
 tags: ["Muse", "Meta", "AI Agent", "教學"]
 author: "進財整理"
 created_at: "2026-12-14"
-updated_at: "2026-12-14"
+updated_at: "2026-12-25"
 summary: "Meta 的個人 AI agent：用雲端電腦、瀏覽器與連結服務實際把事情做完，重要動作先批准。"
 source_url: "https://github.com/jinlong2026-ai/personal-knowledge-base/blob/main/docs/ai-agents/muse.md"
 parentTag: "Meta"
@@ -35,6 +35,12 @@ relations:
   - target: "ai-agent-dot"
     type: "compares_with"
     reason: "兩者皆以長期目標與批准機制治理自主權，入口生態系不同（Meta App 對 ChatGPT）"
+  - target: "ai-agent-sandbox-sprites"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：Muse 以批准卡治理自主行動，sandbox 補上批准之後的資料殘留（taint）層"
+  - target: "generative-ai-guardrails-learning-pnas"
+    type: "compares_with"
+    reason: "反向對照（2026-12-25 週報修復單向關係）：批准卡是產品版出口設限，PNAS 的 Tutor 護欄是學習版批准卡，能力給滿但出口設限"
 ---
 # Muse（Meta）個人 AI Agent：背景、相關工作與使用方法
 

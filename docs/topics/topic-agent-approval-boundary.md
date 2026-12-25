@@ -6,8 +6,8 @@ category: "主題層"
 tags: ["主題層", "AI Agent", "批准邊界"]
 author: "進財"
 created_at: "2026-12-19"
-updated_at: "2026-12-24"
-summary: "主題層活文件：個人 Agent 的核心設計問題是批准邊界——能力給滿、出口逐個批准。四家產品（Muse、Duet、Dot、Grok Bot）治理方式不同，sandbox 補上資料殘留層；未解的是 taint、身分綁定與簽名收據。"
+updated_at: "2026-12-25"
+summary: "主題層活文件：個人 Agent 的核心設計問題是批准邊界——能力給滿、出口逐個批准。四家產品治理方式不同，sandbox 補上執行環境層，Cherny 的 auto mode 補上判斷層（第二個模型批准）；未解的是 taint、身分綁定、簽名收據與 auto mode 誤擋／漏擋率。"
 source_url: ""
 parentTag: "AI Agent"
 note_type: "synthesis"
@@ -32,6 +32,9 @@ relations:
   - target: "claude-code-boris-cherny"
     type: "related_to"
     reason: "判斷層：auto mode 由第二個模型批准，批准疲勞的解法與其損害上限問題"
+  - target: "2026-12-25-weekly-synthesis"
+    type: "related_to"
+    reason: "2026-12-25 週報統整本主題本週變化：判斷層加入後，驗收網決定放手程度"
 ---
 
 # 主題：Agent 批准邊界
@@ -57,6 +60,7 @@ relations:
 - 身分綁定：靠 org API token，非可攜 Agent DID，跨系統授權來源不可驗證。
 - 缺簽名執行收據，稽核只能信任平台日誌。
 - 四家產品資訊皆待查證，review_after 2027-01-15 同日到期，需拆批查證。
+- auto mode 誤擋／漏擋率無數據（Cherny 自述、留言承認誤擋在修），判斷層可信度尚無量測。
 
 ## 關鍵篇目
 
@@ -69,3 +73,4 @@ relations:
 - taint lock 與簽名收據的實作案例。
 - 網路層身分治理（Tailscale device approval／tag／grants）與 sandbox 的接合。
 - 批准疲勞：批准卡太頻繁時使用者盲按的實證；auto mode 誤擋／漏擋率數據（Cherny 串文未給，待查證）。
+- 驗收網與放手程度（2026-12-25 週報）：verify skill／CI 等自動驗收越完整，規格越可高層次；無自動驗收的場景（介面、內容正確性）規格粒度不能照搬 Cherny 做法，待實測對照。
